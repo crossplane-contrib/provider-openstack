@@ -123,6 +123,8 @@ func credentialMap(field string, obj map[string]any) (map[string]any, error) {
 
 func credentialScalar(v any) (string, error) {
 	switch t := v.(type) {
+	case nil:
+		return "", nil
 	case string:
 		return t, nil
 	case bool:

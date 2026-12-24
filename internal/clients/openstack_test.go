@@ -755,6 +755,7 @@ func TestCredentialValue(t *testing.T) {
 		wantErr bool
 	}{
 		{name: "String", field: "endpoint_type", value: "internal", want: "internal"},
+		{name: "Null", field: "region", value: nil, want: ""},
 		{name: "Bool", field: "insecure", value: true, want: "true"},
 		{name: "Number", field: "max_retries", value: float64(3), want: "3"},
 		{name: "Map", field: "endpoint_overrides", value: map[string]any{"object-store": "https://swift.example.com/v1/"}, want: map[string]any{"object-store": "https://swift.example.com/v1/"}},
