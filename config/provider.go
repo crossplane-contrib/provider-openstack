@@ -218,7 +218,7 @@ func bumpVersionsWithEmbeddedLists(pc *ujconfig.Provider) {
 			r.SetCRDStorageVersion("v1alpha1")
 			// because the controller reconciles on the API version with the singleton list API,
 			// no need for a Terraform conversion.
-			r.ControllerReconcileVersion = "v1alpha1"
+			r.ControllerReconcileVersion = "v1alpha1" //nolint:staticcheck // Still needed to reconcile on the singleton-list API version.
 		} else {
 			// the controller will be reconciling on the CRD API version
 			// with the converted API (with embedded objects in place of
