@@ -8,8 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-24
+
 ### Fixed
 - Accept map-valued `endpoint_overrides` as a JSON object in the provider credentials. Credentials were decoded as `map[string]string`, so a nested object failed with `cannot unmarshal object into Go value of type string` (#178).
+- Treat `null` credential values as empty strings again, so existing credentials with null fields keep working (#180).
+- Ignore the host-migration related fields on `InstanceV2` and `PortV2` so a host migration no longer shows up as drift (#182).
+
+### Changed
+- Update dependencies: Kubernetes libraries to v0.35.3, `crossplane-runtime` to v2.2.0, `upjet` to v2.4.0, `terraform-plugin-sdk` to v2.40.0 and `grpc` to v1.82.1. Generated code is regenerated, and webhooks are now registered from `main` through `SetupWebhookWithManager` when `--certs-dir` is set (#185).
+- Merge Dependabot patch updates automatically (#183).
 
 ## [0.12.0] - 2026-10-27
 
