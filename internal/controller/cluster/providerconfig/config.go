@@ -45,3 +45,9 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 	}, v1beta1.ProviderConfigGroupVersionKind, v1beta1.ProviderConfigUsageGroupVersionKind)
 	return nil
 }
+
+// SetupWebhookWithManager is a no-op. ProviderConfig has no webhooks, but the
+// generated setup code expects every controller package to provide it.
+func SetupWebhookWithManager(_ ctrl.Manager) error {
+	return nil
+}
