@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-25
+
+### Changed
+- Update `terraform-provider-openstack` from `v3.4.0` to `v3.6.0` and regenerate provider schema, APIs, and CRDs (including new fields across BlockStorage, Compute, ContainerInfra, DNS, Identity, KeyManager, LoadBalancer, Networking, SharedFileSystem, and VPNaaS resources, as well as optional `externalPort`/`internalPort` in favor of port ranges on `PortForwardingV2`) (#192).
+- Update Go to `1.26` (`1.26.11` in `go.mod`, CI, and package publishing workflows) and `golangci-lint` to `v2.16.0` (#192).
+- Update `github.com/gophercloud/gophercloud/v2` from `v2.8.0` to `v2.16.0` (#189).
+- Update `github.com/hashicorp/terraform-json` from `v0.27.2` to `v0.29.0` (#187).
+- Update Kubernetes libraries (`k8s.io/api`, `k8s.io/apimachinery`, `k8s.io/apiextensions-apiserver`, `k8s.io/client-go`) to `v0.35.12` (#195, #196, #197).
+- Ignore standalone `k8s.io/*` minor/major updates in Dependabot so Kubernetes library minor upgrades stay aligned with `upjet`/`controller-runtime`.
+
 ## [0.12.1] - 2026-12-24
 
 ### Fixed
