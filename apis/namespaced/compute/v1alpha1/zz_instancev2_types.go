@@ -282,8 +282,11 @@ type InstanceV2InitParameters struct {
 	// for more information.
 	BlockDevice []BlockDeviceInitParameters `json:"blockDevice,omitempty" tf:"block_device,omitempty"`
 
-	// Whether to use the config_drive feature to
-	// configure the instance. Changing this creates a new server.
+	// Whether to attach a config drive
+	// to the instance. A config drive is a small read-only disk that Nova attaches
+	// at boot to deliver instance metadata. Defaults to false, in which case the guest
+	// fetches metadata from the network metadata service at 169.254.169.254.
+	// Changing this creates a new server.
 	ConfigDrive *bool `json:"configDrive,omitempty" tf:"config_drive,omitempty"`
 
 	// The flavor ID of
@@ -454,8 +457,11 @@ type InstanceV2Observation struct {
 	// for more information.
 	BlockDevice []BlockDeviceObservation `json:"blockDevice,omitempty" tf:"block_device,omitempty"`
 
-	// Whether to use the config_drive feature to
-	// configure the instance. Changing this creates a new server.
+	// Whether to attach a config drive
+	// to the instance. A config drive is a small read-only disk that Nova attaches
+	// at boot to deliver instance metadata. Defaults to false, in which case the guest
+	// fetches metadata from the network metadata service at 169.254.169.254.
+	// Changing this creates a new server.
 	ConfigDrive *bool `json:"configDrive,omitempty" tf:"config_drive,omitempty"`
 
 	// The creation time of the instance.
@@ -600,8 +606,11 @@ type InstanceV2Parameters struct {
 	// +kubebuilder:validation:Optional
 	BlockDevice []BlockDeviceParameters `json:"blockDevice,omitempty" tf:"block_device,omitempty"`
 
-	// Whether to use the config_drive feature to
-	// configure the instance. Changing this creates a new server.
+	// Whether to attach a config drive
+	// to the instance. A config drive is a small read-only disk that Nova attaches
+	// at boot to deliver instance metadata. Defaults to false, in which case the guest
+	// fetches metadata from the network metadata service at 169.254.169.254.
+	// Changing this creates a new server.
 	// +kubebuilder:validation:Optional
 	ConfigDrive *bool `json:"configDrive,omitempty" tf:"config_drive,omitempty"`
 
@@ -773,7 +782,11 @@ type NetworkInitParameters struct {
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// The port UUID of a
-	// network to attach to the server. Changing this creates a new server.
+	// network to attach to the server. Changing this creates a new server. A
+	// change to the port itself, such as mac_address, replaces the port and
+	// therefore the server; attach the port with
+	// openstack_compute_interface_attach_v2 to replace it without recreating
+	// the server.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-openstack/apis/namespaced/networking/v1alpha1.PortV2
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
 	Port *string `json:"port,omitempty" tf:"port,omitempty"`
@@ -810,7 +823,11 @@ type NetworkObservation struct {
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// The port UUID of a
-	// network to attach to the server. Changing this creates a new server.
+	// network to attach to the server. Changing this creates a new server. A
+	// change to the port itself, such as mac_address, replaces the port and
+	// therefore the server; attach the port with
+	// openstack_compute_interface_attach_v2 to replace it without recreating
+	// the server.
 	Port *string `json:"port,omitempty" tf:"port,omitempty"`
 
 	// The network UUID to
@@ -839,7 +856,11 @@ type NetworkParameters struct {
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// The port UUID of a
-	// network to attach to the server. Changing this creates a new server.
+	// network to attach to the server. Changing this creates a new server. A
+	// change to the port itself, such as mac_address, replaces the port and
+	// therefore the server; attach the port with
+	// openstack_compute_interface_attach_v2 to replace it without recreating
+	// the server.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-openstack/apis/namespaced/networking/v1alpha1.PortV2
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
 	// +kubebuilder:validation:Optional
@@ -911,12 +932,12 @@ type SchedulerHintsInitParameters struct {
 	// for details on managing servergroup resources
 	Group *string `json:"group,omitempty" tf:"group,omitempty"`
 
-	// A conditional query that a compute node must pass in
-	// order to host an instance. The query must use the JsonFilter syntax
-	// which is described
-	// here.
-	// At this time, only simple queries are supported. Compound queries using
-	// and, or, or not are not supported. An example of a simple query is:
+	// A conditional query that a compute node must satisfy in
+	// order to host an instance. The query must use the JsonFilter syntax, which is
+	// described in the
+	// Nova scheduler JsonFilter documentation.
+	// At this time, only simple queries are supported. Compound queries using and,
+	// or, or not are not supported. An example of a simple query is:
 	Query []*string `json:"query,omitempty" tf:"query,omitempty"`
 
 	// A list of instance UUIDs. The instance will be
@@ -950,12 +971,12 @@ type SchedulerHintsObservation struct {
 	// for details on managing servergroup resources
 	Group *string `json:"group,omitempty" tf:"group,omitempty"`
 
-	// A conditional query that a compute node must pass in
-	// order to host an instance. The query must use the JsonFilter syntax
-	// which is described
-	// here.
-	// At this time, only simple queries are supported. Compound queries using
-	// and, or, or not are not supported. An example of a simple query is:
+	// A conditional query that a compute node must satisfy in
+	// order to host an instance. The query must use the JsonFilter syntax, which is
+	// described in the
+	// Nova scheduler JsonFilter documentation.
+	// At this time, only simple queries are supported. Compound queries using and,
+	// or, or not are not supported. An example of a simple query is:
 	Query []*string `json:"query,omitempty" tf:"query,omitempty"`
 
 	// A list of instance UUIDs. The instance will be
@@ -994,12 +1015,12 @@ type SchedulerHintsParameters struct {
 	// +kubebuilder:validation:Optional
 	Group *string `json:"group,omitempty" tf:"group,omitempty"`
 
-	// A conditional query that a compute node must pass in
-	// order to host an instance. The query must use the JsonFilter syntax
-	// which is described
-	// here.
-	// At this time, only simple queries are supported. Compound queries using
-	// and, or, or not are not supported. An example of a simple query is:
+	// A conditional query that a compute node must satisfy in
+	// order to host an instance. The query must use the JsonFilter syntax, which is
+	// described in the
+	// Nova scheduler JsonFilter documentation.
+	// At this time, only simple queries are supported. Compound queries using and,
+	// or, or not are not supported. An example of a simple query is:
 	// +kubebuilder:validation:Optional
 	Query []*string `json:"query,omitempty" tf:"query,omitempty"`
 

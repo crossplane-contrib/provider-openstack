@@ -205,10 +205,9 @@ spec:
                   defaultTlsContainerRef:
                     description: |-
                       A reference to a Barbican Secrets
-                      container which stores TLS information. This is required if the protocol is
-                      TERMINATED_HTTPS. See
-                      here
-                      for more information.
+                      container that stores TLS information. This is required when the protocol is
+                      TERMINATED_HTTPS. For more information, see the
+                      Octavia TLS-terminated HTTPS load balancer guide.
                     type: string
                   description:
                     description: Human-readable description for the Listener.
@@ -350,9 +349,8 @@ spec:
                   sniContainerRefs:
                     description: |-
                       A list of references to Barbican Secrets
-                      containers which store SNI information. See
-                      here
-                      for more information.
+                      containers that store SNI information. For more information, see the
+                      Octavia TLS-terminated HTTPS load balancer guide.
                     items:
                       type: string
                     type: array
@@ -394,7 +392,7 @@ spec:
                     description: |-
                       List of ciphers in OpenSSL format
                       (colon-separated). See
-                      https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+                      https://docs.openssl.org/1.1.1/man1/ciphers/ for more information.
                       Supported only in Octavia minor version >= 2.15.
                     type: string
                   tlsVersions:
@@ -552,10 +550,9 @@ spec:
                   defaultTlsContainerRef:
                     description: |-
                       A reference to a Barbican Secrets
-                      container which stores TLS information. This is required if the protocol is
-                      TERMINATED_HTTPS. See
-                      here
-                      for more information.
+                      container that stores TLS information. This is required when the protocol is
+                      TERMINATED_HTTPS. For more information, see the
+                      Octavia TLS-terminated HTTPS load balancer guide.
                     type: string
                   description:
                     description: Human-readable description for the Listener.
@@ -697,9 +694,8 @@ spec:
                   sniContainerRefs:
                     description: |-
                       A list of references to Barbican Secrets
-                      containers which store SNI information. See
-                      here
-                      for more information.
+                      containers that store SNI information. For more information, see the
+                      Octavia TLS-terminated HTTPS load balancer guide.
                     items:
                       type: string
                     type: array
@@ -741,7 +737,7 @@ spec:
                     description: |-
                       List of ciphers in OpenSSL format
                       (colon-separated). See
-                      https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+                      https://docs.openssl.org/1.1.1/man1/ciphers/ for more information.
                       Supported only in Octavia minor version >= 2.15.
                     type: string
                   tlsVersions:
@@ -910,10 +906,9 @@ spec:
                   defaultTlsContainerRef:
                     description: |-
                       A reference to a Barbican Secrets
-                      container which stores TLS information. This is required if the protocol is
-                      TERMINATED_HTTPS. See
-                      here
-                      for more information.
+                      container that stores TLS information. This is required when the protocol is
+                      TERMINATED_HTTPS. For more information, see the
+                      Octavia TLS-terminated HTTPS load balancer guide.
                     type: string
                   description:
                     description: Human-readable description for the Listener.
@@ -984,9 +979,8 @@ spec:
                   sniContainerRefs:
                     description: |-
                       A list of references to Barbican Secrets
-                      containers which store SNI information. See
-                      here
-                      for more information.
+                      containers that store SNI information. For more information, see the
+                      Octavia TLS-terminated HTTPS load balancer guide.
                     items:
                       type: string
                     type: array
@@ -1028,7 +1022,7 @@ spec:
                     description: |-
                       List of ciphers in OpenSSL format
                       (colon-separated). See
-                      https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+                      https://docs.openssl.org/1.1.1/man1/ciphers/ for more information.
                       Supported only in Octavia minor version >= 2.15.
                     type: string
                   tlsVersions:

@@ -184,6 +184,16 @@ func (in *ApplicationCredentialV3InitParameters) DeepCopyInto(out *ApplicationCr
 		*out = new(v1.LocalSecretKeySelector)
 		**out = **in
 	}
+	if in.SecretWoSecretRef != nil {
+		in, out := &in.SecretWoSecretRef, &out.SecretWoSecretRef
+		*out = new(v1.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.SecretWoVersion != nil {
+		in, out := &in.SecretWoVersion, &out.SecretWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.Unrestricted != nil {
 		in, out := &in.Unrestricted, &out.Unrestricted
 		*out = new(bool)
@@ -284,6 +294,11 @@ func (in *ApplicationCredentialV3Observation) DeepCopyInto(out *ApplicationCrede
 			}
 		}
 	}
+	if in.SecretWoVersion != nil {
+		in, out := &in.SecretWoVersion, &out.SecretWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.Unrestricted != nil {
 		in, out := &in.Unrestricted, &out.Unrestricted
 		*out = new(bool)
@@ -345,6 +360,16 @@ func (in *ApplicationCredentialV3Parameters) DeepCopyInto(out *ApplicationCreden
 	if in.SecretSecretRef != nil {
 		in, out := &in.SecretSecretRef, &out.SecretSecretRef
 		*out = new(v1.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.SecretWoSecretRef != nil {
+		in, out := &in.SecretWoSecretRef, &out.SecretWoSecretRef
+		*out = new(v1.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.SecretWoVersion != nil {
+		in, out := &in.SecretWoVersion, &out.SecretWoVersion
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Unrestricted != nil {
@@ -2874,6 +2899,16 @@ func (in *UserV3InitParameters) DeepCopyInto(out *UserV3InitParameters) {
 		*out = new(v1.LocalSecretKeySelector)
 		**out = **in
 	}
+	if in.PasswordWoSecretRef != nil {
+		in, out := &in.PasswordWoSecretRef, &out.PasswordWoSecretRef
+		*out = new(v1.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.PasswordWoVersion != nil {
+		in, out := &in.PasswordWoVersion, &out.PasswordWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.Region != nil {
 		in, out := &in.Region, &out.Region
 		*out = new(string)
@@ -2999,6 +3034,11 @@ func (in *UserV3Observation) DeepCopyInto(out *UserV3Observation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.PasswordWoVersion != nil {
+		in, out := &in.PasswordWoVersion, &out.PasswordWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.Region != nil {
 		in, out := &in.Region, &out.Region
 		*out = new(string)
@@ -3110,6 +3150,16 @@ func (in *UserV3Parameters) DeepCopyInto(out *UserV3Parameters) {
 	if in.PasswordSecretRef != nil {
 		in, out := &in.PasswordSecretRef, &out.PasswordSecretRef
 		*out = new(v1.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.PasswordWoSecretRef != nil {
+		in, out := &in.PasswordWoSecretRef, &out.PasswordWoSecretRef
+		*out = new(v1.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.PasswordWoVersion != nil {
+		in, out := &in.PasswordWoVersion, &out.PasswordWoVersion
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Region != nil {

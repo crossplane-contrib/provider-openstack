@@ -247,7 +247,11 @@ type PortV2InitParameters struct {
 	FixedIP []FixedIPInitParameters `json:"fixedIp,omitempty" tf:"fixed_ip,omitempty"`
 
 	// Specify a specific MAC address for the port. Changing
-	// this creates a new port.
+	// this creates a new port. Neutron rejects MAC changes on a bound port
+	// (PortBound), and the default policy limits update_port:mac_address to
+	// the admin and network-owner manager roles. Use
+	// openstack_compute_interface_attach_v2 to replace the port without
+	// recreating the instance.
 	MacAddress *string `json:"macAddress,omitempty" tf:"mac_address,omitempty"`
 
 	// A unique name for the port. Changing this
@@ -378,7 +382,11 @@ type PortV2Observation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// Specify a specific MAC address for the port. Changing
-	// this creates a new port.
+	// this creates a new port. Neutron rejects MAC changes on a bound port
+	// (PortBound), and the default policy limits update_port:mac_address to
+	// the admin and network-owner manager roles. Use
+	// openstack_compute_interface_attach_v2 to replace the port without
+	// recreating the instance.
 	MacAddress *string `json:"macAddress,omitempty" tf:"mac_address,omitempty"`
 
 	// A unique name for the port. Changing this
@@ -489,7 +497,11 @@ type PortV2Parameters struct {
 	FixedIP []FixedIPParameters `json:"fixedIp,omitempty" tf:"fixed_ip,omitempty"`
 
 	// Specify a specific MAC address for the port. Changing
-	// this creates a new port.
+	// this creates a new port. Neutron rejects MAC changes on a bound port
+	// (PortBound), and the default policy limits update_port:mac_address to
+	// the admin and network-owner manager roles. Use
+	// openstack_compute_interface_attach_v2 to replace the port without
+	// recreating the instance.
 	// +kubebuilder:validation:Optional
 	MacAddress *string `json:"macAddress,omitempty" tf:"mac_address,omitempty"`
 

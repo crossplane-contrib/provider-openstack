@@ -70,10 +70,9 @@ type ListenerV2InitParameters struct {
 	DefaultPoolID *string `json:"defaultPoolId,omitempty" tf:"default_pool_id,omitempty"`
 
 	// A reference to a Barbican Secrets
-	// container which stores TLS information. This is required if the protocol is
-	// TERMINATED_HTTPS. See
-	// here
-	// for more information.
+	// container that stores TLS information. This is required when the protocol is
+	// TERMINATED_HTTPS. For more information, see the
+	// Octavia TLS-terminated HTTPS load balancer guide.
 	DefaultTLSContainerRef *string `json:"defaultTlsContainerRef,omitempty" tf:"default_tls_container_ref,omitempty"`
 
 	// Human-readable description for the Listener.
@@ -140,14 +139,13 @@ type ListenerV2InitParameters struct {
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
 	// A list of references to Barbican Secrets
-	// containers which store SNI information. See
-	// here
-	// for more information.
+	// containers that store SNI information. For more information, see the
+	// Octavia TLS-terminated HTTPS load balancer guide.
 	SniContainerRefs []*string `json:"sniContainerRefs,omitempty" tf:"sni_container_refs,omitempty"`
 
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// https://docs.openssl.org/1.1.1/man1/ciphers/ for more information.
 	// Supported only in Octavia minor version >= 2.15.
 	TLSCiphers *string `json:"tlsCiphers,omitempty" tf:"tls_ciphers,omitempty"`
 
@@ -228,10 +226,9 @@ type ListenerV2Observation struct {
 	DefaultPoolID *string `json:"defaultPoolId,omitempty" tf:"default_pool_id,omitempty"`
 
 	// A reference to a Barbican Secrets
-	// container which stores TLS information. This is required if the protocol is
-	// TERMINATED_HTTPS. See
-	// here
-	// for more information.
+	// container that stores TLS information. This is required when the protocol is
+	// TERMINATED_HTTPS. For more information, see the
+	// Octavia TLS-terminated HTTPS load balancer guide.
 	DefaultTLSContainerRef *string `json:"defaultTlsContainerRef,omitempty" tf:"default_tls_container_ref,omitempty"`
 
 	// Human-readable description for the Listener.
@@ -291,14 +288,13 @@ type ListenerV2Observation struct {
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
 	// A list of references to Barbican Secrets
-	// containers which store SNI information. See
-	// here
-	// for more information.
+	// containers that store SNI information. For more information, see the
+	// Octavia TLS-terminated HTTPS load balancer guide.
 	SniContainerRefs []*string `json:"sniContainerRefs,omitempty" tf:"sni_container_refs,omitempty"`
 
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// https://docs.openssl.org/1.1.1/man1/ciphers/ for more information.
 	// Supported only in Octavia minor version >= 2.15.
 	TLSCiphers *string `json:"tlsCiphers,omitempty" tf:"tls_ciphers,omitempty"`
 
@@ -397,10 +393,9 @@ type ListenerV2Parameters struct {
 	DefaultPoolID *string `json:"defaultPoolId,omitempty" tf:"default_pool_id,omitempty"`
 
 	// A reference to a Barbican Secrets
-	// container which stores TLS information. This is required if the protocol is
-	// TERMINATED_HTTPS. See
-	// here
-	// for more information.
+	// container that stores TLS information. This is required when the protocol is
+	// TERMINATED_HTTPS. For more information, see the
+	// Octavia TLS-terminated HTTPS load balancer guide.
 	// +kubebuilder:validation:Optional
 	DefaultTLSContainerRef *string `json:"defaultTlsContainerRef,omitempty" tf:"default_tls_container_ref,omitempty"`
 
@@ -478,15 +473,14 @@ type ListenerV2Parameters struct {
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
 	// A list of references to Barbican Secrets
-	// containers which store SNI information. See
-	// here
-	// for more information.
+	// containers that store SNI information. For more information, see the
+	// Octavia TLS-terminated HTTPS load balancer guide.
 	// +kubebuilder:validation:Optional
 	SniContainerRefs []*string `json:"sniContainerRefs,omitempty" tf:"sni_container_refs,omitempty"`
 
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// https://docs.openssl.org/1.1.1/man1/ciphers/ for more information.
 	// Supported only in Octavia minor version >= 2.15.
 	// +kubebuilder:validation:Optional
 	TLSCiphers *string `json:"tlsCiphers,omitempty" tf:"tls_ciphers,omitempty"`

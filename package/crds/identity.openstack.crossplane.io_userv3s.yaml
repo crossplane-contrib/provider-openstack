@@ -302,6 +302,29 @@ spec:
                     - name
                     - namespace
                     type: object
+                  passwordWoSecretRef:
+                    description: The password using write only semantics in order
+                      to not be persisted in the state
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
+                  passwordWoVersion:
+                    description: Used in combination to the password_wo to persist
+                      the password version in the state, if changed will update the
+                      password of the user on Openstack
+                    type: number
                   region:
                     description: |-
                       The region in which to obtain the V3 Keystone client.
@@ -551,6 +574,29 @@ spec:
                     - name
                     - namespace
                     type: object
+                  passwordWoSecretRef:
+                    description: The password using write only semantics in order
+                      to not be persisted in the state
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
+                  passwordWoVersion:
+                    description: Used in combination to the password_wo to persist
+                      the password version in the state, if changed will update the
+                      password of the user on Openstack
+                    type: number
                   region:
                     description: |-
                       The region in which to obtain the V3 Keystone client.
@@ -711,6 +757,11 @@ spec:
                   name:
                     description: The name of the user.
                     type: string
+                  passwordWoVersion:
+                    description: Used in combination to the password_wo to persist
+                      the password version in the state, if changed will update the
+                      password of the user on Openstack
+                    type: number
                   region:
                     description: |-
                       The region in which to obtain the V3 Keystone client.

@@ -73,6 +73,25 @@ spec:
                 type: string
               forProvider:
                 properties:
+                  additionalVips:
+                    description: |-
+                      A list of additional VIPs for the
+                      loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+                      must be on the same network as the primary VIP. Changing this creates a
+                      new loadbalancer. Available only for Octavia minor version 2.26 or
+                      later. Each entry supports:
+                    items:
+                      properties:
+                        ipAddress:
+                          description: |-
+                            The IP address of the additional VIP. If
+                            omitted, an address is allocated from the subnet.
+                          type: string
+                        subnetId:
+                          description: The ID of the subnet for the additional VIP.
+                          type: string
+                      type: object
+                    type: array
                   adminStateUp:
                     description: |-
                       The administrative state of the Loadbalancer.
@@ -156,6 +175,16 @@ spec:
                       The ID of the QoS Policy which will
                       be applied to the Virtual IP (VIP).
                     type: string
+                  vipSgIds:
+                    description: |-
+                      A list of security group IDs that Octavia applies
+                      to the load balancer's VIP. Setting an empty list removes the custom
+                      security groups. Available only for Octavia minor version 2.29 or
+                      later.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
                   vipSubnetId:
                     description: |-
                       The subnet on which to allocate the
@@ -178,6 +207,25 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
+                  additionalVips:
+                    description: |-
+                      A list of additional VIPs for the
+                      loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+                      must be on the same network as the primary VIP. Changing this creates a
+                      new loadbalancer. Available only for Octavia minor version 2.26 or
+                      later. Each entry supports:
+                    items:
+                      properties:
+                        ipAddress:
+                          description: |-
+                            The IP address of the additional VIP. If
+                            omitted, an address is allocated from the subnet.
+                          type: string
+                        subnetId:
+                          description: The ID of the subnet for the additional VIP.
+                          type: string
+                      type: object
+                    type: array
                   adminStateUp:
                     description: |-
                       The administrative state of the Loadbalancer.
@@ -261,6 +309,16 @@ spec:
                       The ID of the QoS Policy which will
                       be applied to the Virtual IP (VIP).
                     type: string
+                  vipSgIds:
+                    description: |-
+                      A list of security group IDs that Octavia applies
+                      to the load balancer's VIP. Setting an empty list removes the custom
+                      security groups. Available only for Octavia minor version 2.29 or
+                      later.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
                   vipSubnetId:
                     description: |-
                       The subnet on which to allocate the
@@ -361,6 +419,25 @@ spec:
             properties:
               atProvider:
                 properties:
+                  additionalVips:
+                    description: |-
+                      A list of additional VIPs for the
+                      loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+                      must be on the same network as the primary VIP. Changing this creates a
+                      new loadbalancer. Available only for Octavia minor version 2.26 or
+                      later. Each entry supports:
+                    items:
+                      properties:
+                        ipAddress:
+                          description: |-
+                            The IP address of the additional VIP. If
+                            omitted, an address is allocated from the subnet.
+                          type: string
+                        subnetId:
+                          description: The ID of the subnet for the additional VIP.
+                          type: string
+                      type: object
+                    type: array
                   adminStateUp:
                     description: |-
                       The administrative state of the Loadbalancer.
@@ -446,6 +523,16 @@ spec:
                       The ID of the QoS Policy which will
                       be applied to the Virtual IP (VIP).
                     type: string
+                  vipSgIds:
+                    description: |-
+                      A list of security group IDs that Octavia applies
+                      to the load balancer's VIP. Setting an empty list removes the custom
+                      security groups. Available only for Octavia minor version 2.29 or
+                      later.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
                   vipSubnetId:
                     description: |-
                       The subnet on which to allocate the

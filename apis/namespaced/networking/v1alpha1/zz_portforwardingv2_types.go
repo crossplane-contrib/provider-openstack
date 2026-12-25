@@ -23,9 +23,16 @@ type PortforwardingV2InitParameters struct {
 	// updates the description of an existing port forwarding.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// The TCP/UDP/other protocol port number of the port forwarding. Changing this
-	// updates the external_port of an existing port forwarding.
+	// The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+	// external_port_range; exactly one of them must be set. Changing this updates the external_port of an
+	// existing port forwarding.
 	ExternalPort *float64 `json:"externalPort,omitempty" tf:"external_port,omitempty"`
+
+	// The TCP/UDP/other protocol port range of the port forwarding, as
+	// "min:max". Conflicts with external_port; exactly one of them must be set. A range must either be as long as
+	// the internal range, or map to a single internal_port. Changing this updates the external_port_range of an
+	// existing port forwarding.
+	ExternalPortRange *string `json:"externalPortRange,omitempty" tf:"external_port_range,omitempty"`
 
 	// The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
 	FloatingipID *string `json:"floatingipId,omitempty" tf:"floatingip_id,omitempty"`
@@ -35,12 +42,18 @@ type PortforwardingV2InitParameters struct {
 	InternalIPAddress *string `json:"internalIpAddress,omitempty" tf:"internal_ip_address,omitempty"`
 
 	// The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-	// port forwarding. Changing this updates the internal_port of an existing port forwarding.
+	// port forwarding. Conflicts with internal_port_range; exactly one of them must be set. Changing this updates the
+	// internal_port of an existing port forwarding.
 	InternalPort *float64 `json:"internalPort,omitempty" tf:"internal_port,omitempty"`
 
 	// The ID of the Neutron port associated with the port forwarding. Changing
 	// this updates the internal_port_id of an existing port forwarding.
 	InternalPortID *string `json:"internalPortId,omitempty" tf:"internal_port_id,omitempty"`
+
+	// The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+	// associated to the port forwarding, as "min:max". Conflicts with internal_port; exactly one of them must be
+	// set. Changing this updates the internal_port_range of an existing port forwarding.
+	InternalPortRange *string `json:"internalPortRange,omitempty" tf:"internal_port_range,omitempty"`
 
 	// The IP protocol used in the port forwarding. Changing this updates the protocol
 	// of an existing port forwarding.
@@ -59,9 +72,16 @@ type PortforwardingV2Observation struct {
 	// updates the description of an existing port forwarding.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// The TCP/UDP/other protocol port number of the port forwarding. Changing this
-	// updates the external_port of an existing port forwarding.
+	// The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+	// external_port_range; exactly one of them must be set. Changing this updates the external_port of an
+	// existing port forwarding.
 	ExternalPort *float64 `json:"externalPort,omitempty" tf:"external_port,omitempty"`
+
+	// The TCP/UDP/other protocol port range of the port forwarding, as
+	// "min:max". Conflicts with external_port; exactly one of them must be set. A range must either be as long as
+	// the internal range, or map to a single internal_port. Changing this updates the external_port_range of an
+	// existing port forwarding.
+	ExternalPortRange *string `json:"externalPortRange,omitempty" tf:"external_port_range,omitempty"`
 
 	// The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
 	FloatingipID *string `json:"floatingipId,omitempty" tf:"floatingip_id,omitempty"`
@@ -74,12 +94,18 @@ type PortforwardingV2Observation struct {
 	InternalIPAddress *string `json:"internalIpAddress,omitempty" tf:"internal_ip_address,omitempty"`
 
 	// The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-	// port forwarding. Changing this updates the internal_port of an existing port forwarding.
+	// port forwarding. Conflicts with internal_port_range; exactly one of them must be set. Changing this updates the
+	// internal_port of an existing port forwarding.
 	InternalPort *float64 `json:"internalPort,omitempty" tf:"internal_port,omitempty"`
 
 	// The ID of the Neutron port associated with the port forwarding. Changing
 	// this updates the internal_port_id of an existing port forwarding.
 	InternalPortID *string `json:"internalPortId,omitempty" tf:"internal_port_id,omitempty"`
+
+	// The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+	// associated to the port forwarding, as "min:max". Conflicts with internal_port; exactly one of them must be
+	// set. Changing this updates the internal_port_range of an existing port forwarding.
+	InternalPortRange *string `json:"internalPortRange,omitempty" tf:"internal_port_range,omitempty"`
 
 	// The IP protocol used in the port forwarding. Changing this updates the protocol
 	// of an existing port forwarding.
@@ -99,10 +125,18 @@ type PortforwardingV2Parameters struct {
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// The TCP/UDP/other protocol port number of the port forwarding. Changing this
-	// updates the external_port of an existing port forwarding.
+	// The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+	// external_port_range; exactly one of them must be set. Changing this updates the external_port of an
+	// existing port forwarding.
 	// +kubebuilder:validation:Optional
 	ExternalPort *float64 `json:"externalPort,omitempty" tf:"external_port,omitempty"`
+
+	// The TCP/UDP/other protocol port range of the port forwarding, as
+	// "min:max". Conflicts with external_port; exactly one of them must be set. A range must either be as long as
+	// the internal range, or map to a single internal_port. Changing this updates the external_port_range of an
+	// existing port forwarding.
+	// +kubebuilder:validation:Optional
+	ExternalPortRange *string `json:"externalPortRange,omitempty" tf:"external_port_range,omitempty"`
 
 	// The ID of the Neutron floating IP address. Changing this creates a new port forwarding.
 	// +kubebuilder:validation:Optional
@@ -114,7 +148,8 @@ type PortforwardingV2Parameters struct {
 	InternalIPAddress *string `json:"internalIpAddress,omitempty" tf:"internal_ip_address,omitempty"`
 
 	// The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-	// port forwarding. Changing this updates the internal_port of an existing port forwarding.
+	// port forwarding. Conflicts with internal_port_range; exactly one of them must be set. Changing this updates the
+	// internal_port of an existing port forwarding.
 	// +kubebuilder:validation:Optional
 	InternalPort *float64 `json:"internalPort,omitempty" tf:"internal_port,omitempty"`
 
@@ -122,6 +157,12 @@ type PortforwardingV2Parameters struct {
 	// this updates the internal_port_id of an existing port forwarding.
 	// +kubebuilder:validation:Optional
 	InternalPortID *string `json:"internalPortId,omitempty" tf:"internal_port_id,omitempty"`
+
+	// The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+	// associated to the port forwarding, as "min:max". Conflicts with internal_port; exactly one of them must be
+	// set. Changing this updates the internal_port_range of an existing port forwarding.
+	// +kubebuilder:validation:Optional
+	InternalPortRange *string `json:"internalPortRange,omitempty" tf:"internal_port_range,omitempty"`
 
 	// The IP protocol used in the port forwarding. Changing this updates the protocol
 	// of an existing port forwarding.
@@ -172,10 +213,8 @@ type PortforwardingV2Status struct {
 type PortforwardingV2 struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
-	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.externalPort) || (has(self.initProvider) && has(self.initProvider.externalPort))",message="spec.forProvider.externalPort is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.floatingipId) || (has(self.initProvider) && has(self.initProvider.floatingipId))",message="spec.forProvider.floatingipId is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.internalIpAddress) || (has(self.initProvider) && has(self.initProvider.internalIpAddress))",message="spec.forProvider.internalIpAddress is a required parameter"
-	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.internalPort) || (has(self.initProvider) && has(self.initProvider.internalPort))",message="spec.forProvider.internalPort is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.internalPortId) || (has(self.initProvider) && has(self.initProvider.internalPortId))",message="spec.forProvider.internalPortId is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.protocol) || (has(self.initProvider) && has(self.initProvider.protocol))",message="spec.forProvider.protocol is a required parameter"
 	Spec   PortforwardingV2Spec   `json:"spec"`

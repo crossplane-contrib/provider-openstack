@@ -157,7 +157,7 @@ type ClusterV1Observation struct {
 
 	StackID *string `json:"stackId,omitempty" tf:"stack_id,omitempty"`
 
-	// The time at which node group was created.
+	// The time at which node group was last updated.
 	UpdatedAt *string `json:"updatedAt,omitempty" tf:"updated_at,omitempty"`
 
 	UserID *string `json:"userId,omitempty" tf:"user_id,omitempty"`

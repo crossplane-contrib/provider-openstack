@@ -39,7 +39,7 @@ type TransferAcceptV2InitParameters struct {
 
 	// The region in which to obtain the V2 DNS client.
 	// If omitted, the region argument of the provider is used.
-	// Changing this creates a new DNS zone zone transfer accept.
+	// Changing this creates a new DNS zone transfer accept.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
 	// Map of additional options. Changing this creates a
@@ -75,7 +75,7 @@ type TransferAcceptV2Observation struct {
 
 	// The region in which to obtain the V2 DNS client.
 	// If omitted, the region argument of the provider is used.
-	// Changing this creates a new DNS zone zone transfer accept.
+	// Changing this creates a new DNS zone transfer accept.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
 	// Map of additional options. Changing this creates a
@@ -111,7 +111,7 @@ type TransferAcceptV2Parameters struct {
 
 	// The region in which to obtain the V2 DNS client.
 	// If omitted, the region argument of the provider is used.
-	// Changing this creates a new DNS zone zone transfer accept.
+	// Changing this creates a new DNS zone transfer accept.
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 

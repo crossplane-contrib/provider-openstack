@@ -88,6 +88,15 @@ spec:
                       cert, or cephx. cephx support requires an OpenStack environment that supports
                       Shared Filesystem microversion 2.13 (Mitaka) or later.
                     type: string
+                  metadata:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      One or more metadata key and value pairs for the share
+                      access rule as a dictionary of strings. Requires an OpenStack environment that
+                      supports Shared Filesystem microversion 2.45 (Antelope) or later.
+                    type: object
+                    x-kubernetes-map-type: granular
                   region:
                     description: |-
                       The region in which to obtain the V2 Shared File System
@@ -202,6 +211,15 @@ spec:
                       cert, or cephx. cephx support requires an OpenStack environment that supports
                       Shared Filesystem microversion 2.13 (Mitaka) or later.
                     type: string
+                  metadata:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      One or more metadata key and value pairs for the share
+                      access rule as a dictionary of strings. Requires an OpenStack environment that
+                      supports Shared Filesystem microversion 2.45 (Antelope) or later.
+                    type: object
+                    x-kubernetes-map-type: granular
                   region:
                     description: |-
                       The region in which to obtain the V2 Shared File System
@@ -410,6 +428,15 @@ spec:
                   id:
                     description: The unique ID for the Share Access.
                     type: string
+                  metadata:
+                    additionalProperties:
+                      type: string
+                    description: |-
+                      One or more metadata key and value pairs for the share
+                      access rule as a dictionary of strings. Requires an OpenStack environment that
+                      supports Shared Filesystem microversion 2.45 (Antelope) or later.
+                    type: object
+                    x-kubernetes-map-type: granular
                   region:
                     description: |-
                       The region in which to obtain the V2 Shared File System

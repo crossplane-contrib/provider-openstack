@@ -311,7 +311,7 @@ type ClustertemplateV1Observation struct {
 	// the cluster. Changing this updates the attribute of the existing cluster.
 	TLSDisabled *bool `json:"tlsDisabled,omitempty" tf:"tls_disabled,omitempty"`
 
-	// The time at which cluster template was created.
+	// The time at which cluster template was last updated.
 	UpdatedAt *string `json:"updatedAt,omitempty" tf:"updated_at,omitempty"`
 
 	// The user of the cluster template. Required if admin

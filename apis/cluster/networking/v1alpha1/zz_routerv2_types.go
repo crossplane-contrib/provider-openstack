@@ -97,6 +97,10 @@ type RouterV2InitParameters struct {
 	// IP. Conflicts with an external_fixed_ip argument.
 	ExternalSubnetIds []*string `json:"externalSubnetIds,omitempty" tf:"external_subnet_ids,omitempty"`
 
+	// The flavor ID to use for the router. Changing this
+	// creates a new router.
+	FlavorID *string `json:"flavorId,omitempty" tf:"flavor_id,omitempty"`
+
 	// A unique name for the router. Changing this
 	// updates the name of an existing router.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -111,7 +115,7 @@ type RouterV2InitParameters struct {
 	// +listType=set
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// The owner of the floating IP. Required if admin wants
+	// The owner of the router. Required if admin wants
 	// to create a router for another tenant. Changing this creates a new router.
 	TenantID *string `json:"tenantId,omitempty" tf:"tenant_id,omitempty"`
 
@@ -181,6 +185,10 @@ type RouterV2Observation struct {
 	// IP. Conflicts with an external_fixed_ip argument.
 	ExternalSubnetIds []*string `json:"externalSubnetIds,omitempty" tf:"external_subnet_ids,omitempty"`
 
+	// The flavor ID to use for the router. Changing this
+	// creates a new router.
+	FlavorID *string `json:"flavorId,omitempty" tf:"flavor_id,omitempty"`
+
 	// ID of the router.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
@@ -198,7 +206,7 @@ type RouterV2Observation struct {
 	// +listType=set
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// The owner of the floating IP. Required if admin wants
+	// The owner of the router. Required if admin wants
 	// to create a router for another tenant. Changing this creates a new router.
 	TenantID *string `json:"tenantId,omitempty" tf:"tenant_id,omitempty"`
 
@@ -272,6 +280,11 @@ type RouterV2Parameters struct {
 	// +kubebuilder:validation:Optional
 	ExternalSubnetIds []*string `json:"externalSubnetIds,omitempty" tf:"external_subnet_ids,omitempty"`
 
+	// The flavor ID to use for the router. Changing this
+	// creates a new router.
+	// +kubebuilder:validation:Optional
+	FlavorID *string `json:"flavorId,omitempty" tf:"flavor_id,omitempty"`
+
 	// A unique name for the router. Changing this
 	// updates the name of an existing router.
 	// +kubebuilder:validation:Optional
@@ -289,7 +302,7 @@ type RouterV2Parameters struct {
 	// +listType=set
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// The owner of the floating IP. Required if admin wants
+	// The owner of the router. Required if admin wants
 	// to create a router for another tenant. Changing this creates a new router.
 	// +kubebuilder:validation:Optional
 	TenantID *string `json:"tenantId,omitempty" tf:"tenant_id,omitempty"`

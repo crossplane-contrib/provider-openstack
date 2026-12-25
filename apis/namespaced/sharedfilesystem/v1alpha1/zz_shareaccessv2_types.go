@@ -31,6 +31,12 @@ type ShareAccessV2InitParameters struct {
 	// Shared Filesystem microversion 2.13 (Mitaka) or later.
 	AccessType *string `json:"accessType,omitempty" tf:"access_type,omitempty"`
 
+	// One or more metadata key and value pairs for the share
+	// access rule as a dictionary of strings. Requires an OpenStack environment that
+	// supports Shared Filesystem microversion 2.45 (Antelope) or later.
+	// +mapType=granular
+	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
+
 	// The region in which to obtain the V2 Shared File System
 	// client. A Shared File System client is needed to create a share access.
 	// Changing this creates a new share access.
@@ -67,6 +73,12 @@ type ShareAccessV2Observation struct {
 	// The unique ID for the Share Access.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
+	// One or more metadata key and value pairs for the share
+	// access rule as a dictionary of strings. Requires an OpenStack environment that
+	// supports Shared Filesystem microversion 2.45 (Antelope) or later.
+	// +mapType=granular
+	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
+
 	// The region in which to obtain the V2 Shared File System
 	// client. A Shared File System client is needed to create a share access.
 	// Changing this creates a new share access.
@@ -95,6 +107,13 @@ type ShareAccessV2Parameters struct {
 	// Shared Filesystem microversion 2.13 (Mitaka) or later.
 	// +kubebuilder:validation:Optional
 	AccessType *string `json:"accessType,omitempty" tf:"access_type,omitempty"`
+
+	// One or more metadata key and value pairs for the share
+	// access rule as a dictionary of strings. Requires an OpenStack environment that
+	// supports Shared Filesystem microversion 2.45 (Antelope) or later.
+	// +kubebuilder:validation:Optional
+	// +mapType=granular
+	Metadata map[string]*string `json:"metadata,omitempty" tf:"metadata,omitempty"`
 
 	// The region in which to obtain the V2 Shared File System
 	// client. A Shared File System client is needed to create a share access.

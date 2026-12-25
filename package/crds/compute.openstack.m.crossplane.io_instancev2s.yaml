@@ -337,8 +337,11 @@ spec:
                     type: array
                   configDrive:
                     description: |-
-                      Whether to use the config_drive feature to
-                      configure the instance. Changing this creates a new server.
+                      Whether to attach a config drive
+                      to the instance. A config drive is a small read-only disk that Nova attaches
+                      at boot to deliver instance metadata. Defaults to false, in which case the guest
+                      fetches metadata from the network metadata service at 169.254.169.254.
+                      Changing this creates a new server.
                     type: boolean
                   flavorId:
                     description: |-
@@ -580,7 +583,11 @@ spec:
                         port:
                           description: |-
                             The port UUID of a
-                            network to attach to the server. Changing this creates a new server.
+                            network to attach to the server. Changing this creates a new server. A
+                            change to the port itself, such as mac_address, replaces the port and
+                            therefore the server; attach the port with
+                            openstack_compute_interface_attach_v2 to replace it without recreating
+                            the server.
                           type: string
                         portRef:
                           description: Reference to a PortV2 in networking to populate
@@ -746,12 +753,12 @@ spec:
                           type: string
                         query:
                           description: |-
-                            A conditional query that a compute node must pass in
-                            order to host an instance. The query must use the JsonFilter syntax
-                            which is described
-                            here.
-                            At this time, only simple queries are supported. Compound queries using
-                            and, or, or not are not supported. An example of a simple query is:
+                            A conditional query that a compute node must satisfy in
+                            order to host an instance. The query must use the JsonFilter syntax, which is
+                            described in the
+                            Nova scheduler JsonFilter documentation.
+                            At this time, only simple queries are supported. Compound queries using and,
+                            or, or not are not supported. An example of a simple query is:
                           items:
                             type: string
                           type: array
@@ -1194,8 +1201,11 @@ spec:
                     type: array
                   configDrive:
                     description: |-
-                      Whether to use the config_drive feature to
-                      configure the instance. Changing this creates a new server.
+                      Whether to attach a config drive
+                      to the instance. A config drive is a small read-only disk that Nova attaches
+                      at boot to deliver instance metadata. Defaults to false, in which case the guest
+                      fetches metadata from the network metadata service at 169.254.169.254.
+                      Changing this creates a new server.
                     type: boolean
                   flavorId:
                     description: |-
@@ -1437,7 +1447,11 @@ spec:
                         port:
                           description: |-
                             The port UUID of a
-                            network to attach to the server. Changing this creates a new server.
+                            network to attach to the server. Changing this creates a new server. A
+                            change to the port itself, such as mac_address, replaces the port and
+                            therefore the server; attach the port with
+                            openstack_compute_interface_attach_v2 to replace it without recreating
+                            the server.
                           type: string
                         portRef:
                           description: Reference to a PortV2 in networking to populate
@@ -1603,12 +1617,12 @@ spec:
                           type: string
                         query:
                           description: |-
-                            A conditional query that a compute node must pass in
-                            order to host an instance. The query must use the JsonFilter syntax
-                            which is described
-                            here.
-                            At this time, only simple queries are supported. Compound queries using
-                            and, or, or not are not supported. An example of a simple query is:
+                            A conditional query that a compute node must satisfy in
+                            order to host an instance. The query must use the JsonFilter syntax, which is
+                            described in the
+                            Nova scheduler JsonFilter documentation.
+                            At this time, only simple queries are supported. Compound queries using and,
+                            or, or not are not supported. An example of a simple query is:
                           items:
                             type: string
                           type: array
@@ -1947,8 +1961,11 @@ spec:
                     type: array
                   configDrive:
                     description: |-
-                      Whether to use the config_drive feature to
-                      configure the instance. Changing this creates a new server.
+                      Whether to attach a config drive
+                      to the instance. A config drive is a small read-only disk that Nova attaches
+                      at boot to deliver instance metadata. Defaults to false, in which case the guest
+                      fetches metadata from the network metadata service at 169.254.169.254.
+                      Changing this creates a new server.
                     type: boolean
                   created:
                     description: The creation time of the instance.
@@ -2037,7 +2054,11 @@ spec:
                         port:
                           description: |-
                             The port UUID of a
-                            network to attach to the server. Changing this creates a new server.
+                            network to attach to the server. Changing this creates a new server. A
+                            change to the port itself, such as mac_address, replaces the port and
+                            therefore the server; attach the port with
+                            openstack_compute_interface_attach_v2 to replace it without recreating
+                            the server.
                           type: string
                         uuid:
                           description: |-
@@ -2121,12 +2142,12 @@ spec:
                           type: string
                         query:
                           description: |-
-                            A conditional query that a compute node must pass in
-                            order to host an instance. The query must use the JsonFilter syntax
-                            which is described
-                            here.
-                            At this time, only simple queries are supported. Compound queries using
-                            and, or, or not are not supported. An example of a simple query is:
+                            A conditional query that a compute node must satisfy in
+                            order to host an instance. The query must use the JsonFilter syntax, which is
+                            described in the
+                            Nova scheduler JsonFilter documentation.
+                            At this time, only simple queries are supported. Compound queries using and,
+                            or, or not are not supported. An example of a simple query is:
                           items:
                             type: string
                           type: array

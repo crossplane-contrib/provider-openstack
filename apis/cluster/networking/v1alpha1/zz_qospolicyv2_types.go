@@ -102,7 +102,7 @@ type QosPolicyV2Observation struct {
 	// +listType=set
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// The time at which QoS policy was created.
+	// The time at which QoS policy was last updated.
 	UpdatedAt *string `json:"updatedAt,omitempty" tf:"updated_at,omitempty"`
 
 	// Map of additional options.

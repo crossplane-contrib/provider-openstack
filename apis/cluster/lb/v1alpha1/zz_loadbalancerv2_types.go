@@ -16,7 +16,46 @@ import (
 	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 )
 
+type AdditionalVipsInitParameters struct {
+
+	// The IP address of the additional VIP. If
+	// omitted, an address is allocated from the subnet.
+	IPAddress *string `json:"ipAddress,omitempty" tf:"ip_address,omitempty"`
+
+	// The ID of the subnet for the additional VIP.
+	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
+}
+
+type AdditionalVipsObservation struct {
+
+	// The IP address of the additional VIP. If
+	// omitted, an address is allocated from the subnet.
+	IPAddress *string `json:"ipAddress,omitempty" tf:"ip_address,omitempty"`
+
+	// The ID of the subnet for the additional VIP.
+	SubnetID *string `json:"subnetId,omitempty" tf:"subnet_id,omitempty"`
+}
+
+type AdditionalVipsParameters struct {
+
+	// The IP address of the additional VIP. If
+	// omitted, an address is allocated from the subnet.
+	// +kubebuilder:validation:Optional
+	IPAddress *string `json:"ipAddress,omitempty" tf:"ip_address,omitempty"`
+
+	// The ID of the subnet for the additional VIP.
+	// +kubebuilder:validation:Optional
+	SubnetID *string `json:"subnetId" tf:"subnet_id,omitempty"`
+}
+
 type LoadbalancerV2InitParameters struct {
+
+	// A list of additional VIPs for the
+	// loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+	// must be on the same network as the primary VIP. Changing this creates a
+	// new loadbalancer. Available only for Octavia minor version 2.26 or
+	// later. Each entry supports:
+	AdditionalVips []AdditionalVipsInitParameters `json:"additionalVips,omitempty" tf:"additional_vips,omitempty"`
 
 	// The administrative state of the Loadbalancer.
 	// A valid value is true (UP) or false (DOWN).
@@ -84,6 +123,13 @@ type LoadbalancerV2InitParameters struct {
 	// be applied to the Virtual IP (VIP).
 	VipQosPolicyID *string `json:"vipQosPolicyId,omitempty" tf:"vip_qos_policy_id,omitempty"`
 
+	// A list of security group IDs that Octavia applies
+	// to the load balancer's VIP. Setting an empty list removes the custom
+	// security groups. Available only for Octavia minor version 2.29 or
+	// later.
+	// +listType=set
+	VipSgIds []*string `json:"vipSgIds,omitempty" tf:"vip_sg_ids,omitempty"`
+
 	// The subnet on which to allocate the
 	// Loadbalancer's address. A tenant can only create Loadbalancers on networks
 	// authorized by policy (e.g. networks that belong to them or networks that
@@ -93,6 +139,13 @@ type LoadbalancerV2InitParameters struct {
 }
 
 type LoadbalancerV2Observation struct {
+
+	// A list of additional VIPs for the
+	// loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+	// must be on the same network as the primary VIP. Changing this creates a
+	// new loadbalancer. Available only for Octavia minor version 2.26 or
+	// later. Each entry supports:
+	AdditionalVips []AdditionalVipsObservation `json:"additionalVips,omitempty" tf:"additional_vips,omitempty"`
 
 	// The administrative state of the Loadbalancer.
 	// A valid value is true (UP) or false (DOWN).
@@ -162,6 +215,13 @@ type LoadbalancerV2Observation struct {
 	// be applied to the Virtual IP (VIP).
 	VipQosPolicyID *string `json:"vipQosPolicyId,omitempty" tf:"vip_qos_policy_id,omitempty"`
 
+	// A list of security group IDs that Octavia applies
+	// to the load balancer's VIP. Setting an empty list removes the custom
+	// security groups. Available only for Octavia minor version 2.29 or
+	// later.
+	// +listType=set
+	VipSgIds []*string `json:"vipSgIds,omitempty" tf:"vip_sg_ids,omitempty"`
+
 	// The subnet on which to allocate the
 	// Loadbalancer's address. A tenant can only create Loadbalancers on networks
 	// authorized by policy (e.g. networks that belong to them or networks that
@@ -171,6 +231,14 @@ type LoadbalancerV2Observation struct {
 }
 
 type LoadbalancerV2Parameters struct {
+
+	// A list of additional VIPs for the
+	// loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+	// must be on the same network as the primary VIP. Changing this creates a
+	// new loadbalancer. Available only for Octavia minor version 2.26 or
+	// later. Each entry supports:
+	// +kubebuilder:validation:Optional
+	AdditionalVips []AdditionalVipsParameters `json:"additionalVips,omitempty" tf:"additional_vips,omitempty"`
 
 	// The administrative state of the Loadbalancer.
 	// A valid value is true (UP) or false (DOWN).
@@ -251,6 +319,14 @@ type LoadbalancerV2Parameters struct {
 	// be applied to the Virtual IP (VIP).
 	// +kubebuilder:validation:Optional
 	VipQosPolicyID *string `json:"vipQosPolicyId,omitempty" tf:"vip_qos_policy_id,omitempty"`
+
+	// A list of security group IDs that Octavia applies
+	// to the load balancer's VIP. Setting an empty list removes the custom
+	// security groups. Available only for Octavia minor version 2.29 or
+	// later.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	VipSgIds []*string `json:"vipSgIds,omitempty" tf:"vip_sg_ids,omitempty"`
 
 	// The subnet on which to allocate the
 	// Loadbalancer's address. A tenant can only create Loadbalancers on networks

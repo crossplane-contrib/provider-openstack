@@ -144,6 +144,11 @@ spec:
                     items:
                       type: string
                     type: array
+                  flavorId:
+                    description: |-
+                      The flavor ID to use for the router. Changing this
+                      creates a new router.
+                    type: string
                   name:
                     description: |-
                       A unique name for the router. Changing this
@@ -164,7 +169,7 @@ spec:
                     x-kubernetes-list-type: set
                   tenantId:
                     description: |-
-                      The owner of the floating IP. Required if admin wants
+                      The owner of the router. Required if admin wants
                       to create a router for another tenant. Changing this creates a new router.
                     type: string
                   valueSpecs:
@@ -269,6 +274,11 @@ spec:
                     items:
                       type: string
                     type: array
+                  flavorId:
+                    description: |-
+                      The flavor ID to use for the router. Changing this
+                      creates a new router.
+                    type: string
                   name:
                     description: |-
                       A unique name for the router. Changing this
@@ -289,7 +299,7 @@ spec:
                     x-kubernetes-list-type: set
                   tenantId:
                     description: |-
-                      The owner of the floating IP. Required if admin wants
+                      The owner of the router. Required if admin wants
                       to create a router for another tenant. Changing this creates a new router.
                     type: string
                   valueSpecs:
@@ -480,6 +490,11 @@ spec:
                     items:
                       type: string
                     type: array
+                  flavorId:
+                    description: |-
+                      The flavor ID to use for the router. Changing this
+                      creates a new router.
+                    type: string
                   id:
                     description: ID of the router.
                     type: string
@@ -503,7 +518,7 @@ spec:
                     x-kubernetes-list-type: set
                   tenantId:
                     description: |-
-                      The owner of the floating IP. Required if admin wants
+                      The owner of the router. Required if admin wants
                       to create a router for another tenant. Changing this creates a new router.
                     type: string
                   valueSpecs:

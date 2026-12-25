@@ -46,10 +46,9 @@ type SchedulerHintsInitParameters struct {
 	// scheduled on the same host as the instance.
 	LocalToInstance *string `json:"localToInstance,omitempty" tf:"local_to_instance,omitempty"`
 
-	// A conditional query that a back-end must pass in
-	// order to host a volume. The query must use the JsonFilter syntax
-	// which is described
-	// here.
+	// A conditional query that a back-end must satisfy in order
+	// to host a volume. The query must use the JsonFilter syntax which is described in the
+	// Cinder scheduler JsonFilter documentation.
 	// At this time, only simple queries are supported. Compound queries using
 	// and, or, or not are not supported. An example of a simple query is:
 	Query *string `json:"query,omitempty" tf:"query,omitempty"`
@@ -74,10 +73,9 @@ type SchedulerHintsObservation struct {
 	// scheduled on the same host as the instance.
 	LocalToInstance *string `json:"localToInstance,omitempty" tf:"local_to_instance,omitempty"`
 
-	// A conditional query that a back-end must pass in
-	// order to host a volume. The query must use the JsonFilter syntax
-	// which is described
-	// here.
+	// A conditional query that a back-end must satisfy in order
+	// to host a volume. The query must use the JsonFilter syntax which is described in the
+	// Cinder scheduler JsonFilter documentation.
 	// At this time, only simple queries are supported. Compound queries using
 	// and, or, or not are not supported. An example of a simple query is:
 	Query *string `json:"query,omitempty" tf:"query,omitempty"`
@@ -105,10 +103,9 @@ type SchedulerHintsParameters struct {
 	// +kubebuilder:validation:Optional
 	LocalToInstance *string `json:"localToInstance,omitempty" tf:"local_to_instance,omitempty"`
 
-	// A conditional query that a back-end must pass in
-	// order to host a volume. The query must use the JsonFilter syntax
-	// which is described
-	// here.
+	// A conditional query that a back-end must satisfy in order
+	// to host a volume. The query must use the JsonFilter syntax which is described in the
+	// Cinder scheduler JsonFilter documentation.
 	// At this time, only simple queries are supported. Compound queries using
 	// and, or, or not are not supported. An example of a simple query is:
 	// +kubebuilder:validation:Optional

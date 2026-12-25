@@ -286,7 +286,7 @@ spec:
                     type: array
                     x-kubernetes-list-type: set
                   updatedAt:
-                    description: The time at which QoS policy was created.
+                    description: The time at which QoS policy was last updated.
                     type: string
                   valueSpecs:
                     additionalProperties:

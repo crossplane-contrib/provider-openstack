@@ -139,10 +139,9 @@ spec:
                           type: string
                         query:
                           description: |-
-                            A conditional query that a back-end must pass in
-                            order to host a volume. The query must use the JsonFilter syntax
-                            which is described
-                            here.
+                            A conditional query that a back-end must satisfy in order
+                            to host a volume. The query must use the JsonFilter syntax which is described in the
+                            Cinder scheduler JsonFilter documentation.
                             At this time, only simple queries are supported. Compound queries using
                             and, or, or not are not supported. An example of a simple query is:
                           type: string
@@ -278,10 +277,9 @@ spec:
                           type: string
                         query:
                           description: |-
-                            A conditional query that a back-end must pass in
-                            order to host a volume. The query must use the JsonFilter syntax
-                            which is described
-                            here.
+                            A conditional query that a back-end must satisfy in order
+                            to host a volume. The query must use the JsonFilter syntax which is described in the
+                            Cinder scheduler JsonFilter documentation.
                             At this time, only simple queries are supported. Compound queries using
                             and, or, or not are not supported. An example of a simple query is:
                           type: string
@@ -489,10 +487,9 @@ spec:
                           type: string
                         query:
                           description: |-
-                            A conditional query that a back-end must pass in
-                            order to host a volume. The query must use the JsonFilter syntax
-                            which is described
-                            here.
+                            A conditional query that a back-end must satisfy in order
+                            to host a volume. The query must use the JsonFilter syntax which is described in the
+                            Cinder scheduler JsonFilter documentation.
                             At this time, only simple queries are supported. Compound queries using
                             and, or, or not are not supported. An example of a simple query is:
                           type: string

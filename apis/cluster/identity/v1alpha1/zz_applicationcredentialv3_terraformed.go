@@ -24,7 +24,7 @@ func (mg *ApplicationCredentialV3) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this ApplicationCredentialV3
 func (tr *ApplicationCredentialV3) GetConnectionDetailsMapping() map[string]string {
-	return map[string]string{"secret": "secretSecretRef"}
+	return map[string]string{"secret": "secretSecretRef", "secret_wo": "secretWoSecretRef"}
 }
 
 // GetObservation of this ApplicationCredentialV3

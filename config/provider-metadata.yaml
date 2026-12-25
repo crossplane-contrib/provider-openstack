@@ -30,7 +30,8 @@ resources:
                 A Networking client is needed to create a BGP VPN network association. If
                 omitted, the region argument of the provider is used. Changing this creates
                 a new BGP VPN network association.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_bgpvpn_network_associate_v2.association_1 2145aaa9-edaa-44fb-9815-e47a96677a72/67bb952a-f9d1-4fc8-ae84-082253a879d4
     openstack_bgpvpn_port_associate_v2:
         subCategory: BGP VPN / Neutron
         description: Manages a V2 BGP VPN port association resource within OpenStack.
@@ -85,7 +86,8 @@ resources:
                 - (Required) Can be prefix or bgpvpn. For the prefix type, the
                 CIDR prefix (v4 or v6) must be specified in the prefix key. For the
                 bgpvpn type, the BGP VPN ID must be specified in the bgpvpn_id key.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_bgpvpn_port_associate_v2.association_1 5bb44ecf-f8fe-4d75-8fc5-313f96ee2696/8f8fc660-3f28-414e-896a-0c7c51162fcf
     openstack_bgpvpn_router_associate_v2:
         subCategory: BGP VPN / Neutron
         description: Manages a V2 BGP VPN router association resource within OpenStack.
@@ -119,7 +121,8 @@ resources:
             router_id: |-
                 - (Required) The ID of the router to be associated with the BGP
                 VPN. Changing this creates a new BGP VPN router association.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_bgpvpn_router_associate_v2.association_1 e26d509e-fc2d-4fb5-8562-619911a9a6bc/3cc9df2d-80db-4536-8ba6-295d1d0f723f
     openstack_bgpvpn_v2:
         subCategory: BGP VPN / Neutron
         description: Manages a V2 BGP VPN service resource within OpenStack.
@@ -182,7 +185,8 @@ resources:
             vni: |-
                 - (Optional) The globally-assigned VXLAN VNI for the BGP VPN. Changing
                 this creates a new BGP VPN.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_bgpvpn_v2.bgpvpn_1 1eec2c66-6be2-4305-af3f-354c9b81f18c
     openstack_blockstorage_qos_association_v3:
         subCategory: Block Storage / Cinder
         description: Manages a V3 Qos association resource within OpenStack.
@@ -222,7 +226,8 @@ resources:
             volume_type_id: |-
                 - (Required) ID of the volume_type to associate.
                 Changing this creates a new qos association.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_blockstorage_qos_association_v3.qos_association 941793f0-0a34-4bc4-b72e-a6326ae58283/ea257959-eeb1-4c10-8d33-26f0409a755d
     openstack_blockstorage_qos_v3:
         subCategory: Block Storage / Cinder
         description: Manages a V3 Quality-Of-Servirce (qos) resource within OpenStack.
@@ -250,7 +255,8 @@ resources:
                 the region argument of the provider is used. Changing this creates
                 a new qos.
             specs: '- (Optional) Key/Value pairs of specs for the qos.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_blockstorage_qos_v3.qos 941793f0-0a34-4bc4-b72e-a6326ae58283
     openstack_blockstorage_quotaset_v3:
         subCategory: Block Storage / Cinder
         description: Manages a V3 quotaset resource within OpenStack.
@@ -314,7 +320,8 @@ resources:
             volumes: |-
                 - (Optional) Quota value for volumes. Changing this updates the
                 existing quotaset.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_blockstorage_quotaset_v3.quotaset_1 2a0f2240-c5e6-41de-896d-e80d97428d6b/region_1
     openstack_blockstorage_volume_attach_v3:
         subCategory: Block Storage / Cinder
         description: Creates an attachment connection to a Block Storage volume
@@ -371,7 +378,15 @@ resources:
             wwpn: |-
                 - (Optional) An array of wwpn strings. Used for Fibre Channel
                 connections.
-        importStatements: []
+        importStatements:
+            - |-
+              iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --interface default --op new
+              iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --op update -n node.session.auth.authmethod -v ${self.data.auth_method}
+              iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --op update -n node.session.auth.username -v ${self.data.auth_username}
+              iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --op update -n node.session.auth.password -v ${self.data.auth_password}
+              iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --login
+              iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --op update -n node.startup -v automatic
+              iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --rescan
     openstack_blockstorage_volume_type_access_v3:
         subCategory: Block Storage / Cinder
         description: Manages a V3 volume type access resource within OpenStack.
@@ -408,7 +423,8 @@ resources:
             volume_type_id: |-
                 - (Required) ID of the volume type to give access to. Changing
                 this creates a new resource.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_blockstorage_volume_type_access_v3.volume_type_access 941793f0-0a34-4bc4-b72e-a6326ae58283/ed498e81f0cc448bae0ad4f8f21bf67f
     openstack_blockstorage_volume_type_v3:
         subCategory: Block Storage / Cinder
         description: Manages a V3 volume type resource within OpenStack.
@@ -434,10 +450,40 @@ resources:
                   },
                   "name": "multiattach"
                 }
+            - name: encrypted
+              manifest: |-
+                {
+                  "encryption": [
+                    {
+                      "cipher": "aes-xts-plain64",
+                      "control_location": "front-end",
+                      "key_size": 256,
+                      "provider": "luks"
+                    }
+                  ],
+                  "name": "encrypted"
+                }
         argumentDocs:
             description: |-
                 - (Optional) Human-readable description of the port. Changing
                 this updates the description of an existing volume type.
+            encryption: |-
+                - (Optional) The encryption spec for volumes created from
+                this type. The encryption object structure is documented below.
+                Cinder rejects creating, changing or removing the spec while any volume
+                uses the type.
+            encryption.cipher: |-
+                - (Optional) The encryption algorithm or mode, such as
+                aes-xts-plain64. If omitted, the provider's default is used.
+            encryption.control_location: |-
+                - (Required) Notional service where encryption is
+                performed. Valid values are front-end and back-end.
+            encryption.key_size: |-
+                - (Optional) Size of the encryption key, in bits. If omitted,
+                the provider's default is used.
+            encryption.provider: |-
+                - (Required) The class that provides encryption support, such
+                as luks or plain.
             extra_specs: '- (Optional) Key/Value pairs of metadata for the volume type.'
             is_public: |-
                 - (Optional) Whether the volume type is public. Changing
@@ -449,7 +495,8 @@ resources:
                 - (Optional) The region in which to create the volume. If
                 omitted, the region argument of the provider is used. Changing this
                 creates a new quotaset.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_blockstorage_volume_type_v3.volume_type_1 941793f0-0a34-4bc4-b72e-a6326ae58283
     openstack_blockstorage_volume_v3:
         subCategory: Block Storage / Cinder
         description: Manages a V3 volume resource within OpenStack.
@@ -513,10 +560,9 @@ resources:
                 - (Optional) An instance UUID. The volume should be
                 scheduled on the same host as the instance.
             scheduler_hints.query: |-
-                - (Optional) A conditional query that a back-end must pass in
-                order to host a volume. The query must use the JsonFilter syntax
-                which is described
-                here.
+                - (Optional) A conditional query that a back-end must satisfy in order
+                to host a volume. The query must use the JsonFilter syntax which is described in the
+                Cinder scheduler JsonFilter documentation.
                 At this time, only simple queries are supported. Compound queries using
                 and, or, or not are not supported. An example of a simple query is:
             scheduler_hints.same_host: |-
@@ -539,7 +585,8 @@ resources:
             volume_type: |-
                 - (Optional) The type of volume to create or update.
                 Changing this will attempt an in-place retype operation; migration depends on volume_retype_policy.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_blockstorage_volume_v3.volume_1 ea257959-eeb1-4c10-8d33-26f0409a755d
     openstack_compute_aggregate_v2:
         subCategory: Compute / Nova
         description: Manages a Host Aggregate within Openstack Nova
@@ -579,7 +626,15 @@ resources:
             zone: |-
                 - (Optional) The name of the Availability Zone to use. If ommited, it will take the default
                 availability zone.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_compute_aggregate_v2.myaggregate 24
+            - |-
+              $ openstack aggregate list
+              +----+------+-------------------+
+              | ID | Name | Availability Zone |
+              +----+------+-------------------+
+              | 59 | test | None              |
+              +----+------+-------------------+
     openstack_compute_flavor_access_v2:
         subCategory: Compute / Nova
         description: Manages a project access for flavor V2 resource within OpenStack.
@@ -617,7 +672,8 @@ resources:
             tenant_id: |-
                 - (Required) The UUID of tenant which is allowed to use the flavor.
                 Changing this creates a new flavor access.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_compute_flavor_access_v2.access_1 flavor_id/tenant_id
     openstack_compute_flavor_v2:
         subCategory: Compute / Nova
         description: Manages a V2 flavor resource within OpenStack.
@@ -673,7 +729,8 @@ resources:
             vcpus: |-
                 - (Required) The number of virtual CPUs to use. Changing this creates
                 a new flavor.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_compute_flavor_v2.my-flavor 4142e64b-1b35-44a0-9b1e-5affc7af1106
     openstack_compute_instance_v2:
         subCategory: Compute / Nova
         description: Manages a V2 VM instance resource within OpenStack.
@@ -1222,10 +1279,14 @@ resources:
                 cloud is configured and what classes of storage are provided. Changing this
                 creates a new server.
             config_drive: |-
-                - (Optional) Whether to use the config_drive feature to
-                configure the instance. Changing this creates a new server.
+                - (Optional) Whether to attach a config drive
+                to the instance. A config drive is a small read-only disk that Nova attaches
+                at boot to deliver instance metadata. Defaults to false, in which case the guest
+                fetches metadata from the network metadata service at 169.254.169.254.
+                Changing this creates a new server.
             connection: 'information:'
             created: '- The creation time of the instance.'
+            enable_dhcp = false: .
             flavor_id: |-
                 - (Optional; Required if flavor_name is empty) The flavor ID of
                 the desired flavor for the server. Changing this resizes the existing server.
@@ -1275,7 +1336,11 @@ resources:
                 name of the network. Changing this creates a new server.
             network.port: |-
                 - (Required unless uuid or name is provided) The port UUID of a
-                network to attach to the server. Changing this creates a new server.
+                network to attach to the server. Changing this creates a new server. A
+                change to the port itself, such as mac_address, replaces the port and
+                therefore the server; attach the port with
+                openstack_compute_interface_attach_v2 to replace it without recreating
+                the server.
             network.uuid: |-
                 - (Required unless port  or name is provided) The network UUID to
                 attach to the server. Changing this creates a new server.
@@ -1333,12 +1398,12 @@ resources:
                 into that group. See reference
                 for details on managing servergroup resources
             scheduler_hints.query: |-
-                - (Optional) A conditional query that a compute node must pass in
-                order to host an instance. The query must use the JsonFilter syntax
-                which is described
-                here.
-                At this time, only simple queries are supported. Compound queries using
-                and, or, or not are not supported. An example of a simple query is:
+                - (Optional) A conditional query that a compute node must satisfy in
+                order to host an instance. The query must use the JsonFilter syntax, which is
+                described in the
+                Nova scheduler JsonFilter documentation.
+                At this time, only simple queries are supported. Compound queries using and,
+                or, or not are not supported. An example of a simple query is:
             scheduler_hints.same_host: |-
                 - (Optional) A list of instance UUIDs. The instance will be
                 scheduled on the same host of those specified.
@@ -1373,7 +1438,12 @@ resources:
                 to ignore manual confirmation of the instance resizing. This can be helpful
                 to work with some OpenStack clouds which automatically confirm resizing of
                 instances after some timeout.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_compute_instance_v2.basic_instance instance_id
+            - |-
+              terraform import openstack_compute_instance_v2.instance_2 instance_id
+              terraform import openstack_blockstorage_volume_v3.volume_1 volume_id
+              terraform import openstack_compute_volume_attach_v2.va_1 instance_id/volume_id
     openstack_compute_interface_attach_v2:
         subCategory: Compute / Nova
         description: Attaches a Network Interface to an Instance.
@@ -1555,7 +1625,8 @@ resources:
                 - (Optional) The region in which to create the interface attachment.
                 If omitted, the region argument of the provider is used. Changing this
                 creates a new attachment.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_compute_interface_attach_v2.ai_1 89c60255-9bd6-460c-822a-e2b959ede9d2/45670584-225f-46c3-b33e-6707b589b666
     openstack_compute_keypair_v2:
         subCategory: Compute / Nova
         description: Manages a V2 keypair resource within OpenStack.
@@ -1595,7 +1666,8 @@ resources:
                 of specified user ID. For this feature your need to have openstack microversion
                 2.10 (Liberty) or later.
             value_specs: '- (Optional) Map of additional options.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_compute_keypair_v2.my-keypair test-keypair
     openstack_compute_quotaset_v2:
         subCategory: Compute / Nova
         description: Manages a V2 compute quotaset resource within OpenStack.
@@ -1670,7 +1742,8 @@ resources:
             server_groups: |-
                 - (Optional) Quota value for server groups.
                 Changing this updates the existing quotaset.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_compute_quotaset_v2.quotaset_1 2a0f2240-c5e6-41de-896d-e80d97428d6b/region_1
     openstack_compute_servergroup_v2:
         subCategory: Compute / Nova
         description: Manages a V2 Server Group resource within OpenStack.
@@ -1765,7 +1838,8 @@ resources:
                 still will be scheduled instead of failure. To use this policy your
                 OpenStack environment should support Compute service API 2.15 or above.
             value_specs: '- (Optional) Map of additional options.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_compute_servergroup_v2.test-sg 1bc30ee9-9d5b-4c30-bdd5-7f1e663f5edf
     openstack_compute_volume_attach_v2:
         subCategory: Compute / Nova
         description: Attaches a Block Storage Volume to an Instance.
@@ -1958,7 +2032,8 @@ resources:
                 to ignore volume status confirmation of the attached volume. This can be helpful
                 to work with some OpenStack clouds which don't have the Block Storage V3 API available.
             volume_id: '- (Required) The ID of the Volume to attach to an Instance.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_compute_volume_attach_v2.va_1 89c60255-9bd6-460c-822a-e2b959ede9d2/45670584-225f-46c3-b33e-6707b589b666
     openstack_containerinfra_cluster_v1:
         subCategory: Container Infra / Magnum
         description: Manages a V1 Magnum node group resource within OpenStack.
@@ -2010,8 +2085,9 @@ resources:
             role: |-
                 - (Optional) The role of nodes in the node group. Changing this
                 creates a new node group.
-            updated_at: '- The time at which node group was created.'
-        importStatements: []
+            updated_at: '- The time at which node group was last updated.'
+        importStatements:
+            - terraform import openstack_containerinfra_nodegroup_v1.nodegroup_1 b9a45c5c-cd03-4958-82aa-b80bf93cb922/ce0f9463-dd25-474b-9fe8-94de63e5e42b
     openstack_containerinfra_clustertemplate_v1:
         subCategory: Container Infra / Magnum
         description: Manages a V1 Magnum cluster template resource within OpenStack.
@@ -2113,7 +2189,6 @@ resources:
                 - (Optional) The list of key value pairs representing additional
                 properties of the cluster template. Changing this updates the labels of the
                 existing cluster template.
-            links: '- A list containing associated cluster template links.'
             master_flavor: |-
                 - (Optional) The flavor for the master nodes. Can be set via
                 the OS_MAGNUM_MASTER_FLAVOR environment variable. Changing this updates
@@ -2156,7 +2231,7 @@ resources:
             tls_disabled: |-
                 - (Optional) Indicates whether the TLS should be disabled in
                 the cluster. Changing this updates the attribute of the existing cluster.
-            updated_at: '- The time at which cluster template was created.'
+            updated_at: '- The time at which cluster template was last updated.'
             user_id: |-
                 - (Optional) The user of the cluster template. Required if admin
                 wants to create a cluster template for another user. Changing this creates
@@ -2165,7 +2240,8 @@ resources:
                 - (Optional) The name of the driver that is used for the
                 volumes of the cluster nodes. Changing this updates the volume driver of
                 the existing cluster template.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_containerinfra_clustertemplate_v1.clustertemplate_1 b9a45c5c-cd03-4958-82aa-b80bf93cb922
     openstack_db_configuration_v1:
         subCategory: Databases / Trove
         description: Manages a V1 DB configuration resource within OpenStack.
@@ -2231,7 +2307,8 @@ resources:
             region: |-
                 - (Optional) The region in which to create the database. Changing
                 this creates a new database.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_db_database_v1.mydb 7b9e3cd3-00d9-449c-b074-8439f8e274fa/mydb
     openstack_db_instance_v1:
         subCategory: Databases / Trove
         description: Manages a V1 DB instance resource within OpenStack.
@@ -2407,7 +2484,8 @@ resources:
             zone_records: '- (Optional) The maximum number of records in a zone.'
             zone_recordsets: '- (Optional) The maximum number of recordsets in a zone.'
             zones: '- (Optional) The maximum number of zones that can be created.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_dns_quota_v2.quota_1 2a0f2240-c5e6-41de-896d-e80d97428d6b/region_1
     openstack_dns_recordset_v2:
         subCategory: DNS / Designate
         description: Manages a DNS record set in the OpenStack DNS Service
@@ -2465,7 +2543,10 @@ resources:
             zone_id: |-
                 - (Required) The ID of the zone in which to create the record set.
                 Changing this creates a new DNS  record set.
-        importStatements: []
+        importStatements:
+            - |-
+              terraform import openstack_dns_recordset_v2.recordset_1 project_id/zone_id/recordset_id
+              terraform import openstack_dns_recordset_v2.recordset_1 zone_id/recordset_id
     openstack_dns_transfer_accept_v2:
         subCategory: DNS / Designate
         description: Manages a DNS zone Transfer accept in the OpenStack DNS Service
@@ -2504,12 +2585,13 @@ resources:
             region: |-
                 - (Optional) The region in which to obtain the V2 DNS client.
                 If omitted, the region argument of the provider is used.
-                Changing this creates a new DNS zone zone transfer accept.
+                Changing this creates a new DNS zone transfer accept.
             value_specs: |-
                 - (Optional) Map of additional options. Changing this creates a
                 new transfer accept.
             zone_transfer_request_id: '- (Required) The ID of the zone transfer request.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_dns_transfer_accept_v2.accept_1 accept_id
     openstack_dns_transfer_request_v2:
         subCategory: DNS / Designate
         description: Manages a DNS zone Transfer request in the OpenStack DNS Service
@@ -2542,7 +2624,7 @@ resources:
             region: |-
                 - (Optional) The region in which to obtain the V2 DNS client.
                 If omitted, the region argument of the provider is used.
-                Changing this creates a new DNS zone zone transfer accept.
+                Changing this creates a new DNS zone transfer request.
             target_project_id: '- (Optional) The target Project ID to transfer to.'
             value_specs: |-
                 - (Optional) Map of additional options. Changing this creates a
@@ -2550,7 +2632,8 @@ resources:
             zone_id: |-
                 - (Required) The ID of the zone for which to create the transfer
                 request.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_dns_transfer_request_v2.request_1 request_id
     openstack_dns_zone_share_v2:
         subCategory: DNS / Designate
         description: Manages the sharing of a DNS zone in the OpenStack DNS Service.
@@ -2577,7 +2660,10 @@ resources:
                 - (Required) The ID of the target project with which the
                 DNS zone will be shared.
             zone_id: '- (Required) The ID of the DNS zone to be shared.'
-        importStatements: []
+        importStatements:
+            - |-
+              terraform import openstack_dns_zone_share_v2.share_1 60cbdc69-64f9-49ee-b294-352e71e22827/0e1dae51-aee2-4b44-962f-885bb69f3a5c
+              terraform import openstack_dns_zone_share_v2.share_1 60cbdc69-64f9-49ee-b294-352e71e22827/0e1dae51-aee2-4b44-962f-885bb69f3a5c/eb92139f6c054a878852ac9e8cbe612a
     openstack_dns_zone_v2:
         subCategory: DNS / Designate
         description: Manages a DNS zone in the OpenStack DNS Service
@@ -2624,7 +2710,10 @@ resources:
             value_specs: |-
                 - (Optional) Map of additional options. Changing this creates a
                 new zone.
-        importStatements: []
+        importStatements:
+            - |-
+              terraform import openstack_dns_zone_v2.zone_1 zone_id
+              terraform import openstack_dns_zone_v2.zone_1 zone_id/project_id
     openstack_fw_group_v2:
         subCategory: FWaaS / Neutron
         description: Manages a v2 firewall group resource within OpenStack.
@@ -2719,7 +2808,8 @@ resources:
                 project_id. The owner of the firewall group. Required if admin wants to
                 create a firewall group for another tenant. Changing this creates a new
                 firewall group.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_fw_group_v2.group_1 c9e39fb2-ce20-46c8-a964-25f3898c7a97
     openstack_fw_policy_v2:
         subCategory: FWaaS / Neutron
         description: Manages a v2 firewall policy resource within OpenStack.
@@ -2794,7 +2884,8 @@ resources:
                 with project_id. The owner of the firewall policy. Required if admin wants
                 to create a firewall policy for another tenant. Changing this creates a new
                 firewall policy.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_fw_policy_v2.policy_1 07f422e6-c596-474b-8b94-fe2c12506ce0
     openstack_fw_rule_v2:
         subCategory: FWaaS / Neutron
         description: Manages a v2 firewall rule resource within OpenStack.
@@ -2870,7 +2961,8 @@ resources:
                 with project_id. The owner of the firewall rule. Required if admin wants
                 to create a firewall rule for another tenant. Changing this creates a new
                 firewall rule.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_fw_rule_v2.rule_1 8dbc0c28-e49c-463f-b712-5c5d1bbac327
     openstack_identity_application_credential_v3:
         subCategory: Identity / Keystone
         description: Manages a V3 Application Credential resource within OpenStack Keystone.
@@ -2887,6 +2979,18 @@ resources:
                     "swiftoperator"
                   ],
                   "secret": "supersecret"
+                }
+            - name: swift
+              manifest: |-
+                {
+                  "description": "Swift technical application credential",
+                  "expires_at": "2019-02-13T12:12:12Z",
+                  "name": "swift",
+                  "roles": [
+                    "swiftoperator"
+                  ],
+                  "secret_wo": "${ephemeral.random_password.secret.result}",
+                  "secret_wo_version": 1
                 }
             - name: unrestricted
               manifest: |-
@@ -2965,11 +3069,19 @@ resources:
                 - (Optional) The secret for the application credential. If omitted,
                 it will be generated by the server. Changing this creates a new application
                 credential.
+            secret_wo: |-
+                - (Optional) The secret for the application credential using the
+                write only semantics in combination with ephemeral resources.
+                Changing this creates a new application credential.
+            secret_wo_version: |-
+                - (Optional) The version of the write only secret, update it only if
+                you have updated the secret_wo or you want to update the secret value on Openstack.
             unrestricted: |-
                 - (Optional) A flag indicating whether the application
                 credential may be used for creation or destruction of other application
                 credentials or trusts. Changing this creates a new application credential.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_identity_application_credential_v3.application_credential_1 c17304b7-0953-4738-abb0-67005882b0a0
     openstack_identity_ec2_credential_v3:
         subCategory: Identity / Keystone
         description: Manages a V3 EC2 Credential resource within OpenStack Keystone.
@@ -3000,7 +3112,8 @@ resources:
                 - (Optional) The ID of the user the EC2 credential is created for.
                 Only administrative users can specify a user ID different from the current
                 auth scope.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_identity_ec2_credential_v3.ec2_cred_1 2d0ac4a2f81b4b0f9513ee49e780647d
     openstack_identity_endpoint_v3:
         subCategory: Identity / Keystone
         description: Manages a V3 Endpoint resource within OpenStack Keystone.
@@ -3039,7 +3152,8 @@ resources:
             service_name: '- The service name of the endpoint.'
             service_type: '- The service type of the endpoint.'
             url: '- (Required) The endpoint url.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_identity_endpoint_v3.endpoint_1 5392472b-106a-4845-90c6-7c8445f18770
     openstack_identity_group_v3:
         subCategory: Identity / Keystone
         description: Manages a V3 group resource within OpenStack Keystone.
@@ -3060,7 +3174,8 @@ resources:
                 - (Optional) The region in which to obtain the V3 Keystone client.
                 If omitted, the region argument of the provider is used. Changing this
                 creates a new group.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_identity_group_v3.group_1 89c60255-9bd6-460c-822a-e2b959ede9d2
     openstack_identity_inherit_role_assignment_v3:
         subCategory: Identity / Keystone
         description: Manages a V3 Inherit Role assignment within OpenStack Keystone.
@@ -3100,7 +3215,8 @@ resources:
                 creates a new inherit role assignment.
             role_id: '- (Required) The role to assign.'
             user_id: '- (Optional; Required if group_id is empty) The user to assign the role to.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_identity_inherit_role_assignment_v3.role_assignment_1 /014395cd-89fc-4c9b-96b7-13d1ee79dad2//4142e64b-1b35-44a0-9b1e-5affc7af1106/ea257959-eeb1-4c10-8d33-26f0409a755d
     openstack_identity_limit_v3:
         subCategory: Identity / Keystone
         description: Manages a V3 Limit resource within OpenStack Keystone.
@@ -3144,7 +3260,41 @@ resources:
             service_id: |-
                 - (Required) The service the limit applies to. Changing this
                 creates a new Limit.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_identity_limit_v3.limit_1 89c60255-9bd6-460c-822a-e2b959ede9d2
+    openstack_identity_mapping_v3:
+        subCategory: Identity / Keystone
+        description: Manages a V3 federation mapping resource within OpenStack Keystone.
+        name: openstack_identity_mapping_v3
+        title: openstack_identity_mapping_v3
+        examples:
+            - name: oidc
+              manifest: |-
+                {
+                  "mapping_id": "oidc",
+                  "rules": "${jsonencode([\n    {\n      local = [\n        {\n          user = {\n            name = \"{0}\"\n            type = \"ephemeral\"\n          }\n        },\n        {\n          group = {\n            id = openstack_identity_group_v3.federated.id\n          }\n        }\n      ]\n      remote = [\n        {\n          type = \"OIDC-preferred_username\"\n        }\n      ]\n    }\n  ])}"
+                }
+              dependencies:
+                openstack_identity_group_v3.federated: |-
+                    {
+                      "name": "federated-users"
+                    }
+        argumentDocs:
+            mapping_id: |-
+                - (Required) The unique ID of the federation mapping. Changing
+                this creates a new mapping.
+            region: |-
+                - (Optional) The region in which to obtain the V3 Keystone client.
+                If omitted, the region argument of the provider is used. Changing this
+                creates a new mapping.
+            rules: |-
+                - (Required) A JSON array of Keystone federation mapping rules. Use
+                jsonencode to construct the value from Terraform expressions. Each rule
+                contains a local array describing the Keystone resources and a remote
+                array describing the identity provider attributes to match. Changes are
+                applied in place.
+        importStatements:
+            - terraform import openstack_identity_mapping_v3.oidc oidc
     openstack_identity_project_v3:
         subCategory: Identity / Keystone
         description: Manages a V3 Project resource within OpenStack Keystone.
@@ -3178,7 +3328,8 @@ resources:
             tags: |-
                 - (Optional) Tags for the project. Changing this updates the existing
                 project.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_identity_project_v3.project_1 89c60255-9bd6-460c-822a-e2b959ede9d2
     openstack_identity_registered_limit_v3:
         subCategory: Identity / Keystone
         description: Manages a V3 Registered Limit resource within OpenStack Keystone.
@@ -3211,7 +3362,8 @@ resources:
                 - (Required) The service the limit applies to. On updates,
                 either service_id, resource_name or region_id must be different than existing
                 value otherwise it will raise 409.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_identity_registered_limit_v3.limit_1 89c60255-9bd6-460c-822a-e2b959ede9d2
     openstack_identity_role_assignment_v3:
         subCategory: Identity / Keystone
         description: Manages a V3 Role assignment within OpenStack Keystone.
@@ -3253,7 +3405,8 @@ resources:
                 creates a new role assignment.
             role_id: '- (Required) The role to assign.'
             user_id: '- (Optional; Required if group_id is empty) The user to assign the role to.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_identity_role_assignment_v3.role_assignment_1 /014395cd-89fc-4c9b-96b7-13d1ee79dad2//4142e64b-1b35-44a0-9b1e-5affc7af1106/ea257959-eeb1-4c10-8d33-26f0409a755d
     openstack_identity_role_v3:
         subCategory: Identity / Keystone
         description: Manages a V3 Role resource within OpenStack Keystone.
@@ -3272,7 +3425,8 @@ resources:
                 - (Optional) The region in which to obtain the V3 Keystone client.
                 If omitted, the region argument of the provider is used. Changing this
                 creates a new Role.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_identity_role_v3.role_1 89c60255-9bd6-460c-822a-e2b959ede9d2
     openstack_identity_service_v3:
         subCategory: Identity / Keystone
         description: Manages a V3 Service resource within OpenStack Keystone.
@@ -3293,7 +3447,8 @@ resources:
                 - (Optional) The region in which to obtain the V3 Keystone client.
                 If omitted, the region argument of the provider is used.
             type: '- (Required) The service type.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_identity_service_v3.service_1 6688e967-158a-496f-a224-cae3414e6b61
     openstack_identity_user_membership_v3:
         subCategory: Identity / Keystone
         description: Manages a user membership to group V3 resource within OpenStack.
@@ -3343,7 +3498,8 @@ resources:
                 If omitted, the region argument of the provider is used.
                 Changing this creates a new user membership.
             user_id: '- (Required) The UUID of user to use. Changing this creates a new user membership.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_identity_user_membership_v3.user_membership_1 user_id/group_id
     openstack_identity_user_v3:
         subCategory: Identity / Keystone
         description: Manages a V3 User resource within OpenStack Keystone.
@@ -3383,6 +3539,40 @@ resources:
                     {
                       "name": "project_1"
                     }
+            - name: user_1
+              manifest: |-
+                {
+                  "default_project_id": "${openstack_identity_project_v3.project_1.id}",
+                  "description": "A user",
+                  "extra": {
+                    "email": "user_1@foobar.com"
+                  },
+                  "ignore_change_password_upon_first_use": true,
+                  "multi_factor_auth_enabled": true,
+                  "multi_factor_auth_rule": [
+                    {
+                      "rule": [
+                        "password",
+                        "totp"
+                      ]
+                    },
+                    {
+                      "rule": [
+                        "password"
+                      ]
+                    }
+                  ],
+                  "name": "user_1",
+                  "password_wo": "${ephemeral.random_password.password.result}",
+                  "password_wo_version": 1
+                }
+              references:
+                default_project_id: openstack_identity_project_v3.project_1.id
+              dependencies:
+                openstack_identity_project_v3.project_1: |-
+                    {
+                      "name": "project_1"
+                    }
         argumentDocs:
             default_project_id: '- (Optional) The default project this user belongs to.'
             description: '- (Optional) A description of the user.'
@@ -3413,11 +3603,14 @@ resources:
                 authenticate with.
             name: '- (Optional) The name of the user.'
             password: '- (Optional) The password for the user.'
+            password_wo: '- (Optional) The password using write only semantics in order to not be persisted in the state'
+            password_wo_version: '- (Optional) Used in combination to the password_wo to persist the password version in the state, if changed will update the password of the user on Openstack'
             region: |-
                 - (Optional) The region in which to obtain the V3 Keystone client.
                 If omitted, the region argument of the provider is used. Changing this
                 creates a new User.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_identity_user_v3.user_1 89c60255-9bd6-460c-822a-e2b959ede9d2
     openstack_images_image_access_accept_v2:
         subCategory: Images / Glance
         description: Manages a V2 Image membership proposal resource within OpenStack Glance.
@@ -3448,7 +3641,8 @@ resources:
                 - (Required) The membership proposal status. Can either be
                 accepted, rejected or pending.
             updated_at: '- The date the image membership was last updated.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_images_image_access_accept_v2 89c60255-9bd6-460c-822a-e2b959ede9d2
     openstack_images_image_access_v2:
         subCategory: Images / Glance
         description: Manages a V2 Image member resource within OpenStack Glance.
@@ -3510,7 +3704,8 @@ resources:
                 force the member proposal acceptance. Can either be accepted, rejected or
                 pending. Defaults to pending. Foridden for non-admin users.
             updated_at: '- The date the image access was last updated.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_images_image_access_v2 89c60255-9bd6-460c-822a-e2b959ede9d2/bed6b6cbb86a4e2d8dc2735c2f1000e4
     openstack_images_image_v2:
         subCategory: Images / Glance
         description: Manages a V2 Image resource within OpenStack Glance.
@@ -3620,7 +3815,8 @@ resources:
                 - (Optional) If true, the "web-download" import method will be
                 used to let Openstack download the image directly from the remote source.
                 Conflicts with local_file_path. Defaults to false.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_images_image_v2.rancheros 89c60255-9bd6-460c-822a-e2b959ede9d2
     openstack_keymanager_container_v1:
         subCategory: Key Manager / Barbican
         description: Manages a V1 Barbican container resource within OpenStack.
@@ -3736,12 +3932,16 @@ resources:
             secret_refs: |-
                 - (Optional) A set of dictionaries containing references to secrets. The structure is described
                 below.
-            secret_refs.name: '- (Optional) The name of the secret reference. The reference names must correspond the container type, more details are available here.'
+            secret_refs.name: |-
+                - The name of the secret reference.
+                The reference name must correspond the container type. See the
+                Barbican container reference documentation.
             secret_refs.secret_ref: '- (Required) The secret reference / where to find the secret, URL.'
             status: '- The status of the container.'
             type: '- (Required) Used to indicate the type of container. Must be one of generic, rsa or certificate.'
             updated_at: '- The date the container was last updated.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_keymanager_container_v1.container_1 0c6cd26a-c012-4d7b-8034-057c0f1c2953
     openstack_keymanager_order_v1:
         subCategory: Key Manager / Barbican
         description: Manages a V1 Barbican order resource within OpenStack.
@@ -3796,7 +3996,8 @@ resources:
             sub_status_message: '- The sub status message of the order.'
             type: '- (Required) The type of key to be generated. Must be one of asymmetric, key.'
             updated: '- The date the order was last updated.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_keymanager_order_v1.order_1 0c6cd26a-c012-4d7b-8034-057c0f1c2953
     openstack_keymanager_secret_v1:
         subCategory: Key Manager / Barbican
         description: Manages a V1 Barbican secret resource within OpenStack.
@@ -3904,7 +4105,8 @@ resources:
             secret_type: '- (Optional) Used to indicate the type of secret being stored. For more information see Secret types.'
             status: '- The status of the secret.'
             updated_at: '- The date the secret was last updated.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_keymanager_secret_v1.secret_1 8a7a79c2-cf17-4e65-b2ae-ddc8bfcf6c74
     openstack_lb_flavor_v2:
         subCategory: Load Balancing as a Service / Octavia
         description: Manages a V2 flavor resource within OpenStack.
@@ -3923,7 +4125,7 @@ resources:
               dependencies:
                 openstack_lb_flavorprofile_v2.fp_1: |-
                     {
-                      "flavor_data": "${jsonencode({\n\t  \"loadbalancer_topology\": \"ACTIVE_STANDBY\",\n\t})}",
+                      "flavor_data": "${jsonencode({\n    \"loadbalancer_topology\" : \"ACTIVE_STANDBY\",\n  })}",
                       "name": "test",
                       "provider_name": "amphora"
                     }
@@ -3946,7 +4148,8 @@ resources:
                 A Networking client is needed to create an LB member. If omitted, the
                 region argument of the provider is used. Changing this creates a new
                 LB flavor.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_lb_flavor_v2.flavor_1 2a0f2240-c5e6-41de-896d-e80d97428d6b
     openstack_lb_flavorprofile_v2:
         subCategory: Load Balancing as a Service / Octavia
         description: Manages a V2 flavorprofile resource within OpenStack.
@@ -3956,7 +4159,7 @@ resources:
             - name: flavorprofile_1
               manifest: |-
                 {
-                  "flavor_data": "${jsonencode({\n    \"loadbalancer_topology\": \"SINGLE\",\n  })}",
+                  "flavor_data": "${jsonencode({\n    \"loadbalancer_topology\" : \"SINGLE\",\n  })}",
                   "name": "amphora-single-profile",
                   "provider_name": "amphora"
                 }
@@ -3984,7 +4187,8 @@ resources:
                 A Networking client is needed to create an LB member. If omitted, the
                 region argument of the provider is used. Changing this creates a new
                 LB flavorprofile.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_lb_flavorprofile_v2.flavorprofile_1 2a0f2240-c5e6-41de-896d-e80d97428d6b
     openstack_lb_l7policy_v2:
         subCategory: Load Balancing as a Service / Octavia
         description: Manages a V2 L7 Policy resource within OpenStack.
@@ -4075,7 +4279,8 @@ resources:
                 - (Optional) Required for admins. The UUID of the tenant who owns
                 the L7 Policy.  Only administrative users can specify a tenant UUID
                 other than their own. Changing this creates a new L7 Policy.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_lb_l7policy_v2.l7policy_1 8a7a79c2-cf17-4e65-b2ae-ddc8bfcf6c74
     openstack_lb_l7rule_v2:
         subCategory: Load Balancing as a Service / Octavia
         description: Manages a V2 l7rule resource within OpenStack.
@@ -4140,7 +4345,6 @@ resources:
             compare_type: |-
                 - (Required) The comparison type for the L7 rule - can either be
                 CONTAINS, STARTS_WITH, ENDS_WITH, EQUAL_TO or REGEX
-            description: '- (Optional) Human-readable description for the L7 Rule.'
             id: '- The unique ID for the L7 Rule.'
             invert: |-
                 - (Optional) When true the logic of the rule is inverted. For example, with invert
@@ -4167,7 +4371,8 @@ resources:
             value: |-
                 - (Required) The value to use for the comparison. For example, the file type to
                 compare.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_lb_l7rule_v2.l7rule_1 e0bd694a-abbe-450e-b329-0931fd1cc5eb/4086b0c9-b18c-4d1c-b6b8-4c56c3ad2a9e
     openstack_lb_listener_v2:
         subCategory: Load Balancing as a Service / Octavia
         description: Manages a V2 listener resource within OpenStack.
@@ -4254,10 +4459,9 @@ resources:
                 Listener is associated.
             default_tls_container_ref: |-
                 - (Optional) A reference to a Barbican Secrets
-                container which stores TLS information. This is required if the protocol is
-                TERMINATED_HTTPS. See
-                here
-                for more information.
+                container that stores TLS information. This is required when the protocol is
+                TERMINATED_HTTPS. For more information, see the
+                Octavia TLS-terminated HTTPS load balancer guide.
             description: '- (Optional) Human-readable description for the Listener.'
             hsts_include_subdomains: |-
                 - (Optional) Defines whether the
@@ -4301,9 +4505,8 @@ resources:
                 argument of the provider is used. Changing this creates a new Listener.
             sni_container_refs: |-
                 - (Optional) A list of references to Barbican Secrets
-                containers which store SNI information. See
-                here
-                for more information.
+                containers that store SNI information. For more information, see the
+                Octavia TLS-terminated HTTPS load balancer guide.
             tags: |-
                 - (Optional) A list of simple strings assigned to the pool. Available
                 for Octavia minor version 2.5 or later.
@@ -4326,13 +4529,14 @@ resources:
             tls_ciphers: |-
                 - (Optional) List of ciphers in OpenSSL format
                 (colon-separated). See
-                https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+                https://docs.openssl.org/1.1.1/man1/ciphers/ for more information.
                 Supported only in Octavia minor version >= 2.15.
             tls_versions: |-
                 - (Optional) A list of TLS protocol versions. Available
                 versions: TLSv1, TLSv1.1, TLSv1.2, TLSv1.3. Supported only in
                 Octavia minor version >= 2.17.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_lb_listener_v2.listener_1 b67ce64e-8b26-405d-afeb-4a078901f15a
     openstack_lb_loadbalancer_v2:
         subCategory: Load Balancing as a Service / Octavia
         description: Manages a V2 loadbalancer resource within OpenStack.
@@ -4345,6 +4549,12 @@ resources:
                   "vip_subnet_id": "d9415786-5f1a-428b-b35f-2f1523e146d2"
                 }
         argumentDocs:
+            additional_vips: |-
+                - (Optional) A list of additional VIPs for the
+                loadbalancer, for example to have both an IPv4 and an IPv6 VIP. The subnets
+                must be on the same network as the primary VIP. Changing this creates a
+                new loadbalancer. Available only for Octavia minor version 2.26 or
+                later. Each entry supports:
             admin_state_up: |-
                 - (Optional) The administrative state of the Loadbalancer.
                 A valid value is true (UP) or false (DOWN).
@@ -4356,6 +4566,9 @@ resources:
             flavor_id: |-
                 - (Optional) The UUID of a flavor. Changing this creates a new
                 loadbalancer.
+            ip_address: |-
+                - (Optional) The IP address of the additional VIP. If
+                omitted, an address is allocated from the subnet.
             loadbalancer_provider: |-
                 - (Optional) The name of the provider. Changing this
                 creates a new loadbalancer.
@@ -4371,6 +4584,7 @@ resources:
                 - (Optional) A list of security group IDs to apply to the
                 loadbalancer. The security groups must be specified by ID and not name (as
                 opposed to how they are configured with the Compute Instance).
+            subnet_id: '- (Required) The ID of the subnet for the additional VIP.'
             tags: |-
                 - (Optional) A list of simple strings assigned to the loadbalancer.
                 Available only for Octavia minor version 2.5 or later.
@@ -4394,13 +4608,19 @@ resources:
             vip_qos_policy_id: |-
                 - (Optional) The ID of the QoS Policy which will
                 be applied to the Virtual IP (VIP).
+            vip_sg_ids: |-
+                - (Optional) A list of security group IDs that Octavia applies
+                to the load balancer's VIP. Setting an empty list removes the custom
+                security groups. Available only for Octavia minor version 2.29 or
+                later.
             vip_subnet_id: |-
                 - (Optional) The subnet on which to allocate the
                 Loadbalancer's address. A tenant can only create Loadbalancers on networks
                 authorized by policy (e.g. networks that belong to them or networks that
                 are shared).  Changing this creates a new loadbalancer. Exactly one of
                 vip_subnet_id, vip_network_id or vip_port_id has to be defined.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_lb_loadbalancer_v2.loadbalancer_1 19bcfdc7-c521-4a7e-9459-6750bd16df76
     openstack_lb_member_v2:
         subCategory: Load Balancing as a Service / Octavia
         description: Manages a V2 member resource within OpenStack.
@@ -4457,7 +4677,8 @@ resources:
                 portion of traffic that this member should receive from the pool. For
                 example, a member with a weight of 10 receives five times as much traffic
                 as a member with a weight of 2. Defaults to 1.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_lb_member_v2.member_1 c22974d2-4c95-4bcb-9819-0afc5ed303d5/9563b79c-8460-47da-8a95-2711b746510f
     openstack_lb_members_v2:
         subCategory: Load Balancing as a Service / Octavia
         description: Manages a V2 members resource within OpenStack (batch members update).
@@ -4515,7 +4736,8 @@ resources:
                 A Networking client is needed to create pool members. If omitted, the
                 region argument of the provider is used. Changing this creates a new
                 members resource.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_lb_members_v2.members_1 c22974d2-4c95-4bcb-9819-0afc5ed303d5
     openstack_lb_monitor_v2:
         subCategory: Load Balancing as a Service / Octavia
         description: Manages a V2 monitor resource within OpenStack.
@@ -4585,7 +4807,9 @@ resources:
             url_path: |-
                 - (Optional) Required for HTTP(S) types. URI path that will be
                 accessed if monitor type is HTTP or HTTPS. Default is /.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_lb_monitor_v2.monitor_1 47c26fc3-2403-427a-8c79-1589bd0533c2
+            - terraform import openstack_lb_monitor_v2.monitor_1 47c26fc3-2403-427a-8c79-1589bd0533c2/708bc224-0f8c-4981-ac82-97095fe051b6
     openstack_lb_pool_v2:
         subCategory: Load Balancing as a Service / Octavia
         description: Manages a V2 pool resource within OpenStack.
@@ -4658,7 +4882,7 @@ resources:
             tls_ciphers: |-
                 - (Optional) List of ciphers in OpenSSL format
                 (colon-separated). See
-                https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+                https://docs.openssl.org/1.1.1/man1/ciphers/ for more information.
                 Supported only in Octavia minor version >= 2.15.
             tls_container_ref: |-
                 - (Optional) The reference to the key manager service
@@ -4676,7 +4900,8 @@ resources:
             type: |-
                 - (Required) The type of persistence mode. The current specification
                 supports SOURCE_IP, HTTP_COOKIE, and APP_COOKIE.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_lb_pool_v2.pool_1 60ad9ee4-249a-4d60-a45b-aa60e046c513
     openstack_lb_quota_v2:
         subCategory: Load Balancing as a Service / Octavia
         description: Manages a V2 quota resource within OpenStack.
@@ -4732,7 +4957,8 @@ resources:
             region: |-
                 - (Optional) Region in which to manage quotas. Changing this
                 creates a new quota. If ommited, the region of the credentials is used.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_lb_quota_v2.quota_1 2a0f2240-c5e6-41de-896d-e80d97428d6b/region_1
     openstack_networking_address_group_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 Neutron address group resource within OpenStack.
@@ -4763,7 +4989,8 @@ resources:
                 - (Optional) The region in which to obtain the V2 networking client.
                 If omitted, the region argument of the provider is used. Changing this
                 creates a new address group.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_address_group_v2.group_1 782fef9c-d03c-400a-9735-2f9af5681cb3
     openstack_networking_addressscope_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 Neutron addressscope resource within OpenStack.
@@ -4812,7 +5039,8 @@ resources:
                 - (Optional) Indicates whether this address-scope is shared across
                 all projects. Changing this updates the shared status of the existing
                 address-scope.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_addressscope_v2.addressscope_1 9cc35860-522a-4d35-974d-51d4b011801e
     openstack_networking_bgp_peer_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 Neutron BGP Peer resource within OpenStack.
@@ -4853,7 +5081,7 @@ resources:
                 – (Optional) The tenant/project ID. Required if admin privileges
                 are used. Changing this creates a new BGP peer.
         importStatements:
-            - $ terraform import openstack_networking_bgp_peer_v2.peer1 a1b2c3d4-e5f6-7890-abcd-1234567890ef
+            - terraform import openstack_networking_bgp_peer_v2.peer1 a1b2c3d4-e5f6-7890-abcd-1234567890ef
     openstack_networking_bgp_speaker_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 Neutron BGP Speaker resource within OpenStack.
@@ -4863,6 +5091,9 @@ resources:
             - name: speaker_1
               manifest: |-
                 {
+                  "dragents": [
+                    "0a06490e-3ab9-4dda-9588-e8b7215ff6f1"
+                  ],
                   "ip_version": 4,
                   "local_as": 65000,
                   "name": "bgp_speaker_1",
@@ -4901,6 +5132,7 @@ resources:
                 next_hop for each route advertised by the BGP speaker. This attribute is
                 only populated after the BGP speaker has been created and has established BGP
                 sessions with its peers.
+            dragents: '- (Optional) A list of dynamic routing agent IDs to associate with the BGP speaker.'
             id: – The ID of the BGP speaker.
             ip_version: |-
                 – (Required) The IP version of the BGP speaker. Valid values are
@@ -4921,7 +5153,7 @@ resources:
                 – (Optional) The tenant/project ID. Required if admin privileges
                 are used. Changing this creates a new BGP speaker.
         importStatements:
-            - $ terraform import openstack_networking_bgp_speaker_v2.speaker_1 8a2ad402-b805-46bf-a60b-008573ca2844
+            - terraform import openstack_networking_bgp_speaker_v2.speaker_1 8a2ad402-b805-46bf-a60b-008573ca2844
     openstack_networking_floatingip_associate_v2:
         subCategory: Networking / Neutron
         description: Associates a Floating IP to a Port
@@ -4952,7 +5184,8 @@ resources:
                 another networking resource, such as a load balancer. If omitted, the
                 region argument of the provider is used. Changing this creates a new
                 floating IP (which may or may not have a different address).
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_floatingip_associate_v2.fip 2c7f39f3-702b-48d1-940c-b50384177ee1
     openstack_networking_floatingip_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 floating IP resource within OpenStack Neutron (networking).
@@ -5023,7 +5256,8 @@ resources:
                 belongs to the same tenant. Changing this creates a new floating IP (which
                 may or may not have a different address)
             value_specs: '- (Optional) Map of additional options.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_floatingip_v2.floatip_1 2c7f39f3-702b-48d1-940c-b50384177ee1
     openstack_networking_network_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 Neutron network resource within OpenStack.
@@ -5109,8 +5343,12 @@ resources:
                 service when Neutron is configured to integrate with such a service.
             external: |-
                 - (Optional) Specifies whether the network resource has the
-                external routing facility. Valid values are true and false. Defaults to
-                false. Changing this updates the external attribute of the existing network.
+                external routing facility. Valid values are true and false. If not set,
+                the value reported by Neutron is used (false for new networks). Changing
+                this updates the external attribute of the existing network. Don't set
+                this when sharing the network as external with specific projects using an
+                access_as_external openstack_networking_rbac_policy_v2, see the
+                note there.
             mtu: |-
                 - (Optional) The network MTU. Available for read-only, when Neutron
                 net-mtu extension is enabled. Available for the modification, when
@@ -5152,7 +5390,8 @@ resources:
                 false. Changing this updates the transparent_vlan attribute of the existing
                 network.
             value_specs: '- (Optional) Map of additional options.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_network_v2.network_1 d90ce693-5ccf-4136-a0ed-152ce412b6b9
     openstack_networking_port_secgroup_associate_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 port's security groups within OpenStack.
@@ -5208,7 +5447,8 @@ resources:
                 - (Required) A list of security group IDs to apply to
                 the port. The security groups must be specified by ID and not name (as
                 opposed to how they are configured with the Compute Instance).
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_port_secgroup_associate_v2.port_1 eae26a3e-1c33-4cc1-9c31-0cd729c438a1
     openstack_networking_port_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 port resource within OpenStack.
@@ -5350,7 +5590,11 @@ resources:
                 this port.
             mac_address: |-
                 - (Optional) Specify a specific MAC address for the port. Changing
-                this creates a new port.
+                this creates a new port. Neutron rejects MAC changes on a bound port
+                (PortBound), and the default policy limits update_port:mac_address to
+                the admin and network-owner manager roles. Use
+                openstack_compute_interface_attach_v2 to replace the port without
+                recreating the instance.
             name: |-
                 - (Optional) A unique name for the port. Changing this
                 updates the name of an existing port.
@@ -5390,7 +5634,8 @@ resources:
                 - (Optional) The owner of the port. Required if admin wants
                 to create a port for another tenant. Changing this creates a new port.
             value_specs: '- (Optional) Map of additional options.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_port_v2.port_1 eae26a3e-1c33-4cc1-9c31-0cd729c438a1
     openstack_networking_portforwarding_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 port forwarding resource within OpenStack.
@@ -5406,24 +5651,44 @@ resources:
                   "internal_port_id": "b930d7f6-ceb7-40a0-8b81-a425dd994ccf",
                   "protocol": "tcp"
                 }
+            - name: pf_1
+              manifest: |-
+                {
+                  "external_port_range": "7233:7240",
+                  "floatingip_id": "7a52eb59-7d47-415d-a884-046666a6fbae",
+                  "internal_port_id": "b930d7f6-ceb7-40a0-8b81-a425dd994ccf",
+                  "internal_port_range": "25:32",
+                  "protocol": "tcp"
+                }
         argumentDocs:
             description: |-
                 - (Optional) A text describing the port forwarding. Changing this
                 updates the description of an existing port forwarding.
             external_port: |-
-                - The TCP/UDP/other protocol port number of the port forwarding. Changing this
-                updates the external_port of an existing port forwarding.
+                - (Optional) The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+                external_port_range; exactly one of them must be set. Changing this updates the external_port of an
+                existing port forwarding.
+            external_port_range: |-
+                - (Optional) The TCP/UDP/other protocol port range of the port forwarding, as
+                "min:max". Conflicts with external_port; exactly one of them must be set. A range must either be as long as
+                the internal range, or map to a single internal_port. Changing this updates the external_port_range of an
+                existing port forwarding.
             floatingip_id: '- The ID of the Neutron floating IP address. Changing this creates a new port forwarding.'
             id: '- The ID of the floating IP port forwarding.'
             internal_ip_address: |-
                 - The fixed IPv4 address of the Neutron port associated with the port forwarding.
                 Changing this updates the internal_ip_address of an existing port forwarding.
             internal_port: |-
-                - The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-                port forwarding. Changing this updates the internal_port of an existing port forwarding.
+                - (Optional) The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
+                port forwarding. Conflicts with internal_port_range; exactly one of them must be set. Changing this updates the
+                internal_port of an existing port forwarding.
             internal_port_id: |-
                 - The ID of the Neutron port associated with the port forwarding. Changing
                 this updates the internal_port_id of an existing port forwarding.
+            internal_port_range: |-
+                - (Optional) The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+                associated to the port forwarding, as "min:max". Conflicts with internal_port; exactly one of them must be
+                set. Changing this updates the internal_port_range of an existing port forwarding.
             protocol: |-
                 - The IP protocol used in the port forwarding. Changing this updates the protocol
                 of an existing port forwarding.
@@ -5432,9 +5697,6 @@ resources:
                 A networking client is needed to create a port forwarding. If omitted, the
                 region argument of the provider is used. Changing this creates a new
                 port forwarding.
-            tenant_id: |-
-                - (Optional) The owner of the port forwarding. Required if admin wants
-                to create a port forwarding for another tenant. Changing this creates a new port forwarding.
         importStatements: []
     openstack_networking_qos_bandwidth_limit_rule_v2:
         subCategory: Networking / Neutron
@@ -5473,7 +5735,8 @@ resources:
                 - (Optional) The region in which to obtain the V2 Networking client.
                 A Networking client is needed to create a Neutron QoS bandwidth limit rule. If omitted, the
                 region argument of the provider is used. Changing this creates a new QoS bandwidth limit rule.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_qos_bandwidth_limit_rule_v2.bw_limit_rule_1 d6ae28ce-fcb5-4180-aa62-d260a27e09ae/46dfb556-b92f-48ce-94c5-9a9e2140de94
     openstack_networking_qos_dscp_marking_rule_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 Neutron QoS DSCP marking rule resource within OpenStack.
@@ -5503,7 +5766,8 @@ resources:
                 - (Optional) The region in which to obtain the V2 Networking client.
                 A Networking client is needed to create a Neutron QoS DSCP marking rule. If omitted, the
                 region argument of the provider is used. Changing this creates a new QoS DSCP marking rule.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_qos_dscp_marking_rule_v2.dscp_marking_rule_1 d6ae28ce-fcb5-4180-aa62-d260a27e09ae/46dfb556-b92f-48ce-94c5-9a9e2140de94
     openstack_networking_qos_minimum_bandwidth_rule_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 Neutron QoS minimum bandwidth rule resource within OpenStack.
@@ -5536,7 +5800,8 @@ resources:
                 - (Optional) The region in which to obtain the V2 Networking client.
                 A Networking client is needed to create a Neutron QoS minimum bandwidth rule. If omitted, the
                 region argument of the provider is used. Changing this creates a new QoS minimum bandwidth rule.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_qos_minimum_bandwidth_rule_v2.minimum_bandwidth_rule_1 d6ae28ce-fcb5-4180-aa62-d260a27e09ae/46dfb556-b92f-48ce-94c5-9a9e2140de94
     openstack_networking_qos_policy_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 Neutron QoS policy resource within OpenStack.
@@ -5578,9 +5843,10 @@ resources:
                 all projects. Changing this updates the shared status of the existing
                 QoS policy.
             tags: '- (Optional) A set of string tags for the QoS policy.'
-            updated_at: '- The time at which QoS policy was created.'
+            updated_at: '- The time at which QoS policy was last updated.'
             value_specs: '- (Optional) Map of additional options.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_qos_policy_v2.qos_policy_1 d6ae28ce-fcb5-4180-aa62-d260a27e09ae
     openstack_networking_quota_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 networking quota resource within OpenStack.
@@ -5643,7 +5909,8 @@ resources:
             subnetpool: |-
                 - (Optional) Quota value for subnetpools.
                 Changing this updates the existing quota.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_quota_v2.quota_1 2a0f2240-c5e6-41de-896d-e80d97428d6b/region_1
     openstack_networking_rbac_policy_v2:
         subCategory: Networking / Neutron
         description: Creates an RBAC policy for an OpenStack V2 resource.
@@ -5678,6 +5945,7 @@ resources:
                 - (Required) The type of the object that the RBAC policy
                 affects. Can be one of the following: address_scope, address_group,
                 network, qos_policy, security_group, subnetpool or bgpvpn.
+            project_id: '- The owner of the RBAC policy.'
             region: |-
                 - (Optional) The region in which to obtain the V2 networking client.
                 A networking client is needed to configure a routing entry on a subnet. If omitted, the
@@ -5686,8 +5954,8 @@ resources:
             target_tenant: |-
                 - (Required) The ID of the tenant to which the RBAC policy
                 will be enforced.
-            tenant_id: '- The owner of the RBAC policy.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_rbac_policy_v2.rbac_policy_1 eae26a3e-1c33-4cc1-9c31-0cd729c438a1
     openstack_networking_router_interface_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 router interface resource within OpenStack.
@@ -5739,7 +6007,10 @@ resources:
             subnet_id: |-
                 - ID of the subnet this interface connects to. Changing
                 this creates a new router interface.
-        importStatements: []
+        importStatements:
+            - |-
+              openstack port list --router <router name or id>
+              terraform import openstack_networking_router_interface_v2.int_1 port_id
     openstack_networking_router_route_v2:
         subCategory: Networking / Neutron
         description: Creates a routing entry on a OpenStack V2 router.
@@ -5795,7 +6066,8 @@ resources:
             router_id: |-
                 - (Required) ID of the router this routing entry belongs to. Changing
                 this creates a new routing entry.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_router_route_v2.router_route_1 686fe248-386c-4f70-9f6c-281607dad079-route-10.0.1.0/24-192.168.199.25
     openstack_networking_router_routes_v2:
         subCategory: Networking / Neutron
         description: Creates routing entries on a OpenStack V2 router.
@@ -5855,7 +6127,8 @@ resources:
                 - (Required) CIDR block to match on the packet’s
                 destination IP.
             routes.next_hop: '- (Required) IP address of the next hop gateway.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_router_routes_v2.router_routes_1 686fe248-386c-4f70-9f6c-281607dad079
     openstack_networking_router_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 router resource within OpenStack.
@@ -5915,6 +6188,9 @@ resources:
                 exhausted floating IP pool, the next subnet ID will be tried. This argument is
                 used only during the router creation and allows to set only one external fixed
                 IP. Conflicts with an external_fixed_ip argument.
+            flavor_id: |-
+                - (Optional) The flavor ID to use for the router. Changing this
+                creates a new router.
             id: '- ID of the router.'
             name: |-
                 - (Optional) A unique name for the router. Changing this
@@ -5926,7 +6202,7 @@ resources:
                 router.
             tags: '- (Optional) A set of string tags for the router.'
             tenant_id: |-
-                - (Optional) The owner of the floating IP. Required if admin wants
+                - (Optional) The owner of the router. Required if admin wants
                 to create a router for another tenant. Changing this creates a new router.
             value_specs: '- (Optional) Map of additional driver-specific options.'
             vendor_options: |-
@@ -5935,7 +6211,8 @@ resources:
             vendor_options.set_router_gateway_after_create: |-
                 - (Optional) Boolean to control whether
                 the Router gateway is assigned during creation or updated after creation.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_router_v2.router_1 014395cd-89fc-4c9b-96b7-13d1ee79dad2
     openstack_networking_secgroup_rule_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 Neutron security group rule resource within OpenStack.
@@ -6006,7 +6283,8 @@ resources:
                 - (Optional) The owner of the security group. Required if admin
                 wants to create a port for another tenant. Changing this creates a new
                 security group rule.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_secgroup_rule_v2.secgroup_rule_1 aeb68ee3-6e9d-4256-955c-9584a6212745
     openstack_networking_secgroup_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 Neutron security group resource within OpenStack.
@@ -6044,7 +6322,8 @@ resources:
                 - (Optional) The owner of the security group. Required if admin
                 wants to create a port for another tenant. Changing this creates a new
                 security group.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_secgroup_v2.secgroup_1 38809219-5e8a-4852-9139-6f461c90e8bc
     openstack_networking_segment_v2:
         subCategory: Networking / Neutron
         description: Manages a Neutron network segment resource within OpenStack.
@@ -6093,7 +6372,7 @@ resources:
                 only for vlan.
             updated_at: – Last update timestamp (RFC3339 format).
         importStatements:
-            - $ terraform import openstack_networking_segment_v2.segment1 a5e3a494-26ee-4fde-ad26-2d846c47072e
+            - terraform import openstack_networking_segment_v2.segment1 a5e3a494-26ee-4fde-ad26-2d846c47072e
     openstack_networking_subnet_route_v2:
         subCategory: Networking / Neutron
         description: Creates a routing entry on a OpenStack V2 subnet.
@@ -6141,7 +6420,8 @@ resources:
             subnet_id: |-
                 - (Required) ID of the subnet this routing entry belongs to. Changing
                 this creates a new routing entry.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_subnet_route_v2.subnet_route_1 686fe248-386c-4f70-9f6c-281607dad079-route-10.0.1.0/24-192.168.199.25
     openstack_networking_subnet_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 Neutron subnet resource within OpenStack.
@@ -6239,7 +6519,8 @@ resources:
                 - (Optional) The owner of the subnet. Required if admin wants to
                 create a subnet for another tenant. Changing this creates a new subnet.
             value_specs: '- (Optional) Map of additional options.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_subnet_v2.subnet_1 da4faf16-5546-41e4-8330-4d0002b74048
     openstack_networking_subnetpool_v2:
         subCategory: Networking / Neutron
         description: Manages a V2 Neutron subnetpool resource within OpenStack.
@@ -6335,9 +6616,10 @@ resources:
                 all projects. Changing this updates the shared status of the existing
                 subnetpool.
             tags: '- (Optional) A set of string tags for the subnetpool.'
-            updated_at: '- The time at which subnetpool was created.'
+            updated_at: '- The time at which subnetpool was last updated.'
             value_specs: '- (Optional) Map of additional options.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_networking_subnetpool_v2.subnetpool_1 832cb7f3-59fe-40cf-8f64-8350ffc03272
     openstack_networking_trunk_v2:
         subCategory: Networking / Neutron
         description: Manages a networking V2 trunk resource within OpenStack.
@@ -6472,7 +6754,8 @@ resources:
                 - (Optional) The region in which to create the account. If omitted,
                 the region argument of the provider is used. Changing this creates a new
                 account.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_objectstorage_account_v1.account_1 1202b3d0aaa44cfc8b79475c007b0711
     openstack_objectstorage_container_v1:
         subCategory: Object Storage / Swift
         description: Manages a V1 container resource within OpenStack.
@@ -6591,7 +6874,8 @@ resources:
                 - (Required) Versioning type which can be versions or history
                 according to OpenStack
                 documentation.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_objectstorage_container_v1.container_1 container_name
     openstack_objectstorage_object_v1:
         subCategory: Object Storage / Swift
         description: Manages a V1 container object resource within OpenStack.
@@ -6719,7 +7003,6 @@ resources:
             source: |-
                 - (Optional) A string representing the local path of a file which will be used
                 as the object's content. Conflicts with source and copy_from.
-            static_large_object: '- True if object is a multipart_manifest.'
             trans_id: |-
                 - A unique transaction ID for this request. Your service provider might
                 need this value if you report a problem.
@@ -6847,7 +7130,8 @@ resources:
                 and time stamp format is ISO 8601: CCYY-MM-DDThh:mm:ss±hh:mm
                 For example, 2015-08-27T09:49:58-05:00. The ±hh:mm value, if included,
                 is the time zone as an offset from UTC.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_orchestration_stack_v1.stack_1 ea257959-eeb1-4c10-8d33-26f0409a755d
     openstack_sharedfilesystem_securityservice_v2:
         subCategory: Shared Filesystem / Manila
         description: Configure a Shared File System security service.
@@ -6896,7 +7180,8 @@ resources:
             user: |-
                 - (Optional) The security service user or group name that is used by the
                 tenant.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_sharedfilesystem_securityservice_v2.securityservice_1 id
     openstack_sharedfilesystem_share_access_v2:
         subCategory: Shared Filesystem / Manila
         description: Configure a Shared File System share access list.
@@ -7056,13 +7341,18 @@ resources:
                 cert, or cephx. cephx support requires an OpenStack environment that supports
                 Shared Filesystem microversion 2.13 (Mitaka) or later.
             id: '- The unique ID for the Share Access.'
+            metadata: |-
+                - (Optional) One or more metadata key and value pairs for the share
+                access rule as a dictionary of strings. Requires an OpenStack environment that
+                supports Shared Filesystem microversion 2.45 (Antelope) or later.
             region: |-
                 - (Optional) The region in which to obtain the V2 Shared File System
                 client. A Shared File System client is needed to create a share access.
                 Changing this creates a new share access.
             share_id: '- (Required) The UUID of the share to which you are granted access.'
             state: '- The share access state.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_sharedfilesystem_share_access_v2.share_access_1 share_id/share_access_id
     openstack_sharedfilesystem_share_v2:
         subCategory: Shared Filesystem / Manila
         description: Configure a Shared File System share.
@@ -7149,7 +7439,8 @@ resources:
             snapshot_id: |-
                 - (Optional) The UUID of the share's base snapshot. Changing this creates
                 a new share.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_sharedfilesystem_share_v2.share_1 id
     openstack_sharedfilesystem_sharenetwork_v2:
         subCategory: Shared Filesystem / Manila
         description: Configure a Shared File System share network.
@@ -7249,7 +7540,108 @@ resources:
                 - (Optional) The list of security service IDs to associate with
                 the share network. The security service must be specified by ID and not name.
             segmentation_id: '- The share network segmentation ID.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_sharedfilesystem_sharenetwork_v2.sharenetwork_1 id
+    openstack_sharedfilesystem_sharetype_access_v2:
+        subCategory: Shared Filesystem / Manila
+        description: Manages access to a private Shared File System share type within OpenStack.
+        name: openstack_sharedfilesystem_sharetype_access_v2
+        title: sharedfilesystem_sharetype_access_v2
+        examples:
+            - name: access_1
+              manifest: |-
+                {
+                  "project_id": "${openstack_identity_project_v3.project_1.id}",
+                  "share_type_id": "${openstack_sharedfilesystem_sharetype_v2.sharetype_1.id}"
+                }
+              references:
+                project_id: openstack_identity_project_v3.project_1.id
+                share_type_id: openstack_sharedfilesystem_sharetype_v2.sharetype_1.id
+              dependencies:
+                openstack_identity_project_v3.project_1: |-
+                    {
+                      "name": "project_1"
+                    }
+                openstack_sharedfilesystem_sharetype_v2.sharetype_1: |-
+                    {
+                      "extra_specs": {
+                        "driver_handles_share_servers": "true"
+                      },
+                      "is_public": false,
+                      "name": "my_private_share_type"
+                    }
+        argumentDocs:
+            id: |-
+                - A combination of the share type ID and project ID, separated by
+                a slash, e.g. 941793f0-0a34-4bc4-b72e-a6326ae58283/ed498e81f0cc448bae0ad4f8f21bf67f.
+            project_id: |-
+                - (Required) The ID of the project to grant access to the
+                share type. Changing this creates a new resource.
+            region: |-
+                - (Optional) The region in which to obtain the V2 Shared File
+                System client. A Shared File System client is needed to manage share
+                type access. If omitted, the region argument of the provider is
+                used. Changing this creates a new resource.
+            share_type_id: |-
+                - (Required) The ID of the share type to grant access
+                to. Changing this creates a new resource.
+        importStatements:
+            - terraform import openstack_sharedfilesystem_sharetype_access_v2.access_1 941793f0-0a34-4bc4-b72e-a6326ae58283/ed498e81f0cc448bae0ad4f8f21bf67f
+    openstack_sharedfilesystem_sharetype_v2:
+        subCategory: Shared Filesystem / Manila
+        description: Configure a Shared File System share type.
+        name: openstack_sharedfilesystem_sharetype_v2
+        title: sharedfilesystem_sharetype_v2
+        examples:
+            - name: sharetype_1
+              manifest: |-
+                {
+                  "description": "created by terraform",
+                  "extra_specs": {
+                    "driver_handles_share_servers": "true",
+                    "snapshot_support": "true"
+                  },
+                  "is_public": true,
+                  "name": "my_share_type"
+                }
+            - name: sharetype_1
+              manifest: |-
+                {
+                  "extra_specs": {
+                    "driver_handles_share_servers": "false",
+                    "replication_type": "readable",
+                    "snapshot_support": "true"
+                  },
+                  "name": "my_share_type"
+                }
+        argumentDocs:
+            description: |-
+                - (Optional) The human-readable description for the share
+                type. Changing this updates the description of the existing share type.
+                Requires Manila microversion 2.50 or later.
+            extra_specs: |-
+                - (Required) A map of extra specifications that filter
+                which back ends the share type applies to. Must always contain a
+                driver_handles_share_servers key with a value of "true" or
+                "false". May also contain a snapshot_support key, as well as any
+                other backend-specific extra specification. Changing this updates the
+                existing share type's extra specifications.
+            id: '- The unique ID for the share type.'
+            is_default: '- Whether this share type is the Manila default share type.'
+            is_public: |-
+                - (Optional) Indicates whether the share type is publicly
+                accessible. Defaults to true. Changing this updates the existing share
+                type.
+            name: |-
+                - (Required) The name of the share type. Changing this updates the
+                name of the existing share type.
+            region: |-
+                - (Optional) The region in which to obtain the V2 Shared File
+                System client. A Shared File System client is needed to create a share
+                type. If omitted, the region argument of the provider is used.
+                Changing this creates a new share type.
+        importStatements:
+            - terraform import openstack_sharedfilesystem_sharetype_v2.sharetype_1 id
     openstack_taas_tap_mirror_v2:
         subCategory: TaaS / Neutron
         description: Manages a V2 Neutron Tap Mirror resource within OpenStack tap-as-a-service extension.
@@ -7309,7 +7701,8 @@ resources:
             tenant_id: |-
                 - (Optional) The owner of the Tap Mirror. Required if admin wants to
                 create a Tap Mirror for another project. Changing this creates a new Tap Mirror.
-        importStatements: []
+        importStatements:
+            - terraform import openstack_taas_tap_mirror_v2.tap_mirror_1 0837b488-f0e2-4689-99b3-e3ed531f9b10
     openstack_vpnaas_endpoint_group_v2:
         subCategory: VPNaaS / Neutron
         description: Manages a V2 Neutron Endpoint Group resource within OpenStack.
@@ -7348,7 +7741,8 @@ resources:
                 - The type of the endpoints in the group. A valid value is subnet, cidr, network, router, or vlan.
                 Changing this creates a new group.
             value_specs: '- (Optional) Map of additional options.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_vpnaas_endpoint_group_v2.group_1 832cb7f3-59fe-40cf-8f64-8350ffc03272
     openstack_vpnaas_ike_policy_v2:
         subCategory: VPNaaS / Neutron
         description: Manages a V2 Neutron IKE policy resource within OpenStack.
@@ -7362,15 +7756,14 @@ resources:
                 }
         argumentDocs:
             auth_algorithm: |-
-                - (Optional) The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-                aes-xcbc, aes-cmac. Default is sha1.
+                - (Optional) The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+                aes-xcbc, aes-cmac. Default is sha256.
                 Changing this updates the algorithm of the existing policy.
             description: |-
                 - (Optional) The human-readable description for the policy.
                 Changing this updates the description of the existing policy.
-            encapsulation_mode: '- See Argument Reference above.'
             encryption_algorithm: |-
-                - (Optional) The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+                - (Optional) The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
                 aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
                 The default value is aes-128. Changing this updates the existing policy.
             ike_version: |-
@@ -7394,15 +7787,15 @@ resources:
             tenant_id: |-
                 - (Optional) The owner of the policy. Required if admin wants to
                 create a service for another policy. Changing this creates a new policy.
-            transform_protocol: '- See Argument Reference above.'
-            unit: |-
+            units: |-
                 - (Optional) The units for the lifetime of the security association. Can be either seconds or kilobytes.
                 Default is seconds.
             value: |-
                 - (Optional) The value for the lifetime of the security association. Must be a positive integer.
                 Default is 3600.
             value_specs: '- (Optional) Map of additional options.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_vpnaas_ike_policy_v2.policy_1 832cb7f3-59fe-40cf-8f64-8350ffc03272
     openstack_vpnaas_ipsec_policy_v2:
         subCategory: VPNaaS / Neutron
         description: Manages a V2 Neutron IPSec policy resource within OpenStack.
@@ -7416,8 +7809,8 @@ resources:
                 }
         argumentDocs:
             auth_algorithm: |-
-                - (Optional) The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-                aes-xcbc, aes-cmac. Default is sha1.
+                - (Optional) The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+                aes-xcbc, aes-cmac. Default is sha256.
                 Changing this updates the algorithm of the existing policy.
             description: |-
                 - (Optional) The human-readable description for the policy.
@@ -7426,7 +7819,7 @@ resources:
                 - (Optional) The encapsulation mode. Valid values are tunnel and transport. Default is tunnel.
                 Changing this updates the existing policy.
             encryption_algorithm: |-
-                - (Optional) The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+                - (Optional) The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
                 aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
                 The default value is aes-128. Changing this updates the existing policy.
             lifetime: '- (Optional) The lifetime of the security association. Consists of Unit and Value.'
@@ -7447,14 +7840,15 @@ resources:
             transform_protocol: |-
                 - (Optional) The transform protocol. Valid values are esp, ah and ah-esp.
                 Changing this updates the existing policy. Default is ESP.
-            unit: |-
+            units: |-
                 - (Optional) The units for the lifetime of the security association. Can be either seconds or kilobytes.
                 Default is seconds.
             value: |-
                 - (Optional) The value for the lifetime of the security association. Must be a positive integer.
                 Default is 3600.
             value_specs: '- (Optional) Map of additional options.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_vpnaas_ipsec_policy_v2.policy_1 832cb7f3-59fe-40cf-8f64-8350ffc03272
     openstack_vpnaas_service_v2:
         subCategory: VPNaaS / Neutron
         description: Manages a V2 Neutron VPN service resource within OpenStack.
@@ -7492,7 +7886,8 @@ resources:
                 - (Optional) The owner of the service. Required if admin wants to
                 create a service for another project. Changing this creates a new service.
             value_specs: '- (Optional) Map of additional options.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_vpnaas_service_v2.service_1 832cb7f3-59fe-40cf-8f64-8350ffc03272
     openstack_vpnaas_site_connection_v2:
         subCategory: VPNaaS / Neutron
         description: Manages a V2 Neutron IPSec site connection resource within OpenStack.
@@ -7546,7 +7941,7 @@ resources:
             local_ep_group_id: |-
                 - (Optional) The ID for the endpoint group that contains private subnets for the local side of the connection.
                 You must specify this parameter with the peer_ep_group_id parameter unless
-                in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+                in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
                 Changing this updates the existing connection.
             local_id: |-
                 - (Optional) An ID to be used instead of the external IP address for a virtual router used in traffic between instances on different networks in east-west traffic.
@@ -7583,4 +7978,54 @@ resources:
                 Default is 120.
             value_specs: '- (Optional) Map of additional options.'
             vpnservice_id: '- (Required) The ID of the VPN service. Changing this creates a new connection.'
-        importStatements: []
+        importStatements:
+            - terraform import openstack_vpnaas_site_connection_v2.conn_1 832cb7f3-59fe-40cf-8f64-8350ffc03272
+    openstack_workflow_cron_trigger_v2:
+        subCategory: Workflow / Mistral
+        description: Manages a Mistral V2 Cron Trigger resource within OpenStack.
+        name: openstack_workflow_cron_trigger_v2
+        title: openstack_workflow_cron_trigger_v2
+        examples:
+            - name: hello_cron_trigger
+              manifest: |-
+                {
+                  "name": "hello_cron_trigger",
+                  "pattern": "0 5 * * *",
+                  "workflow_id": "${data.openstack_workflow_workflow_v2.hello_workflow.id}",
+                  "workflow_input": {
+                    "message": "Hello, OpenStack!"
+                  },
+                  "workflow_params": {
+                    "notify": [
+                      "mistral@openstack.org"
+                    ],
+                    "priority": "high"
+                  }
+                }
+              references:
+                workflow_id: data.openstack_workflow_workflow_v2.hello_workflow.id
+        argumentDocs:
+            created_at: '- The time at which cron trigger was created.'
+            id: '- The unique ID of the cron trigger.'
+            name: |-
+                - (Required) The name of the cron trigger. Changing this creates a new
+                cron trigger.
+            pattern: |-
+                - (Required) A cron-like schedule pattern indicating when the
+                workflow should be executed. Changing this creates a new cron trigger.
+            project_id: '- The owner of the cron trigger.'
+            region: |-
+                - (Optional) The region in which to obtain the V2 Workflow client.
+                If omitted, the region argument of the provider is used. Changing this
+                creates a new cron trigger.
+            workflow_id: |-
+                - (Required) The ID of the workflow to be executed by this cron
+                trigger. Changing this creates a new cron trigger.
+            workflow_input: |-
+                - (Optional) Map of input parameters passed to the workflow
+                upon execution. Changing this creates a new cron trigger.
+            workflow_params: |-
+                - (Optional) Map of additional workflow parameters.
+                Changing this creates a new cron trigger.
+        importStatements:
+            - terraform import openstack_workflow_cron_trigger_v2.cron_trigger_1 bae24970-d96e-4ed0-80c1-b798cb2208c6

@@ -191,7 +191,9 @@ type ReadParameters struct {
 
 type SecretRefsInitParameters struct {
 
-	// The name of the secret reference. The reference names must correspond the container type, more details are available here.
+	// The name of the secret reference.
+	// The reference name must correspond the container type. See the
+	// Barbican container reference documentation.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// The secret reference / where to find the secret, URL.
@@ -210,7 +212,9 @@ type SecretRefsInitParameters struct {
 
 type SecretRefsObservation struct {
 
-	// The name of the secret reference. The reference names must correspond the container type, more details are available here.
+	// The name of the secret reference.
+	// The reference name must correspond the container type. See the
+	// Barbican container reference documentation.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// The secret reference / where to find the secret, URL.
@@ -219,7 +223,9 @@ type SecretRefsObservation struct {
 
 type SecretRefsParameters struct {
 
-	// The name of the secret reference. The reference names must correspond the container type, more details are available here.
+	// The name of the secret reference.
+	// The reference name must correspond the container type. See the
+	// Barbican container reference documentation.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 

@@ -106,6 +106,12 @@ type UserV3InitParameters struct {
 	// The password for the user.
 	PasswordSecretRef *v1.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
+	// The password using write only semantics in order to not be persisted in the state
+	PasswordWoSecretRef *v1.LocalSecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+
+	// Used in combination to the password_wo to persist the password version in the state, if changed will update the password of the user on Openstack
+	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
+
 	// The region in which to obtain the V3 Keystone client.
 	// If omitted, the region argument of the provider is used. Changing this
 	// creates a new User.
@@ -157,6 +163,9 @@ type UserV3Observation struct {
 
 	// The name of the user.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
+
+	// Used in combination to the password_wo to persist the password version in the state, if changed will update the password of the user on Openstack
+	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
 	// The region in which to obtain the V3 Keystone client.
 	// If omitted, the region argument of the provider is used. Changing this
@@ -242,6 +251,14 @@ type UserV3Parameters struct {
 	// The password for the user.
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v1.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+
+	// The password using write only semantics in order to not be persisted in the state
+	// +kubebuilder:validation:Optional
+	PasswordWoSecretRef *v1.LocalSecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+
+	// Used in combination to the password_wo to persist the password version in the state, if changed will update the password of the user on Openstack
+	// +kubebuilder:validation:Optional
+	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
 	// The region in which to obtain the V3 Keystone client.
 	// If omitted, the region argument of the provider is used. Changing this
