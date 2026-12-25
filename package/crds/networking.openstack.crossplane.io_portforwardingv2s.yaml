@@ -80,9 +80,17 @@ spec:
                     type: string
                   externalPort:
                     description: |-
-                      The TCP/UDP/other protocol port number of the port forwarding. Changing this
-                      updates the external_port of an existing port forwarding.
+                      The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+                      external_port_range; exactly one of them must be set. Changing this updates the external_port of an
+                      existing port forwarding.
                     type: number
+                  externalPortRange:
+                    description: |-
+                      The TCP/UDP/other protocol port range of the port forwarding, as
+                      "min:max". Conflicts with external_port; exactly one of them must be set. A range must either be as long as
+                      the internal range, or map to a single internal_port. Changing this updates the external_port_range of an
+                      existing port forwarding.
+                    type: string
                   floatingipId:
                     description: The ID of the Neutron floating IP address. Changing
                       this creates a new port forwarding.
@@ -95,12 +103,19 @@ spec:
                   internalPort:
                     description: |-
                       The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-                      port forwarding. Changing this updates the internal_port of an existing port forwarding.
+                      port forwarding. Conflicts with internal_port_range; exactly one of them must be set. Changing this updates the
+                      internal_port of an existing port forwarding.
                     type: number
                   internalPortId:
                     description: |-
                       The ID of the Neutron port associated with the port forwarding. Changing
                       this updates the internal_port_id of an existing port forwarding.
+                    type: string
+                  internalPortRange:
+                    description: |-
+                      The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+                      associated to the port forwarding, as "min:max". Conflicts with internal_port; exactly one of them must be
+                      set. Changing this updates the internal_port_range of an existing port forwarding.
                     type: string
                   protocol:
                     description: |-
@@ -135,9 +150,17 @@ spec:
                     type: string
                   externalPort:
                     description: |-
-                      The TCP/UDP/other protocol port number of the port forwarding. Changing this
-                      updates the external_port of an existing port forwarding.
+                      The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+                      external_port_range; exactly one of them must be set. Changing this updates the external_port of an
+                      existing port forwarding.
                     type: number
+                  externalPortRange:
+                    description: |-
+                      The TCP/UDP/other protocol port range of the port forwarding, as
+                      "min:max". Conflicts with external_port; exactly one of them must be set. A range must either be as long as
+                      the internal range, or map to a single internal_port. Changing this updates the external_port_range of an
+                      existing port forwarding.
+                    type: string
                   floatingipId:
                     description: The ID of the Neutron floating IP address. Changing
                       this creates a new port forwarding.
@@ -150,12 +173,19 @@ spec:
                   internalPort:
                     description: |-
                       The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-                      port forwarding. Changing this updates the internal_port of an existing port forwarding.
+                      port forwarding. Conflicts with internal_port_range; exactly one of them must be set. Changing this updates the
+                      internal_port of an existing port forwarding.
                     type: number
                   internalPortId:
                     description: |-
                       The ID of the Neutron port associated with the port forwarding. Changing
                       this updates the internal_port_id of an existing port forwarding.
+                    type: string
+                  internalPortRange:
+                    description: |-
+                      The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+                      associated to the port forwarding, as "min:max". Conflicts with internal_port; exactly one of them must be
+                      set. Changing this updates the internal_port_range of an existing port forwarding.
                     type: string
                   protocol:
                     description: |-
@@ -257,10 +287,6 @@ spec:
             - forProvider
             type: object
             x-kubernetes-validations:
-            - message: spec.forProvider.externalPort is a required parameter
-              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
-                || ''Update'' in self.managementPolicies) || has(self.forProvider.externalPort)
-                || (has(self.initProvider) && has(self.initProvider.externalPort))'
             - message: spec.forProvider.floatingipId is a required parameter
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.floatingipId)
@@ -269,10 +295,6 @@ spec:
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.internalIpAddress)
                 || (has(self.initProvider) && has(self.initProvider.internalIpAddress))'
-            - message: spec.forProvider.internalPort is a required parameter
-              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
-                || ''Update'' in self.managementPolicies) || has(self.forProvider.internalPort)
-                || (has(self.initProvider) && has(self.initProvider.internalPort))'
             - message: spec.forProvider.internalPortId is a required parameter
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.internalPortId)
@@ -293,9 +315,17 @@ spec:
                     type: string
                   externalPort:
                     description: |-
-                      The TCP/UDP/other protocol port number of the port forwarding. Changing this
-                      updates the external_port of an existing port forwarding.
+                      The TCP/UDP/other protocol port number of the port forwarding. Conflicts with
+                      external_port_range; exactly one of them must be set. Changing this updates the external_port of an
+                      existing port forwarding.
                     type: number
+                  externalPortRange:
+                    description: |-
+                      The TCP/UDP/other protocol port range of the port forwarding, as
+                      "min:max". Conflicts with external_port; exactly one of them must be set. A range must either be as long as
+                      the internal range, or map to a single internal_port. Changing this updates the external_port_range of an
+                      existing port forwarding.
+                    type: string
                   floatingipId:
                     description: The ID of the Neutron floating IP address. Changing
                       this creates a new port forwarding.
@@ -311,12 +341,19 @@ spec:
                   internalPort:
                     description: |-
                       The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the
-                      port forwarding. Changing this updates the internal_port of an existing port forwarding.
+                      port forwarding. Conflicts with internal_port_range; exactly one of them must be set. Changing this updates the
+                      internal_port of an existing port forwarding.
                     type: number
                   internalPortId:
                     description: |-
                       The ID of the Neutron port associated with the port forwarding. Changing
                       this updates the internal_port_id of an existing port forwarding.
+                    type: string
+                  internalPortRange:
+                    description: |-
+                      The TCP/UDP/other protocol port range of the Neutron port fixed IP address
+                      associated to the port forwarding, as "min:max". Conflicts with internal_port; exactly one of them must be
+                      set. Changing this updates the internal_port_range of an existing port forwarding.
                     type: string
                   protocol:
                     description: |-

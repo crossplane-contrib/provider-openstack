@@ -72,6 +72,7 @@ type RbacPolicyV2Observation struct {
 	// network, qos_policy, security_group, subnetpool or bgpvpn.
 	ObjectType *string `json:"objectType,omitempty" tf:"object_type,omitempty"`
 
+	// The owner of the RBAC policy.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
 
 	// The region in which to obtain the V2 networking client.

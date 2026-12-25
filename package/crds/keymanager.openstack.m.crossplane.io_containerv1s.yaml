@@ -101,9 +101,10 @@ spec:
                     items:
                       properties:
                         name:
-                          description: The name of the secret reference. The reference
-                            names must correspond the container type, more details
-                            are available here.
+                          description: |-
+                            The name of the secret reference.
+                            The reference name must correspond the container type. See the
+                            Barbican container reference documentation.
                           type: string
                         secretRef:
                           description: The secret reference / where to find the secret,
@@ -253,9 +254,10 @@ spec:
                     items:
                       properties:
                         name:
-                          description: The name of the secret reference. The reference
-                            names must correspond the container type, more details
-                            are available here.
+                          description: |-
+                            The name of the secret reference.
+                            The reference name must correspond the container type. See the
+                            Barbican container reference documentation.
                           type: string
                         secretRef:
                           description: The secret reference / where to find the secret,
@@ -490,9 +492,10 @@ spec:
                     items:
                       properties:
                         name:
-                          description: The name of the secret reference. The reference
-                            names must correspond the container type, more details
-                            are available here.
+                          description: |-
+                            The name of the secret reference.
+                            The reference name must correspond the container type. See the
+                            Barbican container reference documentation.
                           type: string
                         secretRef:
                           description: The secret reference / where to find the secret,

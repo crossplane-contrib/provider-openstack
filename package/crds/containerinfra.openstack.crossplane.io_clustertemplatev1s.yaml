@@ -717,7 +717,7 @@ spec:
                       the cluster. Changing this updates the attribute of the existing cluster.
                     type: boolean
                   updatedAt:
-                    description: The time at which cluster template was created.
+                    description: The time at which cluster template was last updated.
                     type: string
                   userId:
                     description: |-

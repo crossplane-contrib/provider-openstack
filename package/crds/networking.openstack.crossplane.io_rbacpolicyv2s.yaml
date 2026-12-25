@@ -422,6 +422,7 @@ spec:
                       network, qos_policy, security_group, subnetpool or bgpvpn.
                     type: string
                   projectId:
+                    description: The owner of the RBAC policy.
                     type: string
                   region:
                     description: |-

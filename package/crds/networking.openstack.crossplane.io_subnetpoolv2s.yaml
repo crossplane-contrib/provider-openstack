@@ -472,7 +472,7 @@ spec:
                     type: array
                     x-kubernetes-list-type: set
                   updatedAt:
-                    description: The time at which subnetpool was created.
+                    description: The time at which subnetpool was last updated.
                     type: string
                   valueSpecs:
                     additionalProperties:

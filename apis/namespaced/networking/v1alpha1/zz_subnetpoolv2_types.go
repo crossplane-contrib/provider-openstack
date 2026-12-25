@@ -177,7 +177,7 @@ type SubnetpoolV2Observation struct {
 	// +listType=set
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// The time at which subnetpool was created.
+	// The time at which subnetpool was last updated.
 	UpdatedAt *string `json:"updatedAt,omitempty" tf:"updated_at,omitempty"`
 
 	// Map of additional options.

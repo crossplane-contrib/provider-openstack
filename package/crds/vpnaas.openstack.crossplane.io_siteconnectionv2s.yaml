@@ -276,7 +276,7 @@ spec:
                     description: |-
                       The ID for the endpoint group that contains private subnets for the local side of the connection.
                       You must specify this parameter with the peer_ep_group_id parameter unless
-                      in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+                      in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
                       Changing this updates the existing connection.
                     type: string
                   localEpGroupIdRef:
@@ -784,7 +784,7 @@ spec:
                     description: |-
                       The ID for the endpoint group that contains private subnets for the local side of the connection.
                       You must specify this parameter with the peer_ep_group_id parameter unless
-                      in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+                      in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
                       Changing this updates the existing connection.
                     type: string
                   localEpGroupIdRef:
@@ -1233,7 +1233,7 @@ spec:
                     description: |-
                       The ID for the endpoint group that contains private subnets for the local side of the connection.
                       You must specify this parameter with the peer_ep_group_id parameter unless
-                      in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+                      in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
                       Changing this updates the existing connection.
                     type: string
                   localId:

@@ -252,7 +252,11 @@ spec:
                   macAddress:
                     description: |-
                       Specify a specific MAC address for the port. Changing
-                      this creates a new port.
+                      this creates a new port. Neutron rejects MAC changes on a bound port
+                      (PortBound), and the default policy limits update_port:mac_address to
+                      the admin and network-owner manager roles. Use
+                      openstack_compute_interface_attach_v2 to replace the port without
+                      recreating the instance.
                     type: string
                   name:
                     description: |-
@@ -593,7 +597,11 @@ spec:
                   macAddress:
                     description: |-
                       Specify a specific MAC address for the port. Changing
-                      this creates a new port.
+                      this creates a new port. Neutron rejects MAC changes on a bound port
+                      (PortBound), and the default policy limits update_port:mac_address to
+                      the admin and network-owner manager roles. Use
+                      openstack_compute_interface_attach_v2 to replace the port without
+                      recreating the instance.
                     type: string
                   name:
                     description: |-
@@ -979,7 +987,11 @@ spec:
                   macAddress:
                     description: |-
                       Specify a specific MAC address for the port. Changing
-                      this creates a new port.
+                      this creates a new port. Neutron rejects MAC changes on a bound port
+                      (PortBound), and the default policy limits update_port:mac_address to
+                      the admin and network-owner manager roles. Use
+                      openstack_compute_interface_attach_v2 to replace the port without
+                      recreating the instance.
                     type: string
                   name:
                     description: |-

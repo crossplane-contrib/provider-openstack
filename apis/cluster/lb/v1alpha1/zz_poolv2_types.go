@@ -111,7 +111,7 @@ type PoolV2InitParameters struct {
 
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// https://docs.openssl.org/1.1.1/man1/ciphers/ for more information.
 	// Supported only in Octavia minor version >= 2.15.
 	TLSCiphers *string `json:"tlsCiphers,omitempty" tf:"tls_ciphers,omitempty"`
 
@@ -204,7 +204,7 @@ type PoolV2Observation struct {
 
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// https://docs.openssl.org/1.1.1/man1/ciphers/ for more information.
 	// Supported only in Octavia minor version >= 2.15.
 	TLSCiphers *string `json:"tlsCiphers,omitempty" tf:"tls_ciphers,omitempty"`
 
@@ -306,7 +306,7 @@ type PoolV2Parameters struct {
 
 	// List of ciphers in OpenSSL format
 	// (colon-separated). See
-	// https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information.
+	// https://docs.openssl.org/1.1.1/man1/ciphers/ for more information.
 	// Supported only in Octavia minor version >= 2.15.
 	// +kubebuilder:validation:Optional
 	TLSCiphers *string `json:"tlsCiphers,omitempty" tf:"tls_ciphers,omitempty"`

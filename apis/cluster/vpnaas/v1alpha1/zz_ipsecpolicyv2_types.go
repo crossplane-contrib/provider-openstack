@@ -18,8 +18,8 @@ import (
 
 type IpsecPolicyV2InitParameters struct {
 
-	// The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-	// aes-xcbc, aes-cmac. Default is sha1.
+	// The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+	// aes-xcbc, aes-cmac. Default is sha256.
 	// Changing this updates the algorithm of the existing policy.
 	AuthAlgorithm *string `json:"authAlgorithm,omitempty" tf:"auth_algorithm,omitempty"`
 
@@ -31,7 +31,7 @@ type IpsecPolicyV2InitParameters struct {
 	// Changing this updates the existing policy.
 	EncapsulationMode *string `json:"encapsulationMode,omitempty" tf:"encapsulation_mode,omitempty"`
 
-	// The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+	// The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
 	// aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
 	// The default value is aes-128. Changing this updates the existing policy.
 	EncryptionAlgorithm *string `json:"encryptionAlgorithm,omitempty" tf:"encryption_algorithm,omitempty"`
@@ -67,6 +67,9 @@ type IpsecPolicyV2InitParameters struct {
 }
 
 type IpsecPolicyV2LifetimeInitParameters struct {
+
+	// The units for the lifetime of the security association. Can be either seconds or kilobytes.
+	// Default is seconds.
 	Units *string `json:"units,omitempty" tf:"units,omitempty"`
 
 	// The value for the lifetime of the security association. Must be a positive integer.
@@ -75,6 +78,9 @@ type IpsecPolicyV2LifetimeInitParameters struct {
 }
 
 type IpsecPolicyV2LifetimeObservation struct {
+
+	// The units for the lifetime of the security association. Can be either seconds or kilobytes.
+	// Default is seconds.
 	Units *string `json:"units,omitempty" tf:"units,omitempty"`
 
 	// The value for the lifetime of the security association. Must be a positive integer.
@@ -84,6 +90,8 @@ type IpsecPolicyV2LifetimeObservation struct {
 
 type IpsecPolicyV2LifetimeParameters struct {
 
+	// The units for the lifetime of the security association. Can be either seconds or kilobytes.
+	// Default is seconds.
 	// +kubebuilder:validation:Optional
 	Units *string `json:"units,omitempty" tf:"units,omitempty"`
 
@@ -95,8 +103,8 @@ type IpsecPolicyV2LifetimeParameters struct {
 
 type IpsecPolicyV2Observation struct {
 
-	// The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-	// aes-xcbc, aes-cmac. Default is sha1.
+	// The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+	// aes-xcbc, aes-cmac. Default is sha256.
 	// Changing this updates the algorithm of the existing policy.
 	AuthAlgorithm *string `json:"authAlgorithm,omitempty" tf:"auth_algorithm,omitempty"`
 
@@ -108,7 +116,7 @@ type IpsecPolicyV2Observation struct {
 	// Changing this updates the existing policy.
 	EncapsulationMode *string `json:"encapsulationMode,omitempty" tf:"encapsulation_mode,omitempty"`
 
-	// The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+	// The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
 	// aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
 	// The default value is aes-128. Changing this updates the existing policy.
 	EncryptionAlgorithm *string `json:"encryptionAlgorithm,omitempty" tf:"encryption_algorithm,omitempty"`
@@ -147,8 +155,8 @@ type IpsecPolicyV2Observation struct {
 
 type IpsecPolicyV2Parameters struct {
 
-	// The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512,
-	// aes-xcbc, aes-cmac. Default is sha1.
+	// The authentication hash algorithm. Valid values are sha256, sha384, sha512,
+	// aes-xcbc, aes-cmac. Default is sha256.
 	// Changing this updates the algorithm of the existing policy.
 	// +kubebuilder:validation:Optional
 	AuthAlgorithm *string `json:"authAlgorithm,omitempty" tf:"auth_algorithm,omitempty"`
@@ -163,7 +171,7 @@ type IpsecPolicyV2Parameters struct {
 	// +kubebuilder:validation:Optional
 	EncapsulationMode *string `json:"encapsulationMode,omitempty" tf:"encapsulation_mode,omitempty"`
 
-	// The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256,
+	// The encryption algorithm. Valid values are aes-128, aes-192, aes-256,
 	// aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV).
 	// The default value is aes-128. Changing this updates the existing policy.
 	// +kubebuilder:validation:Optional

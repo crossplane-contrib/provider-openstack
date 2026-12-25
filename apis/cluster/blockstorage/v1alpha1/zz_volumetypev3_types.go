@@ -16,11 +16,78 @@ import (
 	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 )
 
+type EncryptionInitParameters struct {
+
+	// The encryption algorithm or mode, such as
+	// aes-xts-plain64. If omitted, the provider's default is used.
+	Cipher *string `json:"cipher,omitempty" tf:"cipher,omitempty"`
+
+	// Notional service where encryption is
+	// performed. Valid values are front-end and back-end.
+	ControlLocation *string `json:"controlLocation,omitempty" tf:"control_location,omitempty"`
+
+	// Size of the encryption key, in bits. If omitted,
+	// the provider's default is used.
+	KeySize *float64 `json:"keySize,omitempty" tf:"key_size,omitempty"`
+
+	// The class that provides encryption support, such
+	// as luks or plain.
+	Provider *string `json:"provider,omitempty" tf:"provider,omitempty"`
+}
+
+type EncryptionObservation struct {
+
+	// The encryption algorithm or mode, such as
+	// aes-xts-plain64. If omitted, the provider's default is used.
+	Cipher *string `json:"cipher,omitempty" tf:"cipher,omitempty"`
+
+	// Notional service where encryption is
+	// performed. Valid values are front-end and back-end.
+	ControlLocation *string `json:"controlLocation,omitempty" tf:"control_location,omitempty"`
+
+	// Size of the encryption key, in bits. If omitted,
+	// the provider's default is used.
+	KeySize *float64 `json:"keySize,omitempty" tf:"key_size,omitempty"`
+
+	// The class that provides encryption support, such
+	// as luks or plain.
+	Provider *string `json:"provider,omitempty" tf:"provider,omitempty"`
+}
+
+type EncryptionParameters struct {
+
+	// The encryption algorithm or mode, such as
+	// aes-xts-plain64. If omitted, the provider's default is used.
+	// +kubebuilder:validation:Optional
+	Cipher *string `json:"cipher,omitempty" tf:"cipher,omitempty"`
+
+	// Notional service where encryption is
+	// performed. Valid values are front-end and back-end.
+	// +kubebuilder:validation:Optional
+	ControlLocation *string `json:"controlLocation" tf:"control_location,omitempty"`
+
+	// Size of the encryption key, in bits. If omitted,
+	// the provider's default is used.
+	// +kubebuilder:validation:Optional
+	KeySize *float64 `json:"keySize,omitempty" tf:"key_size,omitempty"`
+
+	// The class that provides encryption support, such
+	// as luks or plain.
+	// +kubebuilder:validation:Optional
+	Provider *string `json:"provider" tf:"provider,omitempty"`
+}
+
 type VolumeTypeV3InitParameters struct {
 
 	// Human-readable description of the port. Changing
 	// this updates the description of an existing volume type.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
+	// The encryption spec for volumes created from
+	// this type. The encryption object structure is documented below.
+	// Cinder rejects creating, changing or removing the spec while any volume
+	// uses the type.
+	Encryption *EncryptionInitParameters `json:"encryption,omitempty" tf:"encryption,omitempty"`
 
 	// Key/Value pairs of metadata for the volume type.
 	// +mapType=granular
@@ -45,6 +112,12 @@ type VolumeTypeV3Observation struct {
 	// Human-readable description of the port. Changing
 	// this updates the description of an existing volume type.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
+	// The encryption spec for volumes created from
+	// this type. The encryption object structure is documented below.
+	// Cinder rejects creating, changing or removing the spec while any volume
+	// uses the type.
+	Encryption *EncryptionObservation `json:"encryption,omitempty" tf:"encryption,omitempty"`
 
 	// Key/Value pairs of metadata for the volume type.
 	// +mapType=granular
@@ -72,6 +145,13 @@ type VolumeTypeV3Parameters struct {
 	// this updates the description of an existing volume type.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
+
+	// The encryption spec for volumes created from
+	// this type. The encryption object structure is documented below.
+	// Cinder rejects creating, changing or removing the spec while any volume
+	// uses the type.
+	// +kubebuilder:validation:Optional
+	Encryption *EncryptionParameters `json:"encryption,omitempty" tf:"encryption,omitempty"`
 
 	// Key/Value pairs of metadata for the volume type.
 	// +kubebuilder:validation:Optional

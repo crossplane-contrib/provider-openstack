@@ -117,7 +117,7 @@ type SiteConnectionV2InitParameters struct {
 
 	// The ID for the endpoint group that contains private subnets for the local side of the connection.
 	// You must specify this parameter with the peer_ep_group_id parameter unless
-	// in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+	// in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
 	// Changing this updates the existing connection.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-openstack/apis/cluster/vpnaas/v1alpha1.EndpointGroupV2
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()
@@ -227,7 +227,7 @@ type SiteConnectionV2Observation struct {
 
 	// The ID for the endpoint group that contains private subnets for the local side of the connection.
 	// You must specify this parameter with the peer_ep_group_id parameter unless
-	// in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+	// in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
 	// Changing this updates the existing connection.
 	LocalEpGroupID *string `json:"localEpGroupId,omitempty" tf:"local_ep_group_id,omitempty"`
 
@@ -331,7 +331,7 @@ type SiteConnectionV2Parameters struct {
 
 	// The ID for the endpoint group that contains private subnets for the local side of the connection.
 	// You must specify this parameter with the peer_ep_group_id parameter unless
-	// in backward- compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
+	// in backward-compatible mode where peer_cidrs is provided with a subnet_id for the VPN service.
 	// Changing this updates the existing connection.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-openstack/apis/cluster/vpnaas/v1alpha1.EndpointGroupV2
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractResourceID()

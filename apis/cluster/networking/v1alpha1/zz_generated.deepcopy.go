@@ -2783,6 +2783,11 @@ func (in *PortforwardingV2InitParameters) DeepCopyInto(out *PortforwardingV2Init
 		*out = new(float64)
 		**out = **in
 	}
+	if in.ExternalPortRange != nil {
+		in, out := &in.ExternalPortRange, &out.ExternalPortRange
+		*out = new(string)
+		**out = **in
+	}
 	if in.FloatingipID != nil {
 		in, out := &in.FloatingipID, &out.FloatingipID
 		*out = new(string)
@@ -2800,6 +2805,11 @@ func (in *PortforwardingV2InitParameters) DeepCopyInto(out *PortforwardingV2Init
 	}
 	if in.InternalPortID != nil {
 		in, out := &in.InternalPortID, &out.InternalPortID
+		*out = new(string)
+		**out = **in
+	}
+	if in.InternalPortRange != nil {
+		in, out := &in.InternalPortRange, &out.InternalPortRange
 		*out = new(string)
 		**out = **in
 	}
@@ -2870,6 +2880,11 @@ func (in *PortforwardingV2Observation) DeepCopyInto(out *PortforwardingV2Observa
 		*out = new(float64)
 		**out = **in
 	}
+	if in.ExternalPortRange != nil {
+		in, out := &in.ExternalPortRange, &out.ExternalPortRange
+		*out = new(string)
+		**out = **in
+	}
 	if in.FloatingipID != nil {
 		in, out := &in.FloatingipID, &out.FloatingipID
 		*out = new(string)
@@ -2892,6 +2907,11 @@ func (in *PortforwardingV2Observation) DeepCopyInto(out *PortforwardingV2Observa
 	}
 	if in.InternalPortID != nil {
 		in, out := &in.InternalPortID, &out.InternalPortID
+		*out = new(string)
+		**out = **in
+	}
+	if in.InternalPortRange != nil {
+		in, out := &in.InternalPortRange, &out.InternalPortRange
 		*out = new(string)
 		**out = **in
 	}
@@ -2930,6 +2950,11 @@ func (in *PortforwardingV2Parameters) DeepCopyInto(out *PortforwardingV2Paramete
 		*out = new(float64)
 		**out = **in
 	}
+	if in.ExternalPortRange != nil {
+		in, out := &in.ExternalPortRange, &out.ExternalPortRange
+		*out = new(string)
+		**out = **in
+	}
 	if in.FloatingipID != nil {
 		in, out := &in.FloatingipID, &out.FloatingipID
 		*out = new(string)
@@ -2947,6 +2972,11 @@ func (in *PortforwardingV2Parameters) DeepCopyInto(out *PortforwardingV2Paramete
 	}
 	if in.InternalPortID != nil {
 		in, out := &in.InternalPortID, &out.InternalPortID
+		*out = new(string)
+		**out = **in
+	}
+	if in.InternalPortRange != nil {
+		in, out := &in.InternalPortRange, &out.InternalPortRange
 		*out = new(string)
 		**out = **in
 	}
@@ -5185,6 +5215,11 @@ func (in *RouterV2InitParameters) DeepCopyInto(out *RouterV2InitParameters) {
 			}
 		}
 	}
+	if in.FlavorID != nil {
+		in, out := &in.FlavorID, &out.FlavorID
+		*out = new(string)
+		**out = **in
+	}
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
@@ -5349,6 +5384,11 @@ func (in *RouterV2Observation) DeepCopyInto(out *RouterV2Observation) {
 			}
 		}
 	}
+	if in.FlavorID != nil {
+		in, out := &in.FlavorID, &out.FlavorID
+		*out = new(string)
+		**out = **in
+	}
 	if in.ID != nil {
 		in, out := &in.ID, &out.ID
 		*out = new(string)
@@ -5474,6 +5514,11 @@ func (in *RouterV2Parameters) DeepCopyInto(out *RouterV2Parameters) {
 				**out = **in
 			}
 		}
+	}
+	if in.FlavorID != nil {
+		in, out := &in.FlavorID, &out.FlavorID
+		*out = new(string)
+		**out = **in
 	}
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name

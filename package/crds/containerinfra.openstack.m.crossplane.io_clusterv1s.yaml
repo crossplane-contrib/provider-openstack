@@ -669,7 +669,7 @@ spec:
                   stackId:
                     type: string
                   updatedAt:
-                    description: The time at which node group was created.
+                    description: The time at which node group was last updated.
                     type: string
                   userId:
                     type: string

@@ -126,6 +126,15 @@ type ApplicationCredentialV3InitParameters struct {
 	// credential.
 	SecretSecretRef *v1.LocalSecretKeySelector `json:"secretSecretRef,omitempty" tf:"-"`
 
+	// The secret for the application credential using the
+	// write only semantics in combination with ephemeral resources.
+	// Changing this creates a new application credential.
+	SecretWoSecretRef *v1.LocalSecretKeySelector `json:"secretWoSecretRef,omitempty" tf:"-"`
+
+	// The version of the write only secret, update it only if
+	// you have updated the secret_wo or you want to update the secret value on Openstack.
+	SecretWoVersion *float64 `json:"secretWoVersion,omitempty" tf:"secret_wo_version,omitempty"`
+
 	// A flag indicating whether the application
 	// credential may be used for creation or destruction of other application
 	// credentials or trusts. Changing this creates a new application credential.
@@ -174,6 +183,10 @@ type ApplicationCredentialV3Observation struct {
 	// credential.
 	// +listType=set
 	Roles []*string `json:"roles,omitempty" tf:"roles,omitempty"`
+
+	// The version of the write only secret, update it only if
+	// you have updated the secret_wo or you want to update the secret value on Openstack.
+	SecretWoVersion *float64 `json:"secretWoVersion,omitempty" tf:"secret_wo_version,omitempty"`
 
 	// A flag indicating whether the application
 	// credential may be used for creation or destruction of other application
@@ -226,6 +239,17 @@ type ApplicationCredentialV3Parameters struct {
 	// credential.
 	// +kubebuilder:validation:Optional
 	SecretSecretRef *v1.LocalSecretKeySelector `json:"secretSecretRef,omitempty" tf:"-"`
+
+	// The secret for the application credential using the
+	// write only semantics in combination with ephemeral resources.
+	// Changing this creates a new application credential.
+	// +kubebuilder:validation:Optional
+	SecretWoSecretRef *v1.LocalSecretKeySelector `json:"secretWoSecretRef,omitempty" tf:"-"`
+
+	// The version of the write only secret, update it only if
+	// you have updated the secret_wo or you want to update the secret value on Openstack.
+	// +kubebuilder:validation:Optional
+	SecretWoVersion *float64 `json:"secretWoVersion,omitempty" tf:"secret_wo_version,omitempty"`
 
 	// A flag indicating whether the application
 	// credential may be used for creation or destruction of other application

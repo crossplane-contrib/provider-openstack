@@ -24,7 +24,7 @@ func (mg *UserV3) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this UserV3
 func (tr *UserV3) GetConnectionDetailsMapping() map[string]string {
-	return map[string]string{"password": "passwordSecretRef"}
+	return map[string]string{"password": "passwordSecretRef", "password_wo": "passwordWoSecretRef"}
 }
 
 // GetObservation of this UserV3

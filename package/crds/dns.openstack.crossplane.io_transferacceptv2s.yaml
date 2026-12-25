@@ -162,7 +162,7 @@ spec:
                     description: |-
                       The region in which to obtain the V2 DNS client.
                       If omitted, the region argument of the provider is used.
-                      Changing this creates a new DNS zone zone transfer accept.
+                      Changing this creates a new DNS zone transfer accept.
                     type: string
                   valueSpecs:
                     additionalProperties:
@@ -354,7 +354,7 @@ spec:
                     description: |-
                       The region in which to obtain the V2 DNS client.
                       If omitted, the region argument of the provider is used.
-                      Changing this creates a new DNS zone zone transfer accept.
+                      Changing this creates a new DNS zone transfer accept.
                     type: string
                   valueSpecs:
                     additionalProperties:
@@ -550,7 +550,7 @@ spec:
                     description: |-
                       The region in which to obtain the V2 DNS client.
                       If omitted, the region argument of the provider is used.
-                      Changing this creates a new DNS zone zone transfer accept.
+                      Changing this creates a new DNS zone transfer accept.
                     type: string
                   valueSpecs:
                     additionalProperties:
