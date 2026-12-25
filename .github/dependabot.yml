@@ -4,3 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    ignore:
+      # k8s.io/* minor/major upgrades are tightly coupled to controller-runtime and upjet.
+      # Keep patch updates enabled and let upjet/controller-runtime updates drive minor bumps.
+      - dependency-name: "k8s.io/*"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-major"
