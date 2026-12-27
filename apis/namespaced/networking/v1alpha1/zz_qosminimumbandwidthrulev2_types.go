@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type QosMinimumBandwidthRuleV2InitParameters struct {
@@ -34,11 +33,11 @@ type QosMinimumBandwidthRuleV2InitParameters struct {
 
 	// Reference to a QosPolicyV2 in networking to populate qosPolicyId.
 	// +kubebuilder:validation:Optional
-	QosPolicyIDRef *v1.NamespacedReference `json:"qosPolicyIdRef,omitempty" tf:"-"`
+	QosPolicyIDRef *v2.NamespacedReference `json:"qosPolicyIdRef,omitempty" tf:"-"`
 
 	// Selector for a QosPolicyV2 in networking to populate qosPolicyId.
 	// +kubebuilder:validation:Optional
-	QosPolicyIDSelector *v1.NamespacedSelector `json:"qosPolicyIdSelector,omitempty" tf:"-"`
+	QosPolicyIDSelector *v2.NamespacedSelector `json:"qosPolicyIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Networking client.
 	// A Networking client is needed to create a Neutron QoS minimum bandwidth rule. If omitted, the
@@ -87,11 +86,11 @@ type QosMinimumBandwidthRuleV2Parameters struct {
 
 	// Reference to a QosPolicyV2 in networking to populate qosPolicyId.
 	// +kubebuilder:validation:Optional
-	QosPolicyIDRef *v1.NamespacedReference `json:"qosPolicyIdRef,omitempty" tf:"-"`
+	QosPolicyIDRef *v2.NamespacedReference `json:"qosPolicyIdRef,omitempty" tf:"-"`
 
 	// Selector for a QosPolicyV2 in networking to populate qosPolicyId.
 	// +kubebuilder:validation:Optional
-	QosPolicyIDSelector *v1.NamespacedSelector `json:"qosPolicyIdSelector,omitempty" tf:"-"`
+	QosPolicyIDSelector *v2.NamespacedSelector `json:"qosPolicyIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Networking client.
 	// A Networking client is needed to create a Neutron QoS minimum bandwidth rule. If omitted, the
@@ -119,8 +118,8 @@ type QosMinimumBandwidthRuleV2Spec struct {
 
 // QosMinimumBandwidthRuleV2Status defines the observed state of QosMinimumBandwidthRuleV2.
 type QosMinimumBandwidthRuleV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        QosMinimumBandwidthRuleV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               QosMinimumBandwidthRuleV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

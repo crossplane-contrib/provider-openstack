@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ImageV2InitParameters struct {
@@ -48,7 +48,7 @@ type ImageV2InitParameters struct {
 
 	// The password of basic auth to download
 	// image_source_url.
-	ImageSourcePasswordSecretRef *v1.SecretKeySelector `json:"imageSourcePasswordSecretRef,omitempty" tf:"-"`
+	ImageSourcePasswordSecretRef *v2.SecretKeySelector `json:"imageSourcePasswordSecretRef,omitempty" tf:"-"`
 
 	// This is the url of the raw image. If
 	// web_download is not used, then the image will be downloaded in the
@@ -282,7 +282,7 @@ type ImageV2Parameters struct {
 	// The password of basic auth to download
 	// image_source_url.
 	// +kubebuilder:validation:Optional
-	ImageSourcePasswordSecretRef *v1.SecretKeySelector `json:"imageSourcePasswordSecretRef,omitempty" tf:"-"`
+	ImageSourcePasswordSecretRef *v2.SecretKeySelector `json:"imageSourcePasswordSecretRef,omitempty" tf:"-"`
 
 	// This is the url of the raw image. If
 	// web_download is not used, then the image will be downloaded in the
@@ -362,8 +362,8 @@ type ImageV2Parameters struct {
 
 // ImageV2Spec defines the desired state of ImageV2
 type ImageV2Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ImageV2Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ImageV2Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -379,8 +379,8 @@ type ImageV2Spec struct {
 
 // ImageV2Status defines the observed state of ImageV2.
 type ImageV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ImageV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ImageV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 	"github.com/crossplane/upjet/v2/pkg/terraform"
 	"github.com/gophercloud/gophercloud/v2"
 	tokens3 "github.com/gophercloud/gophercloud/v2/openstack/identity/v3/tokens"
@@ -663,8 +663,8 @@ func openstackTestKubernetesObjects(t *testing.T, flavor string, configuration m
 		ObjectMeta: metav1.ObjectMeta{Name: "dummy-credentials", Namespace: "dummy-system"},
 		Data:       map[string][]byte{"credentials": data},
 	}
-	selectors := xpv1.CommonCredentialSelectors{SecretRef: &xpv1.SecretKeySelector{
-		SecretReference: xpv1.SecretReference{Name: secret.Name, Namespace: secret.Namespace}, Key: "credentials",
+	selectors := xpv2.CommonCredentialSelectors{SecretRef: &xpv2.SecretKeySelector{
+		SecretReference: xpv2.SecretReference{Name: secret.Name, Namespace: secret.Namespace}, Key: "credentials",
 	}}
 	objects := []client.Object{secret}
 	managed := make([]resource.Managed, 0, 2)
@@ -672,7 +672,7 @@ func openstackTestKubernetesObjects(t *testing.T, flavor string, configuration m
 		objects = append(objects, &clusterv1beta1.ProviderConfig{
 			ObjectMeta: metav1.ObjectMeta{Name: "dummy-provider"},
 			Spec: clusterv1beta1.ProviderConfigSpec{Credentials: clusterv1beta1.ProviderCredentials{
-				Source: xpv1.CredentialsSourceSecret, CommonCredentialSelectors: selectors,
+				Source: xpv2.CredentialsSourceSecret, CommonCredentialSelectors: selectors,
 			}},
 		})
 		for _, name := range []string{"dummy-resource-a", "dummy-resource-b"} {
@@ -680,14 +680,14 @@ func openstackTestKubernetesObjects(t *testing.T, flavor string, configuration m
 				TypeMeta:   metav1.TypeMeta{APIVersion: clustercomputev1alpha1.CRDGroupVersion.String(), Kind: "FlavorV2"},
 				ObjectMeta: metav1.ObjectMeta{Name: name, UID: types.UID(name)},
 			}
-			mg.SetProviderConfigReference(&xpv1.Reference{Name: "dummy-provider"})
+			mg.SetProviderConfigReference(&xpv2.Reference{Name: "dummy-provider"})
 			managed = append(managed, mg)
 			objects = append(objects, mg)
 		}
 	} else {
 		kind := "ClusterProviderConfig"
 		pcSpec := namespacedv1beta1.ProviderConfigSpec{Credentials: namespacedv1beta1.ProviderCredentials{
-			Source: xpv1.CredentialsSourceSecret, CommonCredentialSelectors: selectors,
+			Source: xpv2.CredentialsSourceSecret, CommonCredentialSelectors: selectors,
 		}}
 		if flavor == "Namespaced" {
 			kind = "ProviderConfig"
@@ -708,7 +708,7 @@ func openstackTestKubernetesObjects(t *testing.T, flavor string, configuration m
 				TypeMeta:   metav1.TypeMeta{APIVersion: namespacedcomputev1alpha1.CRDGroupVersion.String(), Kind: "FlavorV2"},
 				ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "dummy-resources", UID: types.UID(name)},
 			}
-			mg.SetProviderConfigReference(&xpv1.ProviderConfigReference{Name: "dummy-provider", Kind: kind})
+			mg.SetProviderConfigReference(&xpv2.ProviderConfigReference{Name: "dummy-provider", Kind: kind})
 			managed = append(managed, mg)
 			objects = append(objects, mg)
 		}

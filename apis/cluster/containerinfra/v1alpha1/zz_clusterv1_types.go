@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ClusterV1InitParameters struct {
@@ -32,22 +32,22 @@ type ClusterV1InitParameters struct {
 
 	// Reference to a NetworkV2 in networking to populate fixedNetwork.
 	// +kubebuilder:validation:Optional
-	FixedNetworkRef *v1.Reference `json:"fixedNetworkRef,omitempty" tf:"-"`
+	FixedNetworkRef *v2.Reference `json:"fixedNetworkRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkV2 in networking to populate fixedNetwork.
 	// +kubebuilder:validation:Optional
-	FixedNetworkSelector *v1.Selector `json:"fixedNetworkSelector,omitempty" tf:"-"`
+	FixedNetworkSelector *v2.Selector `json:"fixedNetworkSelector,omitempty" tf:"-"`
 
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-openstack/apis/cluster/networking/v1alpha1.SubnetV2
 	FixedSubnet *string `json:"fixedSubnet,omitempty" tf:"fixed_subnet,omitempty"`
 
 	// Reference to a SubnetV2 in networking to populate fixedSubnet.
 	// +kubebuilder:validation:Optional
-	FixedSubnetRef *v1.Reference `json:"fixedSubnetRef,omitempty" tf:"-"`
+	FixedSubnetRef *v2.Reference `json:"fixedSubnetRef,omitempty" tf:"-"`
 
 	// Selector for a SubnetV2 in networking to populate fixedSubnet.
 	// +kubebuilder:validation:Optional
-	FixedSubnetSelector *v1.Selector `json:"fixedSubnetSelector,omitempty" tf:"-"`
+	FixedSubnetSelector *v2.Selector `json:"fixedSubnetSelector,omitempty" tf:"-"`
 
 	Flavor *string `json:"flavor,omitempty" tf:"flavor,omitempty"`
 
@@ -185,11 +185,11 @@ type ClusterV1Parameters struct {
 
 	// Reference to a NetworkV2 in networking to populate fixedNetwork.
 	// +kubebuilder:validation:Optional
-	FixedNetworkRef *v1.Reference `json:"fixedNetworkRef,omitempty" tf:"-"`
+	FixedNetworkRef *v2.Reference `json:"fixedNetworkRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkV2 in networking to populate fixedNetwork.
 	// +kubebuilder:validation:Optional
-	FixedNetworkSelector *v1.Selector `json:"fixedNetworkSelector,omitempty" tf:"-"`
+	FixedNetworkSelector *v2.Selector `json:"fixedNetworkSelector,omitempty" tf:"-"`
 
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-openstack/apis/cluster/networking/v1alpha1.SubnetV2
 	// +kubebuilder:validation:Optional
@@ -197,11 +197,11 @@ type ClusterV1Parameters struct {
 
 	// Reference to a SubnetV2 in networking to populate fixedSubnet.
 	// +kubebuilder:validation:Optional
-	FixedSubnetRef *v1.Reference `json:"fixedSubnetRef,omitempty" tf:"-"`
+	FixedSubnetRef *v2.Reference `json:"fixedSubnetRef,omitempty" tf:"-"`
 
 	// Selector for a SubnetV2 in networking to populate fixedSubnet.
 	// +kubebuilder:validation:Optional
-	FixedSubnetSelector *v1.Selector `json:"fixedSubnetSelector,omitempty" tf:"-"`
+	FixedSubnetSelector *v2.Selector `json:"fixedSubnetSelector,omitempty" tf:"-"`
 
 	// +kubebuilder:validation:Optional
 	Flavor *string `json:"flavor,omitempty" tf:"flavor,omitempty"`
@@ -252,8 +252,8 @@ type ClusterV1Parameters struct {
 
 // ClusterV1Spec defines the desired state of ClusterV1
 type ClusterV1Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ClusterV1Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ClusterV1Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -269,8 +269,8 @@ type ClusterV1Spec struct {
 
 // ClusterV1Status defines the observed state of ClusterV1.
 type ClusterV1Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ClusterV1Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ClusterV1Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

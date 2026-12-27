@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type InterfaceAttachV2InitParameters struct {
@@ -29,11 +29,11 @@ type InterfaceAttachV2InitParameters struct {
 
 	// Reference to a InstanceV2 in compute to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.Reference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.Reference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a InstanceV2 in compute to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// The ID of the Network to attach to an Instance. A port will be created automatically.
 	// NOTE: This option and port_id are mutually exclusive.
@@ -43,11 +43,11 @@ type InterfaceAttachV2InitParameters struct {
 
 	// Reference to a NetworkV2 in networking to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkV2 in networking to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// The ID of the Port to attach to an Instance.
 	// NOTE: This option and network_id are mutually exclusive.
@@ -57,11 +57,11 @@ type InterfaceAttachV2InitParameters struct {
 
 	// Reference to a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDRef *v1.Reference `json:"portIdRef,omitempty" tf:"-"`
+	PortIDRef *v2.Reference `json:"portIdRef,omitempty" tf:"-"`
 
 	// Selector for a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDSelector *v1.Selector `json:"portIdSelector,omitempty" tf:"-"`
+	PortIDSelector *v2.Selector `json:"portIdSelector,omitempty" tf:"-"`
 
 	// The region in which to create the interface attachment.
 	// If omitted, the region argument of the provider is used. Changing this
@@ -109,11 +109,11 @@ type InterfaceAttachV2Parameters struct {
 
 	// Reference to a InstanceV2 in compute to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDRef *v1.Reference `json:"instanceIdRef,omitempty" tf:"-"`
+	InstanceIDRef *v2.Reference `json:"instanceIdRef,omitempty" tf:"-"`
 
 	// Selector for a InstanceV2 in compute to populate instanceId.
 	// +kubebuilder:validation:Optional
-	InstanceIDSelector *v1.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
+	InstanceIDSelector *v2.Selector `json:"instanceIdSelector,omitempty" tf:"-"`
 
 	// The ID of the Network to attach to an Instance. A port will be created automatically.
 	// NOTE: This option and port_id are mutually exclusive.
@@ -124,11 +124,11 @@ type InterfaceAttachV2Parameters struct {
 
 	// Reference to a NetworkV2 in networking to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDRef *v1.Reference `json:"networkIdRef,omitempty" tf:"-"`
+	NetworkIDRef *v2.Reference `json:"networkIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkV2 in networking to populate networkId.
 	// +kubebuilder:validation:Optional
-	NetworkIDSelector *v1.Selector `json:"networkIdSelector,omitempty" tf:"-"`
+	NetworkIDSelector *v2.Selector `json:"networkIdSelector,omitempty" tf:"-"`
 
 	// The ID of the Port to attach to an Instance.
 	// NOTE: This option and network_id are mutually exclusive.
@@ -139,11 +139,11 @@ type InterfaceAttachV2Parameters struct {
 
 	// Reference to a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDRef *v1.Reference `json:"portIdRef,omitempty" tf:"-"`
+	PortIDRef *v2.Reference `json:"portIdRef,omitempty" tf:"-"`
 
 	// Selector for a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDSelector *v1.Selector `json:"portIdSelector,omitempty" tf:"-"`
+	PortIDSelector *v2.Selector `json:"portIdSelector,omitempty" tf:"-"`
 
 	// The region in which to create the interface attachment.
 	// If omitted, the region argument of the provider is used. Changing this
@@ -154,8 +154,8 @@ type InterfaceAttachV2Parameters struct {
 
 // InterfaceAttachV2Spec defines the desired state of InterfaceAttachV2
 type InterfaceAttachV2Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     InterfaceAttachV2Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   InterfaceAttachV2Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -171,8 +171,8 @@ type InterfaceAttachV2Spec struct {
 
 // InterfaceAttachV2Status defines the observed state of InterfaceAttachV2.
 type InterfaceAttachV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        InterfaceAttachV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               InterfaceAttachV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

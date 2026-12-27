@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type SubnetpoolV2InitParameters struct {
@@ -295,8 +294,8 @@ type SubnetpoolV2Spec struct {
 
 // SubnetpoolV2Status defines the observed state of SubnetpoolV2.
 type SubnetpoolV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SubnetpoolV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SubnetpoolV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

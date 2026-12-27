@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ACLReadInitParameters struct {
@@ -108,7 +108,7 @@ type SecretV1InitParameters struct {
 	PayloadContentType *string `json:"payloadContentType,omitempty" tf:"payload_content_type,omitempty"`
 
 	// The secret's data to be stored. payload_content_type must also be supplied if payload is included.
-	PayloadSecretRef *v1.SecretKeySelector `json:"payloadSecretRef,omitempty" tf:"-"`
+	PayloadSecretRef *v2.SecretKeySelector `json:"payloadSecretRef,omitempty" tf:"-"`
 
 	// The region in which to obtain the V1 KeyManager client.
 	// A KeyManager client is needed to create a secret. If omitted, the
@@ -233,7 +233,7 @@ type SecretV1Parameters struct {
 
 	// The secret's data to be stored. payload_content_type must also be supplied if payload is included.
 	// +kubebuilder:validation:Optional
-	PayloadSecretRef *v1.SecretKeySelector `json:"payloadSecretRef,omitempty" tf:"-"`
+	PayloadSecretRef *v2.SecretKeySelector `json:"payloadSecretRef,omitempty" tf:"-"`
 
 	// The region in which to obtain the V1 KeyManager client.
 	// A KeyManager client is needed to create a secret. If omitted, the
@@ -249,8 +249,8 @@ type SecretV1Parameters struct {
 
 // SecretV1Spec defines the desired state of SecretV1
 type SecretV1Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     SecretV1Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   SecretV1Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -266,8 +266,8 @@ type SecretV1Spec struct {
 
 // SecretV1Status defines the observed state of SecretV1.
 type SecretV1Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SecretV1Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SecretV1Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

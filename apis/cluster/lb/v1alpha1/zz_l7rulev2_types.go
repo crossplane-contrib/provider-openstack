@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type L7RuleV2InitParameters struct {
@@ -42,11 +42,11 @@ type L7RuleV2InitParameters struct {
 
 	// Reference to a L7PolicyV2 in lb to populate l7policyId.
 	// +kubebuilder:validation:Optional
-	L7PolicyIDRef *v1.Reference `json:"l7policyIdRef,omitempty" tf:"-"`
+	L7PolicyIDRef *v2.Reference `json:"l7policyIdRef,omitempty" tf:"-"`
 
 	// Selector for a L7PolicyV2 in lb to populate l7policyId.
 	// +kubebuilder:validation:Optional
-	L7PolicyIDSelector *v1.Selector `json:"l7policyIdSelector,omitempty" tf:"-"`
+	L7PolicyIDSelector *v2.Selector `json:"l7policyIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Networking client.
 	// A Networking client is needed to create an L7 rule. If omitted, the
@@ -147,11 +147,11 @@ type L7RuleV2Parameters struct {
 
 	// Reference to a L7PolicyV2 in lb to populate l7policyId.
 	// +kubebuilder:validation:Optional
-	L7PolicyIDRef *v1.Reference `json:"l7policyIdRef,omitempty" tf:"-"`
+	L7PolicyIDRef *v2.Reference `json:"l7policyIdRef,omitempty" tf:"-"`
 
 	// Selector for a L7PolicyV2 in lb to populate l7policyId.
 	// +kubebuilder:validation:Optional
-	L7PolicyIDSelector *v1.Selector `json:"l7policyIdSelector,omitempty" tf:"-"`
+	L7PolicyIDSelector *v2.Selector `json:"l7policyIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Networking client.
 	// A Networking client is needed to create an L7 rule. If omitted, the
@@ -179,8 +179,8 @@ type L7RuleV2Parameters struct {
 
 // L7RuleV2Spec defines the desired state of L7RuleV2
 type L7RuleV2Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     L7RuleV2Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   L7RuleV2Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -196,8 +196,8 @@ type L7RuleV2Spec struct {
 
 // L7RuleV2Status defines the observed state of L7RuleV2.
 type L7RuleV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        L7RuleV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               L7RuleV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

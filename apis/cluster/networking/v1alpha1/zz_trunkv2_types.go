@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type SubPortInitParameters struct {
@@ -25,11 +25,11 @@ type SubPortInitParameters struct {
 
 	// Reference to a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDRef *v1.Reference `json:"portIdRef,omitempty" tf:"-"`
+	PortIDRef *v2.Reference `json:"portIdRef,omitempty" tf:"-"`
 
 	// Selector for a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDSelector *v1.Selector `json:"portIdSelector,omitempty" tf:"-"`
+	PortIDSelector *v2.Selector `json:"portIdSelector,omitempty" tf:"-"`
 
 	// The numeric id of the subport segment.
 	SegmentationID *float64 `json:"segmentationId,omitempty" tf:"segmentation_id,omitempty"`
@@ -60,11 +60,11 @@ type SubPortParameters struct {
 
 	// Reference to a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDRef *v1.Reference `json:"portIdRef,omitempty" tf:"-"`
+	PortIDRef *v2.Reference `json:"portIdRef,omitempty" tf:"-"`
 
 	// Selector for a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDSelector *v1.Selector `json:"portIdSelector,omitempty" tf:"-"`
+	PortIDSelector *v2.Selector `json:"portIdSelector,omitempty" tf:"-"`
 
 	// The numeric id of the subport segment.
 	// +kubebuilder:validation:Optional
@@ -99,11 +99,11 @@ type TrunkV2InitParameters struct {
 
 	// Reference to a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDRef *v1.Reference `json:"portIdRef,omitempty" tf:"-"`
+	PortIDRef *v2.Reference `json:"portIdRef,omitempty" tf:"-"`
 
 	// Selector for a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDSelector *v1.Selector `json:"portIdSelector,omitempty" tf:"-"`
+	PortIDSelector *v2.Selector `json:"portIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 networking client.
 	// A networking client is needed to create a trunk. If omitted, the
@@ -198,11 +198,11 @@ type TrunkV2Parameters struct {
 
 	// Reference to a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDRef *v1.Reference `json:"portIdRef,omitempty" tf:"-"`
+	PortIDRef *v2.Reference `json:"portIdRef,omitempty" tf:"-"`
 
 	// Selector for a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDSelector *v1.Selector `json:"portIdSelector,omitempty" tf:"-"`
+	PortIDSelector *v2.Selector `json:"portIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 networking client.
 	// A networking client is needed to create a trunk. If omitted, the
@@ -229,8 +229,8 @@ type TrunkV2Parameters struct {
 
 // TrunkV2Spec defines the desired state of TrunkV2
 type TrunkV2Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     TrunkV2Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   TrunkV2Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -246,8 +246,8 @@ type TrunkV2Spec struct {
 
 // TrunkV2Status defines the observed state of TrunkV2.
 type TrunkV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        TrunkV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               TrunkV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

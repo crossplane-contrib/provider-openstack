@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type SecurityserviceV2InitParameters struct {
@@ -38,7 +38,7 @@ type SecurityserviceV2InitParameters struct {
 	Ou *string `json:"ou,omitempty" tf:"ou,omitempty"`
 
 	// The user password, if you specify a user.
-	PasswordSecretRef *v1.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Shared File System client.
 	// A Shared File System client is needed to create a security service. If omitted, the
@@ -131,7 +131,7 @@ type SecurityserviceV2Parameters struct {
 
 	// The user password, if you specify a user.
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef *v1.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Shared File System client.
 	// A Shared File System client is needed to create a security service. If omitted, the
@@ -157,8 +157,8 @@ type SecurityserviceV2Parameters struct {
 
 // SecurityserviceV2Spec defines the desired state of SecurityserviceV2
 type SecurityserviceV2Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     SecurityserviceV2Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   SecurityserviceV2Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -174,8 +174,8 @@ type SecurityserviceV2Spec struct {
 
 // SecurityserviceV2Status defines the observed state of SecurityserviceV2.
 type SecurityserviceV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SecurityserviceV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SecurityserviceV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

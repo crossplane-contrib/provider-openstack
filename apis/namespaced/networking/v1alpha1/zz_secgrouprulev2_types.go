@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type SecgroupRuleV2InitParameters struct {
@@ -75,11 +74,11 @@ type SecgroupRuleV2InitParameters struct {
 
 	// Reference to a SecgroupV2 in networking to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDRef *v1.NamespacedReference `json:"securityGroupIdRef,omitempty" tf:"-"`
+	SecurityGroupIDRef *v2.NamespacedReference `json:"securityGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a SecgroupV2 in networking to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDSelector *v1.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
+	SecurityGroupIDSelector *v2.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 
 	// The owner of the security group. Required if admin
 	// wants to create a port for another tenant. Changing this creates a new
@@ -218,11 +217,11 @@ type SecgroupRuleV2Parameters struct {
 
 	// Reference to a SecgroupV2 in networking to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDRef *v1.NamespacedReference `json:"securityGroupIdRef,omitempty" tf:"-"`
+	SecurityGroupIDRef *v2.NamespacedReference `json:"securityGroupIdRef,omitempty" tf:"-"`
 
 	// Selector for a SecgroupV2 in networking to populate securityGroupId.
 	// +kubebuilder:validation:Optional
-	SecurityGroupIDSelector *v1.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
+	SecurityGroupIDSelector *v2.NamespacedSelector `json:"securityGroupIdSelector,omitempty" tf:"-"`
 
 	// The owner of the security group. Required if admin
 	// wants to create a port for another tenant. Changing this creates a new
@@ -250,8 +249,8 @@ type SecgroupRuleV2Spec struct {
 
 // SecgroupRuleV2Status defines the observed state of SecgroupRuleV2.
 type SecgroupRuleV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SecgroupRuleV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SecgroupRuleV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

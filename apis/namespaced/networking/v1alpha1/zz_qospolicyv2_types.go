@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type QosPolicyV2InitParameters struct {
@@ -177,8 +176,8 @@ type QosPolicyV2Spec struct {
 
 // QosPolicyV2Status defines the observed state of QosPolicyV2.
 type QosPolicyV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        QosPolicyV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               QosPolicyV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

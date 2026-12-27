@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type EndpointV3InitParameters struct {
@@ -27,11 +26,11 @@ type EndpointV3InitParameters struct {
 
 	// Reference to a ServiceV3 in identity to populate endpointRegion.
 	// +kubebuilder:validation:Optional
-	EndpointRegionRef *v1.NamespacedReference `json:"endpointRegionRef,omitempty" tf:"-"`
+	EndpointRegionRef *v2.NamespacedReference `json:"endpointRegionRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceV3 in identity to populate endpointRegion.
 	// +kubebuilder:validation:Optional
-	EndpointRegionSelector *v1.NamespacedSelector `json:"endpointRegionSelector,omitempty" tf:"-"`
+	EndpointRegionSelector *v2.NamespacedSelector `json:"endpointRegionSelector,omitempty" tf:"-"`
 
 	// The endpoint interface. Valid values are public,
 	// internal and admin. Default value is public
@@ -51,11 +50,11 @@ type EndpointV3InitParameters struct {
 
 	// Reference to a ServiceV3 in identity to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDRef *v1.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
+	ServiceIDRef *v2.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceV3 in identity to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDSelector *v1.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
+	ServiceIDSelector *v2.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
 
 	// The endpoint url.
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
@@ -104,11 +103,11 @@ type EndpointV3Parameters struct {
 
 	// Reference to a ServiceV3 in identity to populate endpointRegion.
 	// +kubebuilder:validation:Optional
-	EndpointRegionRef *v1.NamespacedReference `json:"endpointRegionRef,omitempty" tf:"-"`
+	EndpointRegionRef *v2.NamespacedReference `json:"endpointRegionRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceV3 in identity to populate endpointRegion.
 	// +kubebuilder:validation:Optional
-	EndpointRegionSelector *v1.NamespacedSelector `json:"endpointRegionSelector,omitempty" tf:"-"`
+	EndpointRegionSelector *v2.NamespacedSelector `json:"endpointRegionSelector,omitempty" tf:"-"`
 
 	// The endpoint interface. Valid values are public,
 	// internal and admin. Default value is public
@@ -132,11 +131,11 @@ type EndpointV3Parameters struct {
 
 	// Reference to a ServiceV3 in identity to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDRef *v1.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
+	ServiceIDRef *v2.NamespacedReference `json:"serviceIdRef,omitempty" tf:"-"`
 
 	// Selector for a ServiceV3 in identity to populate serviceId.
 	// +kubebuilder:validation:Optional
-	ServiceIDSelector *v1.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
+	ServiceIDSelector *v2.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
 
 	// The endpoint url.
 	// +kubebuilder:validation:Optional
@@ -162,8 +161,8 @@ type EndpointV3Spec struct {
 
 // EndpointV3Status defines the observed state of EndpointV3.
 type EndpointV3Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        EndpointV3Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               EndpointV3Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

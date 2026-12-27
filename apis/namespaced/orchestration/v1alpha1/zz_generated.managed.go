@@ -8,44 +8,44 @@ Copyright 2026 Yannick Schlosser
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this StackV1.
-func (mg *StackV1) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *StackV1) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this StackV1.
-func (mg *StackV1) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *StackV1) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this StackV1.
-func (mg *StackV1) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *StackV1) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this StackV1.
-func (mg *StackV1) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *StackV1) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this StackV1.
-func (mg *StackV1) SetConditions(c ...xpv1.Condition) {
+func (mg *StackV1) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this StackV1.
-func (mg *StackV1) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *StackV1) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this StackV1.
-func (mg *StackV1) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *StackV1) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this StackV1.
-func (mg *StackV1) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *StackV1) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

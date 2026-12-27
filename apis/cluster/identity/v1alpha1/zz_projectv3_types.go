@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ProjectV3InitParameters struct {
@@ -28,11 +28,11 @@ type ProjectV3InitParameters struct {
 
 	// Reference to a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDRef *v1.Reference `json:"domainIdRef,omitempty" tf:"-"`
+	DomainIDRef *v2.Reference `json:"domainIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDSelector *v1.Selector `json:"domainIdSelector,omitempty" tf:"-"`
+	DomainIDSelector *v2.Selector `json:"domainIdSelector,omitempty" tf:"-"`
 
 	// Whether the project is enabled or disabled. Valid
 	// values are true and false. Default is true.
@@ -112,11 +112,11 @@ type ProjectV3Parameters struct {
 
 	// Reference to a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDRef *v1.Reference `json:"domainIdRef,omitempty" tf:"-"`
+	DomainIDRef *v2.Reference `json:"domainIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDSelector *v1.Selector `json:"domainIdSelector,omitempty" tf:"-"`
+	DomainIDSelector *v2.Selector `json:"domainIdSelector,omitempty" tf:"-"`
 
 	// Whether the project is enabled or disabled. Valid
 	// values are true and false. Default is true.
@@ -153,8 +153,8 @@ type ProjectV3Parameters struct {
 
 // ProjectV3Spec defines the desired state of ProjectV3
 type ProjectV3Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ProjectV3Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ProjectV3Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -170,8 +170,8 @@ type ProjectV3Spec struct {
 
 // ProjectV3Status defines the observed state of ProjectV3.
 type ProjectV3Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ProjectV3Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ProjectV3Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

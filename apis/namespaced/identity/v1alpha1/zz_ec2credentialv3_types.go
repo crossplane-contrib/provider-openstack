@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type EC2CredentialV3InitParameters struct {
@@ -104,8 +103,8 @@ type EC2CredentialV3Spec struct {
 
 // EC2CredentialV3Status defines the observed state of EC2CredentialV3.
 type EC2CredentialV3Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        EC2CredentialV3Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               EC2CredentialV3Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

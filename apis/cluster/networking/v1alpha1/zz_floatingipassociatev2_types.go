@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type FloatingipAssociateV2InitParameters struct {
@@ -26,11 +26,11 @@ type FloatingipAssociateV2InitParameters struct {
 
 	// Reference to a FloatingipV2 in networking to populate floatingIp.
 	// +kubebuilder:validation:Optional
-	FloatingIPRef *v1.Reference `json:"floatingIpRef,omitempty" tf:"-"`
+	FloatingIPRef *v2.Reference `json:"floatingIpRef,omitempty" tf:"-"`
 
 	// Selector for a FloatingipV2 in networking to populate floatingIp.
 	// +kubebuilder:validation:Optional
-	FloatingIPSelector *v1.Selector `json:"floatingIpSelector,omitempty" tf:"-"`
+	FloatingIPSelector *v2.Selector `json:"floatingIpSelector,omitempty" tf:"-"`
 
 	// ID of an existing port with at least one IP address to
 	// associate with this floating IP.
@@ -40,11 +40,11 @@ type FloatingipAssociateV2InitParameters struct {
 
 	// Reference to a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDRef *v1.Reference `json:"portIdRef,omitempty" tf:"-"`
+	PortIDRef *v2.Reference `json:"portIdRef,omitempty" tf:"-"`
 
 	// Selector for a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDSelector *v1.Selector `json:"portIdSelector,omitempty" tf:"-"`
+	PortIDSelector *v2.Selector `json:"portIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Networking client.
 	// A Networking client is needed to create a floating IP that can be used with
@@ -87,11 +87,11 @@ type FloatingipAssociateV2Parameters struct {
 
 	// Reference to a FloatingipV2 in networking to populate floatingIp.
 	// +kubebuilder:validation:Optional
-	FloatingIPRef *v1.Reference `json:"floatingIpRef,omitempty" tf:"-"`
+	FloatingIPRef *v2.Reference `json:"floatingIpRef,omitempty" tf:"-"`
 
 	// Selector for a FloatingipV2 in networking to populate floatingIp.
 	// +kubebuilder:validation:Optional
-	FloatingIPSelector *v1.Selector `json:"floatingIpSelector,omitempty" tf:"-"`
+	FloatingIPSelector *v2.Selector `json:"floatingIpSelector,omitempty" tf:"-"`
 
 	// ID of an existing port with at least one IP address to
 	// associate with this floating IP.
@@ -102,11 +102,11 @@ type FloatingipAssociateV2Parameters struct {
 
 	// Reference to a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDRef *v1.Reference `json:"portIdRef,omitempty" tf:"-"`
+	PortIDRef *v2.Reference `json:"portIdRef,omitempty" tf:"-"`
 
 	// Selector for a PortV2 in networking to populate portId.
 	// +kubebuilder:validation:Optional
-	PortIDSelector *v1.Selector `json:"portIdSelector,omitempty" tf:"-"`
+	PortIDSelector *v2.Selector `json:"portIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Networking client.
 	// A Networking client is needed to create a floating IP that can be used with
@@ -119,8 +119,8 @@ type FloatingipAssociateV2Parameters struct {
 
 // FloatingipAssociateV2Spec defines the desired state of FloatingipAssociateV2
 type FloatingipAssociateV2Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     FloatingipAssociateV2Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   FloatingipAssociateV2Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -136,8 +136,8 @@ type FloatingipAssociateV2Spec struct {
 
 // FloatingipAssociateV2Status defines the observed state of FloatingipAssociateV2.
 type FloatingipAssociateV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        FloatingipAssociateV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               FloatingipAssociateV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

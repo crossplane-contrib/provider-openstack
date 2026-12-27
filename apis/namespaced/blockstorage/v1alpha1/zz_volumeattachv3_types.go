@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type VolumeAttachV3InitParameters struct {
@@ -60,11 +59,11 @@ type VolumeAttachV3InitParameters struct {
 
 	// Reference to a VolumeV3 in blockstorage to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDRef *v1.NamespacedReference `json:"volumeIdRef,omitempty" tf:"-"`
+	VolumeIDRef *v2.NamespacedReference `json:"volumeIdRef,omitempty" tf:"-"`
 
 	// Selector for a VolumeV3 in blockstorage to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDSelector *v1.NamespacedSelector `json:"volumeIdSelector,omitempty" tf:"-"`
+	VolumeIDSelector *v2.NamespacedSelector `json:"volumeIdSelector,omitempty" tf:"-"`
 
 	// A wwnn name. Used for Fibre Channel connections.
 	Wwnn *string `json:"wwnn,omitempty" tf:"wwnn,omitempty"`
@@ -182,11 +181,11 @@ type VolumeAttachV3Parameters struct {
 
 	// Reference to a VolumeV3 in blockstorage to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDRef *v1.NamespacedReference `json:"volumeIdRef,omitempty" tf:"-"`
+	VolumeIDRef *v2.NamespacedReference `json:"volumeIdRef,omitempty" tf:"-"`
 
 	// Selector for a VolumeV3 in blockstorage to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDSelector *v1.NamespacedSelector `json:"volumeIdSelector,omitempty" tf:"-"`
+	VolumeIDSelector *v2.NamespacedSelector `json:"volumeIdSelector,omitempty" tf:"-"`
 
 	// A wwnn name. Used for Fibre Channel connections.
 	// +kubebuilder:validation:Optional
@@ -217,8 +216,8 @@ type VolumeAttachV3Spec struct {
 
 // VolumeAttachV3Status defines the observed state of VolumeAttachV3.
 type VolumeAttachV3Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        VolumeAttachV3Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               VolumeAttachV3Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

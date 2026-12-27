@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type MultiFactorAuthRuleInitParameters struct {
@@ -47,11 +47,11 @@ type UserV3InitParameters struct {
 
 	// Reference to a ProjectV3 in identity to populate defaultProjectId.
 	// +kubebuilder:validation:Optional
-	DefaultProjectIDRef *v1.Reference `json:"defaultProjectIdRef,omitempty" tf:"-"`
+	DefaultProjectIDRef *v2.Reference `json:"defaultProjectIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectV3 in identity to populate defaultProjectId.
 	// +kubebuilder:validation:Optional
-	DefaultProjectIDSelector *v1.Selector `json:"defaultProjectIdSelector,omitempty" tf:"-"`
+	DefaultProjectIDSelector *v2.Selector `json:"defaultProjectIdSelector,omitempty" tf:"-"`
 
 	// A description of the user.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
@@ -63,11 +63,11 @@ type UserV3InitParameters struct {
 
 	// Reference to a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDRef *v1.Reference `json:"domainIdRef,omitempty" tf:"-"`
+	DomainIDRef *v2.Reference `json:"domainIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDSelector *v1.Selector `json:"domainIdSelector,omitempty" tf:"-"`
+	DomainIDSelector *v2.Selector `json:"domainIdSelector,omitempty" tf:"-"`
 
 	// Whether the user is enabled or disabled. Valid
 	// values are true and false.
@@ -103,10 +103,10 @@ type UserV3InitParameters struct {
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// The password for the user.
-	PasswordSecretRef *v1.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// The password using write only semantics in order to not be persisted in the state
-	PasswordWoSecretRef *v1.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
 	// Used in combination to the password_wo to persist the password version in the state, if changed will update the password of the user on Openstack
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
@@ -182,11 +182,11 @@ type UserV3Parameters struct {
 
 	// Reference to a ProjectV3 in identity to populate defaultProjectId.
 	// +kubebuilder:validation:Optional
-	DefaultProjectIDRef *v1.Reference `json:"defaultProjectIdRef,omitempty" tf:"-"`
+	DefaultProjectIDRef *v2.Reference `json:"defaultProjectIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectV3 in identity to populate defaultProjectId.
 	// +kubebuilder:validation:Optional
-	DefaultProjectIDSelector *v1.Selector `json:"defaultProjectIdSelector,omitempty" tf:"-"`
+	DefaultProjectIDSelector *v2.Selector `json:"defaultProjectIdSelector,omitempty" tf:"-"`
 
 	// A description of the user.
 	// +kubebuilder:validation:Optional
@@ -200,11 +200,11 @@ type UserV3Parameters struct {
 
 	// Reference to a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDRef *v1.Reference `json:"domainIdRef,omitempty" tf:"-"`
+	DomainIDRef *v2.Reference `json:"domainIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDSelector *v1.Selector `json:"domainIdSelector,omitempty" tf:"-"`
+	DomainIDSelector *v2.Selector `json:"domainIdSelector,omitempty" tf:"-"`
 
 	// Whether the user is enabled or disabled. Valid
 	// values are true and false.
@@ -249,11 +249,11 @@ type UserV3Parameters struct {
 
 	// The password for the user.
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef *v1.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
 	// The password using write only semantics in order to not be persisted in the state
 	// +kubebuilder:validation:Optional
-	PasswordWoSecretRef *v1.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
 	// Used in combination to the password_wo to persist the password version in the state, if changed will update the password of the user on Openstack
 	// +kubebuilder:validation:Optional
@@ -268,8 +268,8 @@ type UserV3Parameters struct {
 
 // UserV3Spec defines the desired state of UserV3
 type UserV3Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     UserV3Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   UserV3Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -285,8 +285,8 @@ type UserV3Spec struct {
 
 // UserV3Status defines the observed state of UserV3.
 type UserV3Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        UserV3Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               UserV3Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type L7PolicyV2InitParameters struct {
@@ -38,11 +37,11 @@ type L7PolicyV2InitParameters struct {
 
 	// Reference to a ListenerV2 in lb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDRef *v1.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
+	ListenerIDRef *v2.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
 
 	// Selector for a ListenerV2 in lb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDSelector *v1.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
+	ListenerIDSelector *v2.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
 
 	// Human-readable name for the L7 Policy. Does not have
 	// to be unique.
@@ -65,11 +64,11 @@ type L7PolicyV2InitParameters struct {
 
 	// Reference to a PoolV2 in lb to populate redirectPoolId.
 	// +kubebuilder:validation:Optional
-	RedirectPoolIDRef *v1.NamespacedReference `json:"redirectPoolIdRef,omitempty" tf:"-"`
+	RedirectPoolIDRef *v2.NamespacedReference `json:"redirectPoolIdRef,omitempty" tf:"-"`
 
 	// Selector for a PoolV2 in lb to populate redirectPoolId.
 	// +kubebuilder:validation:Optional
-	RedirectPoolIDSelector *v1.NamespacedSelector `json:"redirectPoolIdSelector,omitempty" tf:"-"`
+	RedirectPoolIDSelector *v2.NamespacedSelector `json:"redirectPoolIdSelector,omitempty" tf:"-"`
 
 	// Requests matching this policy will be redirected to
 	// this Prefix URL. Only valid if action is REDIRECT_PREFIX.
@@ -173,11 +172,11 @@ type L7PolicyV2Parameters struct {
 
 	// Reference to a ListenerV2 in lb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDRef *v1.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
+	ListenerIDRef *v2.NamespacedReference `json:"listenerIdRef,omitempty" tf:"-"`
 
 	// Selector for a ListenerV2 in lb to populate listenerId.
 	// +kubebuilder:validation:Optional
-	ListenerIDSelector *v1.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
+	ListenerIDSelector *v2.NamespacedSelector `json:"listenerIdSelector,omitempty" tf:"-"`
 
 	// Human-readable name for the L7 Policy. Does not have
 	// to be unique.
@@ -204,11 +203,11 @@ type L7PolicyV2Parameters struct {
 
 	// Reference to a PoolV2 in lb to populate redirectPoolId.
 	// +kubebuilder:validation:Optional
-	RedirectPoolIDRef *v1.NamespacedReference `json:"redirectPoolIdRef,omitempty" tf:"-"`
+	RedirectPoolIDRef *v2.NamespacedReference `json:"redirectPoolIdRef,omitempty" tf:"-"`
 
 	// Selector for a PoolV2 in lb to populate redirectPoolId.
 	// +kubebuilder:validation:Optional
-	RedirectPoolIDSelector *v1.NamespacedSelector `json:"redirectPoolIdSelector,omitempty" tf:"-"`
+	RedirectPoolIDSelector *v2.NamespacedSelector `json:"redirectPoolIdSelector,omitempty" tf:"-"`
 
 	// Requests matching this policy will be redirected to
 	// this Prefix URL. Only valid if action is REDIRECT_PREFIX.
@@ -253,8 +252,8 @@ type L7PolicyV2Spec struct {
 
 // L7PolicyV2Status defines the observed state of L7PolicyV2.
 type L7PolicyV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        L7PolicyV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               L7PolicyV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

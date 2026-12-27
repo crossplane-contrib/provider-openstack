@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ImageAccessV2InitParameters struct {
@@ -25,11 +25,11 @@ type ImageAccessV2InitParameters struct {
 
 	// Reference to a ImageV2 in images to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDRef *v1.Reference `json:"imageIdRef,omitempty" tf:"-"`
+	ImageIDRef *v2.Reference `json:"imageIdRef,omitempty" tf:"-"`
 
 	// Selector for a ImageV2 in images to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDSelector *v1.Selector `json:"imageIdSelector,omitempty" tf:"-"`
+	ImageIDSelector *v2.Selector `json:"imageIdSelector,omitempty" tf:"-"`
 
 	// The member ID, e.g. the target project ID.
 	MemberID *string `json:"memberId,omitempty" tf:"member_id,omitempty"`
@@ -85,11 +85,11 @@ type ImageAccessV2Parameters struct {
 
 	// Reference to a ImageV2 in images to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDRef *v1.Reference `json:"imageIdRef,omitempty" tf:"-"`
+	ImageIDRef *v2.Reference `json:"imageIdRef,omitempty" tf:"-"`
 
 	// Selector for a ImageV2 in images to populate imageId.
 	// +kubebuilder:validation:Optional
-	ImageIDSelector *v1.Selector `json:"imageIdSelector,omitempty" tf:"-"`
+	ImageIDSelector *v2.Selector `json:"imageIdSelector,omitempty" tf:"-"`
 
 	// The member ID, e.g. the target project ID.
 	// +kubebuilder:validation:Optional
@@ -110,8 +110,8 @@ type ImageAccessV2Parameters struct {
 
 // ImageAccessV2Spec defines the desired state of ImageAccessV2
 type ImageAccessV2Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     ImageAccessV2Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   ImageAccessV2Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -127,8 +127,8 @@ type ImageAccessV2Spec struct {
 
 // ImageAccessV2Status defines the observed state of ImageAccessV2.
 type ImageAccessV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ImageAccessV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ImageAccessV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

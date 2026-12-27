@@ -8,124 +8,124 @@ Copyright 2026 Yannick Schlosser
 
 package v1alpha1
 
-import xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+import xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 // GetCondition of this ClusterV1.
-func (mg *ClusterV1) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ClusterV1) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this ClusterV1.
-func (mg *ClusterV1) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ClusterV1) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ClusterV1.
-func (mg *ClusterV1) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *ClusterV1) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ClusterV1.
-func (mg *ClusterV1) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *ClusterV1) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ClusterV1.
-func (mg *ClusterV1) SetConditions(c ...xpv1.Condition) {
+func (mg *ClusterV1) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this ClusterV1.
-func (mg *ClusterV1) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ClusterV1) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ClusterV1.
-func (mg *ClusterV1) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *ClusterV1) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ClusterV1.
-func (mg *ClusterV1) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *ClusterV1) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this ClustertemplateV1.
-func (mg *ClustertemplateV1) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *ClustertemplateV1) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this ClustertemplateV1.
-func (mg *ClustertemplateV1) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *ClustertemplateV1) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this ClustertemplateV1.
-func (mg *ClustertemplateV1) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *ClustertemplateV1) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this ClustertemplateV1.
-func (mg *ClustertemplateV1) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *ClustertemplateV1) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this ClustertemplateV1.
-func (mg *ClustertemplateV1) SetConditions(c ...xpv1.Condition) {
+func (mg *ClustertemplateV1) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this ClustertemplateV1.
-func (mg *ClustertemplateV1) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *ClustertemplateV1) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this ClustertemplateV1.
-func (mg *ClustertemplateV1) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *ClustertemplateV1) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this ClustertemplateV1.
-func (mg *ClustertemplateV1) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *ClustertemplateV1) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
 // GetCondition of this NodegroupV1.
-func (mg *NodegroupV1) GetCondition(ct xpv1.ConditionType) xpv1.Condition {
+func (mg *NodegroupV1) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
 }
 
 // GetManagementPolicies of this NodegroupV1.
-func (mg *NodegroupV1) GetManagementPolicies() xpv1.ManagementPolicies {
+func (mg *NodegroupV1) GetManagementPolicies() xpv2.ManagementPolicies {
 	return mg.Spec.ManagementPolicies
 }
 
 // GetProviderConfigReference of this NodegroupV1.
-func (mg *NodegroupV1) GetProviderConfigReference() *xpv1.ProviderConfigReference {
+func (mg *NodegroupV1) GetProviderConfigReference() *xpv2.ProviderConfigReference {
 	return mg.Spec.ProviderConfigReference
 }
 
 // GetWriteConnectionSecretToReference of this NodegroupV1.
-func (mg *NodegroupV1) GetWriteConnectionSecretToReference() *xpv1.LocalSecretReference {
+func (mg *NodegroupV1) GetWriteConnectionSecretToReference() *xpv2.LocalSecretReference {
 	return mg.Spec.WriteConnectionSecretToReference
 }
 
 // SetConditions of this NodegroupV1.
-func (mg *NodegroupV1) SetConditions(c ...xpv1.Condition) {
+func (mg *NodegroupV1) SetConditions(c ...xpv2.Condition) {
 	mg.Status.SetConditions(c...)
 }
 
 // SetManagementPolicies of this NodegroupV1.
-func (mg *NodegroupV1) SetManagementPolicies(r xpv1.ManagementPolicies) {
+func (mg *NodegroupV1) SetManagementPolicies(r xpv2.ManagementPolicies) {
 	mg.Spec.ManagementPolicies = r
 }
 
 // SetProviderConfigReference of this NodegroupV1.
-func (mg *NodegroupV1) SetProviderConfigReference(r *xpv1.ProviderConfigReference) {
+func (mg *NodegroupV1) SetProviderConfigReference(r *xpv2.ProviderConfigReference) {
 	mg.Spec.ProviderConfigReference = r
 }
 
 // SetWriteConnectionSecretToReference of this NodegroupV1.
-func (mg *NodegroupV1) SetWriteConnectionSecretToReference(r *xpv1.LocalSecretReference) {
+func (mg *NodegroupV1) SetWriteConnectionSecretToReference(r *xpv2.LocalSecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }

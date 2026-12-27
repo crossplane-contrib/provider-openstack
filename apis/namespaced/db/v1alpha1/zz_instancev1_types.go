@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type DatabaseInitParameters struct {
@@ -319,7 +318,7 @@ type UserInitParameters struct {
 
 	// User's password. Changing this creates a
 	// new instance.
-	PasswordSecretRef *v1.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 }
 
 type UserObservation struct {
@@ -359,7 +358,7 @@ type UserParameters struct {
 	// User's password. Changing this creates a
 	// new instance.
 	// +kubebuilder:validation:Optional
-	PasswordSecretRef *v1.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 }
 
 // InstanceV1Spec defines the desired state of InstanceV1
@@ -381,8 +380,8 @@ type InstanceV1Spec struct {
 
 // InstanceV1Status defines the observed state of InstanceV1.
 type InstanceV1Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        InstanceV1Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               InstanceV1Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
