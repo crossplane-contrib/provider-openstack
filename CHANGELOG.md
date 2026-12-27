@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-27
+
+### Changed
+- Switch the container base image from `alpine:3.21.2` to `gcr.io/distroless/static-debian13:nonroot` pinned by multi-arch digest to eliminate open Alpine OS CVEs (#199). The runtime container no longer includes `sh`, `bash`, or `apk`. Custom OpenStack CAs continue to work via `cacert_file` or `SSL_CERT_FILE`, and interactive pod debugging works via `kubectl debug`.
+- Track Docker base image digest updates weekly in Dependabot (#199).
+- Update `google.golang.org/grpc` from `v1.83.2` to `v1.86.0` (#194) and `golang.org/x/sync` from `v0.24.0` to `v0.25.0` (#193).
+
+### Fixed
+- Avoid a race on `xpkg-cleaned-examples` during parallel multi-platform package builds (#198).
+
 ## [0.13.0] - 2026-12-25
 
 ### Changed
