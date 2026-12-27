@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type QosAssociationV3InitParameters struct {
@@ -26,11 +26,11 @@ type QosAssociationV3InitParameters struct {
 
 	// Reference to a QosV3 in blockstorage to populate qosId.
 	// +kubebuilder:validation:Optional
-	QosIDRef *v1.Reference `json:"qosIdRef,omitempty" tf:"-"`
+	QosIDRef *v2.Reference `json:"qosIdRef,omitempty" tf:"-"`
 
 	// Selector for a QosV3 in blockstorage to populate qosId.
 	// +kubebuilder:validation:Optional
-	QosIDSelector *v1.Selector `json:"qosIdSelector,omitempty" tf:"-"`
+	QosIDSelector *v2.Selector `json:"qosIdSelector,omitempty" tf:"-"`
 
 	// The region in which to create the qos association.
 	// If omitted, the region argument of the provider is used. Changing
@@ -45,11 +45,11 @@ type QosAssociationV3InitParameters struct {
 
 	// Reference to a VolumeTypeV3 in blockstorage to populate volumeTypeId.
 	// +kubebuilder:validation:Optional
-	VolumeTypeIDRef *v1.Reference `json:"volumeTypeIdRef,omitempty" tf:"-"`
+	VolumeTypeIDRef *v2.Reference `json:"volumeTypeIdRef,omitempty" tf:"-"`
 
 	// Selector for a VolumeTypeV3 in blockstorage to populate volumeTypeId.
 	// +kubebuilder:validation:Optional
-	VolumeTypeIDSelector *v1.Selector `json:"volumeTypeIdSelector,omitempty" tf:"-"`
+	VolumeTypeIDSelector *v2.Selector `json:"volumeTypeIdSelector,omitempty" tf:"-"`
 }
 
 type QosAssociationV3Observation struct {
@@ -80,11 +80,11 @@ type QosAssociationV3Parameters struct {
 
 	// Reference to a QosV3 in blockstorage to populate qosId.
 	// +kubebuilder:validation:Optional
-	QosIDRef *v1.Reference `json:"qosIdRef,omitempty" tf:"-"`
+	QosIDRef *v2.Reference `json:"qosIdRef,omitempty" tf:"-"`
 
 	// Selector for a QosV3 in blockstorage to populate qosId.
 	// +kubebuilder:validation:Optional
-	QosIDSelector *v1.Selector `json:"qosIdSelector,omitempty" tf:"-"`
+	QosIDSelector *v2.Selector `json:"qosIdSelector,omitempty" tf:"-"`
 
 	// The region in which to create the qos association.
 	// If omitted, the region argument of the provider is used. Changing
@@ -101,17 +101,17 @@ type QosAssociationV3Parameters struct {
 
 	// Reference to a VolumeTypeV3 in blockstorage to populate volumeTypeId.
 	// +kubebuilder:validation:Optional
-	VolumeTypeIDRef *v1.Reference `json:"volumeTypeIdRef,omitempty" tf:"-"`
+	VolumeTypeIDRef *v2.Reference `json:"volumeTypeIdRef,omitempty" tf:"-"`
 
 	// Selector for a VolumeTypeV3 in blockstorage to populate volumeTypeId.
 	// +kubebuilder:validation:Optional
-	VolumeTypeIDSelector *v1.Selector `json:"volumeTypeIdSelector,omitempty" tf:"-"`
+	VolumeTypeIDSelector *v2.Selector `json:"volumeTypeIdSelector,omitempty" tf:"-"`
 }
 
 // QosAssociationV3Spec defines the desired state of QosAssociationV3
 type QosAssociationV3Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     QosAssociationV3Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   QosAssociationV3Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -127,8 +127,8 @@ type QosAssociationV3Spec struct {
 
 // QosAssociationV3Status defines the observed state of QosAssociationV3.
 type QosAssociationV3Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        QosAssociationV3Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               QosAssociationV3Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

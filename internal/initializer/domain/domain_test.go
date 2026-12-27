@@ -13,7 +13,7 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	xpv1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 
 	identityv1alpha1 "github.com/crossplane-contrib/provider-openstack/apis/cluster/identity/v1alpha1"
 	nsidentityv1alpha1 "github.com/crossplane-contrib/provider-openstack/apis/namespaced/identity/v1alpha1"
@@ -92,7 +92,7 @@ func TestInitialize(t *testing.T) {
 				Spec: identityv1alpha1.ProjectV3Spec{
 					ForProvider: identityv1alpha1.ProjectV3Parameters{
 						Name:        ptr("my-project"),
-						DomainIDRef: &xpv1.Reference{Name: "my-domain"},
+						DomainIDRef: &xpv2.Reference{Name: "my-domain"},
 					},
 				},
 			},
@@ -105,7 +105,7 @@ func TestInitialize(t *testing.T) {
 				Spec: identityv1alpha1.ProjectV3Spec{
 					ForProvider: identityv1alpha1.ProjectV3Parameters{
 						Name:        ptr("child-project"),
-						DomainIDRef: &xpv1.Reference{Name: "not-a-domain"},
+						DomainIDRef: &xpv2.Reference{Name: "not-a-domain"},
 					},
 				},
 			},
@@ -119,7 +119,7 @@ func TestInitialize(t *testing.T) {
 				Spec: identityv1alpha1.ProjectV3Spec{
 					ForProvider: identityv1alpha1.ProjectV3Parameters{
 						Name:        ptr("my-project"),
-						DomainIDRef: &xpv1.Reference{Name: "does-not-exist"},
+						DomainIDRef: &xpv2.Reference{Name: "does-not-exist"},
 					},
 				},
 			},
@@ -133,7 +133,7 @@ func TestInitialize(t *testing.T) {
 					ForProvider: identityv1alpha1.ProjectV3Parameters{
 						Name:        ptr("my-project"),
 						DomainID:    ptr("some-uuid-already-resolved"),
-						DomainIDRef: &xpv1.Reference{Name: "not-a-domain"},
+						DomainIDRef: &xpv2.Reference{Name: "not-a-domain"},
 					},
 				},
 			},
@@ -148,7 +148,7 @@ func TestInitialize(t *testing.T) {
 				Spec: identityv1alpha1.ProjectV3Spec{
 					ForProvider: identityv1alpha1.ProjectV3Parameters{
 						Name: ptr("my-project"),
-						DomainIDSelector: &xpv1.Selector{
+						DomainIDSelector: &xpv2.Selector{
 							MatchLabels: map[string]string{"app": "test"},
 						},
 					},
@@ -165,7 +165,7 @@ func TestInitialize(t *testing.T) {
 				Spec: identityv1alpha1.ProjectV3Spec{
 					ForProvider: identityv1alpha1.ProjectV3Parameters{
 						Name: ptr("my-project"),
-						DomainIDSelector: &xpv1.Selector{
+						DomainIDSelector: &xpv2.Selector{
 							MatchLabels: map[string]string{"app": "test"},
 						},
 					},
@@ -181,7 +181,7 @@ func TestInitialize(t *testing.T) {
 				Spec: identityv1alpha1.ProjectV3Spec{
 					ForProvider: identityv1alpha1.ProjectV3Parameters{
 						Name: ptr("my-project"),
-						DomainIDSelector: &xpv1.Selector{
+						DomainIDSelector: &xpv2.Selector{
 							MatchLabels: map[string]string{"missing": "label"},
 						},
 					},
@@ -198,7 +198,7 @@ func TestInitialize(t *testing.T) {
 						Name: ptr("my-project"),
 					},
 					InitProvider: identityv1alpha1.ProjectV3InitParameters{
-						DomainIDRef: &xpv1.Reference{Name: "init-project"},
+						DomainIDRef: &xpv2.Reference{Name: "init-project"},
 					},
 				},
 			},
@@ -213,7 +213,7 @@ func TestInitialize(t *testing.T) {
 				Spec: identityv1alpha1.ProjectV3Spec{
 					ForProvider: identityv1alpha1.ProjectV3Parameters{
 						Name:        ptr("my-project"),
-						DomainIDRef: &xpv1.Reference{Name: "status-domain"},
+						DomainIDRef: &xpv2.Reference{Name: "status-domain"},
 					},
 				},
 			},
@@ -315,7 +315,7 @@ func TestInitializeCrossNamespace(t *testing.T) {
 				Spec: nsidentityv1alpha1.ProjectV3Spec{
 					ForProvider: nsidentityv1alpha1.ProjectV3Parameters{
 						Name: ptr("my-project"),
-						DomainIDRef: &xpv1.NamespacedReference{
+						DomainIDRef: &xpv2.NamespacedReference{
 							Name:      "shared-domain",
 							Namespace: "infrastructure",
 						},
@@ -333,7 +333,7 @@ func TestInitializeCrossNamespace(t *testing.T) {
 				Spec: nsidentityv1alpha1.ProjectV3Spec{
 					ForProvider: nsidentityv1alpha1.ProjectV3Parameters{
 						Name: ptr("my-project"),
-						DomainIDRef: &xpv1.NamespacedReference{
+						DomainIDRef: &xpv2.NamespacedReference{
 							Name:      "not-a-domain",
 							Namespace: "infrastructure",
 						},
@@ -353,7 +353,7 @@ func TestInitializeCrossNamespace(t *testing.T) {
 				Spec: nsidentityv1alpha1.ProjectV3Spec{
 					ForProvider: nsidentityv1alpha1.ProjectV3Parameters{
 						Name: ptr("my-project"),
-						DomainIDRef: &xpv1.NamespacedReference{
+						DomainIDRef: &xpv2.NamespacedReference{
 							Name: "local-domain",
 						},
 					},
@@ -371,7 +371,7 @@ func TestInitializeCrossNamespace(t *testing.T) {
 				Spec: nsidentityv1alpha1.ProjectV3Spec{
 					ForProvider: nsidentityv1alpha1.ProjectV3Parameters{
 						Name: ptr("my-project"),
-						DomainIDSelector: &xpv1.NamespacedSelector{
+						DomainIDSelector: &xpv2.NamespacedSelector{
 							MatchLabels: map[string]string{"type": "domain"},
 							Namespace:   "infrastructure",
 						},
@@ -389,7 +389,7 @@ func TestInitializeCrossNamespace(t *testing.T) {
 				Spec: nsidentityv1alpha1.ProjectV3Spec{
 					ForProvider: nsidentityv1alpha1.ProjectV3Parameters{
 						Name: ptr("my-project"),
-						DomainIDSelector: &xpv1.NamespacedSelector{
+						DomainIDSelector: &xpv2.NamespacedSelector{
 							MatchLabels: map[string]string{"type": "domain"},
 							Namespace:   "infrastructure",
 						},

@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type QosDscpMarkingRuleV2InitParameters struct {
@@ -29,11 +29,11 @@ type QosDscpMarkingRuleV2InitParameters struct {
 
 	// Reference to a QosPolicyV2 in networking to populate qosPolicyId.
 	// +kubebuilder:validation:Optional
-	QosPolicyIDRef *v1.Reference `json:"qosPolicyIdRef,omitempty" tf:"-"`
+	QosPolicyIDRef *v2.Reference `json:"qosPolicyIdRef,omitempty" tf:"-"`
 
 	// Selector for a QosPolicyV2 in networking to populate qosPolicyId.
 	// +kubebuilder:validation:Optional
-	QosPolicyIDSelector *v1.Selector `json:"qosPolicyIdSelector,omitempty" tf:"-"`
+	QosPolicyIDSelector *v2.Selector `json:"qosPolicyIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Networking client.
 	// A Networking client is needed to create a Neutron QoS DSCP marking rule. If omitted, the
@@ -73,11 +73,11 @@ type QosDscpMarkingRuleV2Parameters struct {
 
 	// Reference to a QosPolicyV2 in networking to populate qosPolicyId.
 	// +kubebuilder:validation:Optional
-	QosPolicyIDRef *v1.Reference `json:"qosPolicyIdRef,omitempty" tf:"-"`
+	QosPolicyIDRef *v2.Reference `json:"qosPolicyIdRef,omitempty" tf:"-"`
 
 	// Selector for a QosPolicyV2 in networking to populate qosPolicyId.
 	// +kubebuilder:validation:Optional
-	QosPolicyIDSelector *v1.Selector `json:"qosPolicyIdSelector,omitempty" tf:"-"`
+	QosPolicyIDSelector *v2.Selector `json:"qosPolicyIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Networking client.
 	// A Networking client is needed to create a Neutron QoS DSCP marking rule. If omitted, the
@@ -88,8 +88,8 @@ type QosDscpMarkingRuleV2Parameters struct {
 
 // QosDscpMarkingRuleV2Spec defines the desired state of QosDscpMarkingRuleV2
 type QosDscpMarkingRuleV2Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     QosDscpMarkingRuleV2Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   QosDscpMarkingRuleV2Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -105,8 +105,8 @@ type QosDscpMarkingRuleV2Spec struct {
 
 // QosDscpMarkingRuleV2Status defines the observed state of QosDscpMarkingRuleV2.
 type QosDscpMarkingRuleV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        QosDscpMarkingRuleV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               QosDscpMarkingRuleV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

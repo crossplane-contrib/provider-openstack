@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type MonitorV2InitParameters struct {
@@ -66,11 +65,11 @@ type MonitorV2InitParameters struct {
 
 	// Reference to a PoolV2 in lb to populate poolId.
 	// +kubebuilder:validation:Optional
-	PoolIDRef *v1.NamespacedReference `json:"poolIdRef,omitempty" tf:"-"`
+	PoolIDRef *v2.NamespacedReference `json:"poolIdRef,omitempty" tf:"-"`
 
 	// Selector for a PoolV2 in lb to populate poolId.
 	// +kubebuilder:validation:Optional
-	PoolIDSelector *v1.NamespacedSelector `json:"poolIdSelector,omitempty" tf:"-"`
+	PoolIDSelector *v2.NamespacedSelector `json:"poolIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Networking client.
 	// A Networking client is needed to create a monitor. If omitted, the
@@ -231,11 +230,11 @@ type MonitorV2Parameters struct {
 
 	// Reference to a PoolV2 in lb to populate poolId.
 	// +kubebuilder:validation:Optional
-	PoolIDRef *v1.NamespacedReference `json:"poolIdRef,omitempty" tf:"-"`
+	PoolIDRef *v2.NamespacedReference `json:"poolIdRef,omitempty" tf:"-"`
 
 	// Selector for a PoolV2 in lb to populate poolId.
 	// +kubebuilder:validation:Optional
-	PoolIDSelector *v1.NamespacedSelector `json:"poolIdSelector,omitempty" tf:"-"`
+	PoolIDSelector *v2.NamespacedSelector `json:"poolIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Networking client.
 	// A Networking client is needed to create a monitor. If omitted, the
@@ -287,8 +286,8 @@ type MonitorV2Spec struct {
 
 // MonitorV2Status defines the observed state of MonitorV2.
 type MonitorV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        MonitorV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               MonitorV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type OutputsInitParameters struct {
@@ -313,8 +312,8 @@ type StackV1Spec struct {
 
 // StackV1Status defines the observed state of StackV1.
 type StackV1Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        StackV1Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               StackV1Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

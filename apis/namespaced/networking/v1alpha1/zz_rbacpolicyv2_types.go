@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type RbacPolicyV2InitParameters struct {
@@ -32,11 +31,11 @@ type RbacPolicyV2InitParameters struct {
 
 	// Reference to a NetworkV2 in networking to populate objectId.
 	// +kubebuilder:validation:Optional
-	ObjectIDRef *v1.NamespacedReference `json:"objectIdRef,omitempty" tf:"-"`
+	ObjectIDRef *v2.NamespacedReference `json:"objectIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkV2 in networking to populate objectId.
 	// +kubebuilder:validation:Optional
-	ObjectIDSelector *v1.NamespacedSelector `json:"objectIdSelector,omitempty" tf:"-"`
+	ObjectIDSelector *v2.NamespacedSelector `json:"objectIdSelector,omitempty" tf:"-"`
 
 	// The type of the object that the RBAC policy
 	// affects. Can be one of the following: address_scope, address_group,
@@ -103,11 +102,11 @@ type RbacPolicyV2Parameters struct {
 
 	// Reference to a NetworkV2 in networking to populate objectId.
 	// +kubebuilder:validation:Optional
-	ObjectIDRef *v1.NamespacedReference `json:"objectIdRef,omitempty" tf:"-"`
+	ObjectIDRef *v2.NamespacedReference `json:"objectIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkV2 in networking to populate objectId.
 	// +kubebuilder:validation:Optional
-	ObjectIDSelector *v1.NamespacedSelector `json:"objectIdSelector,omitempty" tf:"-"`
+	ObjectIDSelector *v2.NamespacedSelector `json:"objectIdSelector,omitempty" tf:"-"`
 
 	// The type of the object that the RBAC policy
 	// affects. Can be one of the following: address_scope, address_group,
@@ -147,8 +146,8 @@ type RbacPolicyV2Spec struct {
 
 // RbacPolicyV2Status defines the observed state of RbacPolicyV2.
 type RbacPolicyV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        RbacPolicyV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               RbacPolicyV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

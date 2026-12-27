@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type BlockDeviceInitParameters struct {
@@ -56,11 +56,11 @@ type BlockDeviceInitParameters struct {
 
 	// Reference to a ImageV2 in images to populate imageName.
 	// +kubebuilder:validation:Optional
-	ImageNameRef *v1.Reference `json:"imageNameRef,omitempty" tf:"-"`
+	ImageNameRef *v2.Reference `json:"imageNameRef,omitempty" tf:"-"`
 
 	// Selector for a ImageV2 in images to populate imageName.
 	// +kubebuilder:validation:Optional
-	ImageNameSelector *v1.Selector `json:"imageNameSelector,omitempty" tf:"-"`
+	ImageNameSelector *v2.Selector `json:"imageNameSelector,omitempty" tf:"-"`
 
 	// Enable the attachment of multiattach-capable
 	// volumes.
@@ -79,11 +79,11 @@ type BlockDeviceInitParameters struct {
 
 	// Reference to a VolumeV3 in blockstorage to populate uuid.
 	// +kubebuilder:validation:Optional
-	UUIDRef *v1.Reference `json:"uuidRef,omitempty" tf:"-"`
+	UUIDRef *v2.Reference `json:"uuidRef,omitempty" tf:"-"`
 
 	// Selector for a VolumeV3 in blockstorage to populate uuid.
 	// +kubebuilder:validation:Optional
-	UUIDSelector *v1.Selector `json:"uuidSelector,omitempty" tf:"-"`
+	UUIDSelector *v2.Selector `json:"uuidSelector,omitempty" tf:"-"`
 
 	// The size of the volume to create (in gigabytes). Required
 	// in the following combinations: source=image and destination=volume,
@@ -207,11 +207,11 @@ type BlockDeviceParameters struct {
 
 	// Reference to a ImageV2 in images to populate imageName.
 	// +kubebuilder:validation:Optional
-	ImageNameRef *v1.Reference `json:"imageNameRef,omitempty" tf:"-"`
+	ImageNameRef *v2.Reference `json:"imageNameRef,omitempty" tf:"-"`
 
 	// Selector for a ImageV2 in images to populate imageName.
 	// +kubebuilder:validation:Optional
-	ImageNameSelector *v1.Selector `json:"imageNameSelector,omitempty" tf:"-"`
+	ImageNameSelector *v2.Selector `json:"imageNameSelector,omitempty" tf:"-"`
 
 	// Enable the attachment of multiattach-capable
 	// volumes.
@@ -233,11 +233,11 @@ type BlockDeviceParameters struct {
 
 	// Reference to a VolumeV3 in blockstorage to populate uuid.
 	// +kubebuilder:validation:Optional
-	UUIDRef *v1.Reference `json:"uuidRef,omitempty" tf:"-"`
+	UUIDRef *v2.Reference `json:"uuidRef,omitempty" tf:"-"`
 
 	// Selector for a VolumeV3 in blockstorage to populate uuid.
 	// +kubebuilder:validation:Optional
-	UUIDSelector *v1.Selector `json:"uuidSelector,omitempty" tf:"-"`
+	UUIDSelector *v2.Selector `json:"uuidSelector,omitempty" tf:"-"`
 
 	// The size of the volume to create (in gigabytes). Required
 	// in the following combinations: source=image and destination=volume,
@@ -258,7 +258,7 @@ type InstanceV2InitParameters struct {
 
 	// The administrative password to assign to the server.
 	// Changing this changes the root password on the existing server.
-	AdminPassSecretRef *v1.SecretKeySelector `json:"adminPassSecretRef,omitempty" tf:"-"`
+	AdminPassSecretRef *v2.SecretKeySelector `json:"adminPassSecretRef,omitempty" tf:"-"`
 
 	// The availability zone in which to create
 	// the server. Conflicts with availability_zone_hints. Changing this creates
@@ -296,11 +296,11 @@ type InstanceV2InitParameters struct {
 
 	// Reference to a FlavorV2 in compute to populate flavorId.
 	// +kubebuilder:validation:Optional
-	FlavorIDRef *v1.Reference `json:"flavorIdRef,omitempty" tf:"-"`
+	FlavorIDRef *v2.Reference `json:"flavorIdRef,omitempty" tf:"-"`
 
 	// Selector for a FlavorV2 in compute to populate flavorId.
 	// +kubebuilder:validation:Optional
-	FlavorIDSelector *v1.Selector `json:"flavorIdSelector,omitempty" tf:"-"`
+	FlavorIDSelector *v2.Selector `json:"flavorIdSelector,omitempty" tf:"-"`
 
 	// The name of the
 	// desired flavor for the server. Changing this resizes the existing server.
@@ -336,11 +336,11 @@ type InstanceV2InitParameters struct {
 
 	// Reference to a KeypairV2 in compute to populate keyPair.
 	// +kubebuilder:validation:Optional
-	KeyPairRef *v1.Reference `json:"keyPairRef,omitempty" tf:"-"`
+	KeyPairRef *v2.Reference `json:"keyPairRef,omitempty" tf:"-"`
 
 	// Selector for a KeypairV2 in compute to populate keyPair.
 	// +kubebuilder:validation:Optional
-	KeyPairSelector *v1.Selector `json:"keyPairSelector,omitempty" tf:"-"`
+	KeyPairSelector *v2.Selector `json:"keyPairSelector,omitempty" tf:"-"`
 
 	// Metadata key/value pairs to make available from
 	// within the instance. Changing this updates the existing server metadata.
@@ -394,11 +394,11 @@ type InstanceV2InitParameters struct {
 
 	// References to SecgroupV2 in networking to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsRefs []v1.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
+	SecurityGroupsRefs []v2.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecgroupV2 in networking to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsSelector *v1.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
+	SecurityGroupsSelector *v2.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
 
 	// Whether to try stop instance gracefully
 	// before destroying it, thus giving chance for guest OS daemons to stop correctly.
@@ -579,7 +579,7 @@ type InstanceV2Parameters struct {
 	// The administrative password to assign to the server.
 	// Changing this changes the root password on the existing server.
 	// +kubebuilder:validation:Optional
-	AdminPassSecretRef *v1.SecretKeySelector `json:"adminPassSecretRef,omitempty" tf:"-"`
+	AdminPassSecretRef *v2.SecretKeySelector `json:"adminPassSecretRef,omitempty" tf:"-"`
 
 	// The availability zone in which to create
 	// the server. Conflicts with availability_zone_hints. Changing this creates
@@ -622,11 +622,11 @@ type InstanceV2Parameters struct {
 
 	// Reference to a FlavorV2 in compute to populate flavorId.
 	// +kubebuilder:validation:Optional
-	FlavorIDRef *v1.Reference `json:"flavorIdRef,omitempty" tf:"-"`
+	FlavorIDRef *v2.Reference `json:"flavorIdRef,omitempty" tf:"-"`
 
 	// Selector for a FlavorV2 in compute to populate flavorId.
 	// +kubebuilder:validation:Optional
-	FlavorIDSelector *v1.Selector `json:"flavorIdSelector,omitempty" tf:"-"`
+	FlavorIDSelector *v2.Selector `json:"flavorIdSelector,omitempty" tf:"-"`
 
 	// The name of the
 	// desired flavor for the server. Changing this resizes the existing server.
@@ -668,11 +668,11 @@ type InstanceV2Parameters struct {
 
 	// Reference to a KeypairV2 in compute to populate keyPair.
 	// +kubebuilder:validation:Optional
-	KeyPairRef *v1.Reference `json:"keyPairRef,omitempty" tf:"-"`
+	KeyPairRef *v2.Reference `json:"keyPairRef,omitempty" tf:"-"`
 
 	// Selector for a KeypairV2 in compute to populate keyPair.
 	// +kubebuilder:validation:Optional
-	KeyPairSelector *v1.Selector `json:"keyPairSelector,omitempty" tf:"-"`
+	KeyPairSelector *v2.Selector `json:"keyPairSelector,omitempty" tf:"-"`
 
 	// Metadata key/value pairs to make available from
 	// within the instance. Changing this updates the existing server metadata.
@@ -735,11 +735,11 @@ type InstanceV2Parameters struct {
 
 	// References to SecgroupV2 in networking to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsRefs []v1.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
+	SecurityGroupsRefs []v2.Reference `json:"securityGroupsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecgroupV2 in networking to populate securityGroups.
 	// +kubebuilder:validation:Optional
-	SecurityGroupsSelector *v1.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
+	SecurityGroupsSelector *v2.Selector `json:"securityGroupsSelector,omitempty" tf:"-"`
 
 	// Whether to try stop instance gracefully
 	// before destroying it, thus giving chance for guest OS daemons to stop correctly.
@@ -792,11 +792,11 @@ type NetworkInitParameters struct {
 
 	// Reference to a PortV2 in networking to populate port.
 	// +kubebuilder:validation:Optional
-	PortRef *v1.Reference `json:"portRef,omitempty" tf:"-"`
+	PortRef *v2.Reference `json:"portRef,omitempty" tf:"-"`
 
 	// Selector for a PortV2 in networking to populate port.
 	// +kubebuilder:validation:Optional
-	PortSelector *v1.Selector `json:"portSelector,omitempty" tf:"-"`
+	PortSelector *v2.Selector `json:"portSelector,omitempty" tf:"-"`
 
 	// The network UUID to
 	// attach to the server. Changing this creates a new server.
@@ -867,11 +867,11 @@ type NetworkParameters struct {
 
 	// Reference to a PortV2 in networking to populate port.
 	// +kubebuilder:validation:Optional
-	PortRef *v1.Reference `json:"portRef,omitempty" tf:"-"`
+	PortRef *v2.Reference `json:"portRef,omitempty" tf:"-"`
 
 	// Selector for a PortV2 in networking to populate port.
 	// +kubebuilder:validation:Optional
-	PortSelector *v1.Selector `json:"portSelector,omitempty" tf:"-"`
+	PortSelector *v2.Selector `json:"portSelector,omitempty" tf:"-"`
 
 	// The network UUID to
 	// attach to the server. Changing this creates a new server.
@@ -1079,8 +1079,8 @@ type VendorOptionsParameters struct {
 
 // InstanceV2Spec defines the desired state of InstanceV2
 type InstanceV2Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     InstanceV2Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   InstanceV2Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -1096,8 +1096,8 @@ type InstanceV2Spec struct {
 
 // InstanceV2Status defines the observed state of InstanceV2.
 type InstanceV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        InstanceV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               InstanceV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

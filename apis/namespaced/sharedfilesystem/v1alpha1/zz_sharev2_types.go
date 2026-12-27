@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ExportLocationsInitParameters struct {
@@ -67,11 +66,11 @@ type ShareV2InitParameters struct {
 
 	// Reference to a SharenetworkV2 in sharedfilesystem to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDRef *v1.NamespacedReference `json:"shareNetworkIdRef,omitempty" tf:"-"`
+	ShareNetworkIDRef *v2.NamespacedReference `json:"shareNetworkIdRef,omitempty" tf:"-"`
 
 	// Selector for a SharenetworkV2 in sharedfilesystem to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDSelector *v1.NamespacedSelector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
+	ShareNetworkIDSelector *v2.NamespacedSelector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
 
 	// The share protocol - can either be NFS, CIFS,
 	// CEPHFS, GLUSTERFS, HDFS or MAPRFS. Changing this creates a new share.
@@ -213,11 +212,11 @@ type ShareV2Parameters struct {
 
 	// Reference to a SharenetworkV2 in sharedfilesystem to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDRef *v1.NamespacedReference `json:"shareNetworkIdRef,omitempty" tf:"-"`
+	ShareNetworkIDRef *v2.NamespacedReference `json:"shareNetworkIdRef,omitempty" tf:"-"`
 
 	// Selector for a SharenetworkV2 in sharedfilesystem to populate shareNetworkId.
 	// +kubebuilder:validation:Optional
-	ShareNetworkIDSelector *v1.NamespacedSelector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
+	ShareNetworkIDSelector *v2.NamespacedSelector `json:"shareNetworkIdSelector,omitempty" tf:"-"`
 
 	// The share protocol - can either be NFS, CIFS,
 	// CEPHFS, GLUSTERFS, HDFS or MAPRFS. Changing this creates a new share.
@@ -259,8 +258,8 @@ type ShareV2Spec struct {
 
 // ShareV2Status defines the observed state of ShareV2.
 type ShareV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ShareV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ShareV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

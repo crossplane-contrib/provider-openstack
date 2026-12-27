@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type SharenetworkV2InitParameters struct {
@@ -36,11 +35,11 @@ type SharenetworkV2InitParameters struct {
 
 	// Reference to a NetworkV2 in networking to populate neutronNetId.
 	// +kubebuilder:validation:Optional
-	NeutronNetIDRef *v1.NamespacedReference `json:"neutronNetIdRef,omitempty" tf:"-"`
+	NeutronNetIDRef *v2.NamespacedReference `json:"neutronNetIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkV2 in networking to populate neutronNetId.
 	// +kubebuilder:validation:Optional
-	NeutronNetIDSelector *v1.NamespacedSelector `json:"neutronNetIdSelector,omitempty" tf:"-"`
+	NeutronNetIDSelector *v2.NamespacedSelector `json:"neutronNetIdSelector,omitempty" tf:"-"`
 
 	// The UUID of the neutron subnet when setting up or
 	// updating a share network. Changing this updates the existing share network if it's
@@ -51,11 +50,11 @@ type SharenetworkV2InitParameters struct {
 
 	// Reference to a SubnetV2 in networking to populate neutronSubnetId.
 	// +kubebuilder:validation:Optional
-	NeutronSubnetIDRef *v1.NamespacedReference `json:"neutronSubnetIdRef,omitempty" tf:"-"`
+	NeutronSubnetIDRef *v2.NamespacedReference `json:"neutronSubnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a SubnetV2 in networking to populate neutronSubnetId.
 	// +kubebuilder:validation:Optional
-	NeutronSubnetIDSelector *v1.NamespacedSelector `json:"neutronSubnetIdSelector,omitempty" tf:"-"`
+	NeutronSubnetIDSelector *v2.NamespacedSelector `json:"neutronSubnetIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Shared File System client.
 	// A Shared File System client is needed to create a share network. If omitted, the
@@ -72,11 +71,11 @@ type SharenetworkV2InitParameters struct {
 
 	// References to SecurityserviceV2 in sharedfilesystem to populate securityServiceIds.
 	// +kubebuilder:validation:Optional
-	SecurityServiceIdsRefs []v1.NamespacedReference `json:"securityServiceIdsRefs,omitempty" tf:"-"`
+	SecurityServiceIdsRefs []v2.NamespacedReference `json:"securityServiceIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityserviceV2 in sharedfilesystem to populate securityServiceIds.
 	// +kubebuilder:validation:Optional
-	SecurityServiceIdsSelector *v1.NamespacedSelector `json:"securityServiceIdsSelector,omitempty" tf:"-"`
+	SecurityServiceIdsSelector *v2.NamespacedSelector `json:"securityServiceIdsSelector,omitempty" tf:"-"`
 }
 
 type SharenetworkV2Observation struct {
@@ -151,11 +150,11 @@ type SharenetworkV2Parameters struct {
 
 	// Reference to a NetworkV2 in networking to populate neutronNetId.
 	// +kubebuilder:validation:Optional
-	NeutronNetIDRef *v1.NamespacedReference `json:"neutronNetIdRef,omitempty" tf:"-"`
+	NeutronNetIDRef *v2.NamespacedReference `json:"neutronNetIdRef,omitempty" tf:"-"`
 
 	// Selector for a NetworkV2 in networking to populate neutronNetId.
 	// +kubebuilder:validation:Optional
-	NeutronNetIDSelector *v1.NamespacedSelector `json:"neutronNetIdSelector,omitempty" tf:"-"`
+	NeutronNetIDSelector *v2.NamespacedSelector `json:"neutronNetIdSelector,omitempty" tf:"-"`
 
 	// The UUID of the neutron subnet when setting up or
 	// updating a share network. Changing this updates the existing share network if it's
@@ -167,11 +166,11 @@ type SharenetworkV2Parameters struct {
 
 	// Reference to a SubnetV2 in networking to populate neutronSubnetId.
 	// +kubebuilder:validation:Optional
-	NeutronSubnetIDRef *v1.NamespacedReference `json:"neutronSubnetIdRef,omitempty" tf:"-"`
+	NeutronSubnetIDRef *v2.NamespacedReference `json:"neutronSubnetIdRef,omitempty" tf:"-"`
 
 	// Selector for a SubnetV2 in networking to populate neutronSubnetId.
 	// +kubebuilder:validation:Optional
-	NeutronSubnetIDSelector *v1.NamespacedSelector `json:"neutronSubnetIdSelector,omitempty" tf:"-"`
+	NeutronSubnetIDSelector *v2.NamespacedSelector `json:"neutronSubnetIdSelector,omitempty" tf:"-"`
 
 	// The region in which to obtain the V2 Shared File System client.
 	// A Shared File System client is needed to create a share network. If omitted, the
@@ -190,11 +189,11 @@ type SharenetworkV2Parameters struct {
 
 	// References to SecurityserviceV2 in sharedfilesystem to populate securityServiceIds.
 	// +kubebuilder:validation:Optional
-	SecurityServiceIdsRefs []v1.NamespacedReference `json:"securityServiceIdsRefs,omitempty" tf:"-"`
+	SecurityServiceIdsRefs []v2.NamespacedReference `json:"securityServiceIdsRefs,omitempty" tf:"-"`
 
 	// Selector for a list of SecurityserviceV2 in sharedfilesystem to populate securityServiceIds.
 	// +kubebuilder:validation:Optional
-	SecurityServiceIdsSelector *v1.NamespacedSelector `json:"securityServiceIdsSelector,omitempty" tf:"-"`
+	SecurityServiceIdsSelector *v2.NamespacedSelector `json:"securityServiceIdsSelector,omitempty" tf:"-"`
 }
 
 // SharenetworkV2Spec defines the desired state of SharenetworkV2
@@ -216,8 +215,8 @@ type SharenetworkV2Spec struct {
 
 // SharenetworkV2Status defines the observed state of SharenetworkV2.
 type SharenetworkV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        SharenetworkV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               SharenetworkV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

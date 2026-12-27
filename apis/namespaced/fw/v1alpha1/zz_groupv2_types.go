@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type GroupV2InitParameters struct {
@@ -37,11 +36,11 @@ type GroupV2InitParameters struct {
 
 	// Reference to a PolicyV2 in fw to populate egressFirewallPolicyId.
 	// +kubebuilder:validation:Optional
-	EgressFirewallPolicyIDRef *v1.NamespacedReference `json:"egressFirewallPolicyIdRef,omitempty" tf:"-"`
+	EgressFirewallPolicyIDRef *v2.NamespacedReference `json:"egressFirewallPolicyIdRef,omitempty" tf:"-"`
 
 	// Selector for a PolicyV2 in fw to populate egressFirewallPolicyId.
 	// +kubebuilder:validation:Optional
-	EgressFirewallPolicyIDSelector *v1.NamespacedSelector `json:"egressFirewallPolicyIdSelector,omitempty" tf:"-"`
+	EgressFirewallPolicyIDSelector *v2.NamespacedSelector `json:"egressFirewallPolicyIdSelector,omitempty" tf:"-"`
 
 	// The ingress firewall policy resource
 	// id for the firewall group. Changing this updates the
@@ -52,11 +51,11 @@ type GroupV2InitParameters struct {
 
 	// Reference to a PolicyV2 in fw to populate ingressFirewallPolicyId.
 	// +kubebuilder:validation:Optional
-	IngressFirewallPolicyIDRef *v1.NamespacedReference `json:"ingressFirewallPolicyIdRef,omitempty" tf:"-"`
+	IngressFirewallPolicyIDRef *v2.NamespacedReference `json:"ingressFirewallPolicyIdRef,omitempty" tf:"-"`
 
 	// Selector for a PolicyV2 in fw to populate ingressFirewallPolicyId.
 	// +kubebuilder:validation:Optional
-	IngressFirewallPolicyIDSelector *v1.NamespacedSelector `json:"ingressFirewallPolicyIdSelector,omitempty" tf:"-"`
+	IngressFirewallPolicyIDSelector *v2.NamespacedSelector `json:"ingressFirewallPolicyIdSelector,omitempty" tf:"-"`
 
 	// A name for the firewall group. Changing this
 	// updates the name of an existing firewall.
@@ -179,11 +178,11 @@ type GroupV2Parameters struct {
 
 	// Reference to a PolicyV2 in fw to populate egressFirewallPolicyId.
 	// +kubebuilder:validation:Optional
-	EgressFirewallPolicyIDRef *v1.NamespacedReference `json:"egressFirewallPolicyIdRef,omitempty" tf:"-"`
+	EgressFirewallPolicyIDRef *v2.NamespacedReference `json:"egressFirewallPolicyIdRef,omitempty" tf:"-"`
 
 	// Selector for a PolicyV2 in fw to populate egressFirewallPolicyId.
 	// +kubebuilder:validation:Optional
-	EgressFirewallPolicyIDSelector *v1.NamespacedSelector `json:"egressFirewallPolicyIdSelector,omitempty" tf:"-"`
+	EgressFirewallPolicyIDSelector *v2.NamespacedSelector `json:"egressFirewallPolicyIdSelector,omitempty" tf:"-"`
 
 	// The ingress firewall policy resource
 	// id for the firewall group. Changing this updates the
@@ -195,11 +194,11 @@ type GroupV2Parameters struct {
 
 	// Reference to a PolicyV2 in fw to populate ingressFirewallPolicyId.
 	// +kubebuilder:validation:Optional
-	IngressFirewallPolicyIDRef *v1.NamespacedReference `json:"ingressFirewallPolicyIdRef,omitempty" tf:"-"`
+	IngressFirewallPolicyIDRef *v2.NamespacedReference `json:"ingressFirewallPolicyIdRef,omitempty" tf:"-"`
 
 	// Selector for a PolicyV2 in fw to populate ingressFirewallPolicyId.
 	// +kubebuilder:validation:Optional
-	IngressFirewallPolicyIDSelector *v1.NamespacedSelector `json:"ingressFirewallPolicyIdSelector,omitempty" tf:"-"`
+	IngressFirewallPolicyIDSelector *v2.NamespacedSelector `json:"ingressFirewallPolicyIdSelector,omitempty" tf:"-"`
 
 	// A name for the firewall group. Changing this
 	// updates the name of an existing firewall.
@@ -262,8 +261,8 @@ type GroupV2Spec struct {
 
 // GroupV2Status defines the observed state of GroupV2.
 type GroupV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        GroupV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               GroupV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

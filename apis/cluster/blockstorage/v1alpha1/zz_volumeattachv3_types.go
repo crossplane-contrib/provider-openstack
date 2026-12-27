@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type VolumeAttachV3InitParameters struct {
@@ -59,11 +59,11 @@ type VolumeAttachV3InitParameters struct {
 
 	// Reference to a VolumeV3 in blockstorage to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDRef *v1.Reference `json:"volumeIdRef,omitempty" tf:"-"`
+	VolumeIDRef *v2.Reference `json:"volumeIdRef,omitempty" tf:"-"`
 
 	// Selector for a VolumeV3 in blockstorage to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDSelector *v1.Selector `json:"volumeIdSelector,omitempty" tf:"-"`
+	VolumeIDSelector *v2.Selector `json:"volumeIdSelector,omitempty" tf:"-"`
 
 	// A wwnn name. Used for Fibre Channel connections.
 	Wwnn *string `json:"wwnn,omitempty" tf:"wwnn,omitempty"`
@@ -181,11 +181,11 @@ type VolumeAttachV3Parameters struct {
 
 	// Reference to a VolumeV3 in blockstorage to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDRef *v1.Reference `json:"volumeIdRef,omitempty" tf:"-"`
+	VolumeIDRef *v2.Reference `json:"volumeIdRef,omitempty" tf:"-"`
 
 	// Selector for a VolumeV3 in blockstorage to populate volumeId.
 	// +kubebuilder:validation:Optional
-	VolumeIDSelector *v1.Selector `json:"volumeIdSelector,omitempty" tf:"-"`
+	VolumeIDSelector *v2.Selector `json:"volumeIdSelector,omitempty" tf:"-"`
 
 	// A wwnn name. Used for Fibre Channel connections.
 	// +kubebuilder:validation:Optional
@@ -199,8 +199,8 @@ type VolumeAttachV3Parameters struct {
 
 // VolumeAttachV3Spec defines the desired state of VolumeAttachV3
 type VolumeAttachV3Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     VolumeAttachV3Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   VolumeAttachV3Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -216,8 +216,8 @@ type VolumeAttachV3Spec struct {
 
 // VolumeAttachV3Status defines the observed state of VolumeAttachV3.
 type VolumeAttachV3Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        VolumeAttachV3Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               VolumeAttachV3Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

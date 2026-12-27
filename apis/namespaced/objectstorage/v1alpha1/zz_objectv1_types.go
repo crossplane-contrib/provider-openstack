@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ObjectV1InitParameters struct {
@@ -31,11 +30,11 @@ type ObjectV1InitParameters struct {
 
 	// Reference to a ContainerV1 in objectstorage to populate containerName.
 	// +kubebuilder:validation:Optional
-	ContainerNameRef *v1.NamespacedReference `json:"containerNameRef,omitempty" tf:"-"`
+	ContainerNameRef *v2.NamespacedReference `json:"containerNameRef,omitempty" tf:"-"`
 
 	// Selector for a ContainerV1 in objectstorage to populate containerName.
 	// +kubebuilder:validation:Optional
-	ContainerNameSelector *v1.NamespacedSelector `json:"containerNameSelector,omitempty" tf:"-"`
+	ContainerNameSelector *v2.NamespacedSelector `json:"containerNameSelector,omitempty" tf:"-"`
 
 	// A string representing the content of the object. Conflicts with
 	// source and copy_from.
@@ -211,11 +210,11 @@ type ObjectV1Parameters struct {
 
 	// Reference to a ContainerV1 in objectstorage to populate containerName.
 	// +kubebuilder:validation:Optional
-	ContainerNameRef *v1.NamespacedReference `json:"containerNameRef,omitempty" tf:"-"`
+	ContainerNameRef *v2.NamespacedReference `json:"containerNameRef,omitempty" tf:"-"`
 
 	// Selector for a ContainerV1 in objectstorage to populate containerName.
 	// +kubebuilder:validation:Optional
-	ContainerNameSelector *v1.NamespacedSelector `json:"containerNameSelector,omitempty" tf:"-"`
+	ContainerNameSelector *v2.NamespacedSelector `json:"containerNameSelector,omitempty" tf:"-"`
 
 	// A string representing the content of the object. Conflicts with
 	// source and copy_from.
@@ -313,8 +312,8 @@ type ObjectV1Spec struct {
 
 // ObjectV1Status defines the observed state of ObjectV1.
 type ObjectV1Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ObjectV1Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ObjectV1Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

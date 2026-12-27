@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type InheritRoleAssignmentV3InitParameters struct {
@@ -26,11 +25,11 @@ type InheritRoleAssignmentV3InitParameters struct {
 
 	// Reference to a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDRef *v1.NamespacedReference `json:"domainIdRef,omitempty" tf:"-"`
+	DomainIDRef *v2.NamespacedReference `json:"domainIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDSelector *v1.NamespacedSelector `json:"domainIdSelector,omitempty" tf:"-"`
+	DomainIDSelector *v2.NamespacedSelector `json:"domainIdSelector,omitempty" tf:"-"`
 
 	// The group to assign the role to.
 	GroupID *string `json:"groupId,omitempty" tf:"group_id,omitempty"`
@@ -51,11 +50,11 @@ type InheritRoleAssignmentV3InitParameters struct {
 
 	// Reference to a RoleV3 in identity to populate roleId.
 	// +kubebuilder:validation:Optional
-	RoleIDRef *v1.NamespacedReference `json:"roleIdRef,omitempty" tf:"-"`
+	RoleIDRef *v2.NamespacedReference `json:"roleIdRef,omitempty" tf:"-"`
 
 	// Selector for a RoleV3 in identity to populate roleId.
 	// +kubebuilder:validation:Optional
-	RoleIDSelector *v1.NamespacedSelector `json:"roleIdSelector,omitempty" tf:"-"`
+	RoleIDSelector *v2.NamespacedSelector `json:"roleIdSelector,omitempty" tf:"-"`
 
 	// The user to assign the role to.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-openstack/apis/namespaced/identity/v1alpha1.UserV3
@@ -64,11 +63,11 @@ type InheritRoleAssignmentV3InitParameters struct {
 
 	// Reference to a UserV3 in identity to populate userId.
 	// +kubebuilder:validation:Optional
-	UserIDRef *v1.NamespacedReference `json:"userIdRef,omitempty" tf:"-"`
+	UserIDRef *v2.NamespacedReference `json:"userIdRef,omitempty" tf:"-"`
 
 	// Selector for a UserV3 in identity to populate userId.
 	// +kubebuilder:validation:Optional
-	UserIDSelector *v1.NamespacedSelector `json:"userIdSelector,omitempty" tf:"-"`
+	UserIDSelector *v2.NamespacedSelector `json:"userIdSelector,omitempty" tf:"-"`
 }
 
 type InheritRoleAssignmentV3Observation struct {
@@ -107,11 +106,11 @@ type InheritRoleAssignmentV3Parameters struct {
 
 	// Reference to a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDRef *v1.NamespacedReference `json:"domainIdRef,omitempty" tf:"-"`
+	DomainIDRef *v2.NamespacedReference `json:"domainIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDSelector *v1.NamespacedSelector `json:"domainIdSelector,omitempty" tf:"-"`
+	DomainIDSelector *v2.NamespacedSelector `json:"domainIdSelector,omitempty" tf:"-"`
 
 	// The group to assign the role to.
 	// +kubebuilder:validation:Optional
@@ -136,11 +135,11 @@ type InheritRoleAssignmentV3Parameters struct {
 
 	// Reference to a RoleV3 in identity to populate roleId.
 	// +kubebuilder:validation:Optional
-	RoleIDRef *v1.NamespacedReference `json:"roleIdRef,omitempty" tf:"-"`
+	RoleIDRef *v2.NamespacedReference `json:"roleIdRef,omitempty" tf:"-"`
 
 	// Selector for a RoleV3 in identity to populate roleId.
 	// +kubebuilder:validation:Optional
-	RoleIDSelector *v1.NamespacedSelector `json:"roleIdSelector,omitempty" tf:"-"`
+	RoleIDSelector *v2.NamespacedSelector `json:"roleIdSelector,omitempty" tf:"-"`
 
 	// The user to assign the role to.
 	// +crossplane:generate:reference:type=github.com/crossplane-contrib/provider-openstack/apis/namespaced/identity/v1alpha1.UserV3
@@ -150,11 +149,11 @@ type InheritRoleAssignmentV3Parameters struct {
 
 	// Reference to a UserV3 in identity to populate userId.
 	// +kubebuilder:validation:Optional
-	UserIDRef *v1.NamespacedReference `json:"userIdRef,omitempty" tf:"-"`
+	UserIDRef *v2.NamespacedReference `json:"userIdRef,omitempty" tf:"-"`
 
 	// Selector for a UserV3 in identity to populate userId.
 	// +kubebuilder:validation:Optional
-	UserIDSelector *v1.NamespacedSelector `json:"userIdSelector,omitempty" tf:"-"`
+	UserIDSelector *v2.NamespacedSelector `json:"userIdSelector,omitempty" tf:"-"`
 }
 
 // InheritRoleAssignmentV3Spec defines the desired state of InheritRoleAssignmentV3
@@ -176,8 +175,8 @@ type InheritRoleAssignmentV3Spec struct {
 
 // InheritRoleAssignmentV3Status defines the observed state of InheritRoleAssignmentV3.
 type InheritRoleAssignmentV3Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        InheritRoleAssignmentV3Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               InheritRoleAssignmentV3Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

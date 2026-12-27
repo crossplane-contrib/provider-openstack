@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ClustertemplateV1InitParameters struct {
@@ -518,8 +517,8 @@ type ClustertemplateV1Spec struct {
 
 // ClustertemplateV1Status defines the observed state of ClustertemplateV1.
 type ClustertemplateV1Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ClustertemplateV1Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ClustertemplateV1Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

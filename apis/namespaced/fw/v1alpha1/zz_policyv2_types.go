@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type PolicyV2InitParameters struct {
@@ -55,11 +54,11 @@ type PolicyV2InitParameters struct {
 
 	// References to RuleV2 in fw to populate rules.
 	// +kubebuilder:validation:Optional
-	RulesRefs []v1.NamespacedReference `json:"rulesRefs,omitempty" tf:"-"`
+	RulesRefs []v2.NamespacedReference `json:"rulesRefs,omitempty" tf:"-"`
 
 	// Selector for a list of RuleV2 in fw to populate rules.
 	// +kubebuilder:validation:Optional
-	RulesSelector *v1.NamespacedSelector `json:"rulesSelector,omitempty" tf:"-"`
+	RulesSelector *v2.NamespacedSelector `json:"rulesSelector,omitempty" tf:"-"`
 
 	// Sharing status of the firewall policy (must be "true"
 	// or "false" if provided). If this is "true" the policy is visible to, and
@@ -169,11 +168,11 @@ type PolicyV2Parameters struct {
 
 	// References to RuleV2 in fw to populate rules.
 	// +kubebuilder:validation:Optional
-	RulesRefs []v1.NamespacedReference `json:"rulesRefs,omitempty" tf:"-"`
+	RulesRefs []v2.NamespacedReference `json:"rulesRefs,omitempty" tf:"-"`
 
 	// Selector for a list of RuleV2 in fw to populate rules.
 	// +kubebuilder:validation:Optional
-	RulesSelector *v1.NamespacedSelector `json:"rulesSelector,omitempty" tf:"-"`
+	RulesSelector *v2.NamespacedSelector `json:"rulesSelector,omitempty" tf:"-"`
 
 	// Sharing status of the firewall policy (must be "true"
 	// or "false" if provided). If this is "true" the policy is visible to, and
@@ -210,8 +209,8 @@ type PolicyV2Spec struct {
 
 // PolicyV2Status defines the observed state of PolicyV2.
 type PolicyV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        PolicyV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               PolicyV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

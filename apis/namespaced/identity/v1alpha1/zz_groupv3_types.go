@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type GroupV3InitParameters struct {
@@ -29,11 +28,11 @@ type GroupV3InitParameters struct {
 
 	// Reference to a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDRef *v1.NamespacedReference `json:"domainIdRef,omitempty" tf:"-"`
+	DomainIDRef *v2.NamespacedReference `json:"domainIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDSelector *v1.NamespacedSelector `json:"domainIdSelector,omitempty" tf:"-"`
+	DomainIDSelector *v2.NamespacedSelector `json:"domainIdSelector,omitempty" tf:"-"`
 
 	// The name of the group.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -77,11 +76,11 @@ type GroupV3Parameters struct {
 
 	// Reference to a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDRef *v1.NamespacedReference `json:"domainIdRef,omitempty" tf:"-"`
+	DomainIDRef *v2.NamespacedReference `json:"domainIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectV3 in identity to populate domainId.
 	// +kubebuilder:validation:Optional
-	DomainIDSelector *v1.NamespacedSelector `json:"domainIdSelector,omitempty" tf:"-"`
+	DomainIDSelector *v2.NamespacedSelector `json:"domainIdSelector,omitempty" tf:"-"`
 
 	// The name of the group.
 	// +kubebuilder:validation:Optional
@@ -113,8 +112,8 @@ type GroupV3Spec struct {
 
 // GroupV3Status defines the observed state of GroupV3.
 type GroupV3Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        GroupV3Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               GroupV3Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

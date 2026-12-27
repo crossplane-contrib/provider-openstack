@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type RouterRouteV2InitParameters struct {
@@ -41,11 +40,11 @@ type RouterRouteV2InitParameters struct {
 
 	// Reference to a RouterV2 in networking to populate routerId.
 	// +kubebuilder:validation:Optional
-	RouterIDRef *v1.NamespacedReference `json:"routerIdRef,omitempty" tf:"-"`
+	RouterIDRef *v2.NamespacedReference `json:"routerIdRef,omitempty" tf:"-"`
 
 	// Selector for a RouterV2 in networking to populate routerId.
 	// +kubebuilder:validation:Optional
-	RouterIDSelector *v1.NamespacedSelector `json:"routerIdSelector,omitempty" tf:"-"`
+	RouterIDSelector *v2.NamespacedSelector `json:"routerIdSelector,omitempty" tf:"-"`
 }
 
 type RouterRouteV2Observation struct {
@@ -99,11 +98,11 @@ type RouterRouteV2Parameters struct {
 
 	// Reference to a RouterV2 in networking to populate routerId.
 	// +kubebuilder:validation:Optional
-	RouterIDRef *v1.NamespacedReference `json:"routerIdRef,omitempty" tf:"-"`
+	RouterIDRef *v2.NamespacedReference `json:"routerIdRef,omitempty" tf:"-"`
 
 	// Selector for a RouterV2 in networking to populate routerId.
 	// +kubebuilder:validation:Optional
-	RouterIDSelector *v1.NamespacedSelector `json:"routerIdSelector,omitempty" tf:"-"`
+	RouterIDSelector *v2.NamespacedSelector `json:"routerIdSelector,omitempty" tf:"-"`
 }
 
 // RouterRouteV2Spec defines the desired state of RouterRouteV2
@@ -125,8 +124,8 @@ type RouterRouteV2Spec struct {
 
 // RouterRouteV2Status defines the observed state of RouterRouteV2.
 type RouterRouteV2Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        RouterRouteV2Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               RouterRouteV2Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

@@ -13,7 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type VolumeTypeAccessV3InitParameters struct {
@@ -26,11 +26,11 @@ type VolumeTypeAccessV3InitParameters struct {
 
 	// Reference to a ProjectV3 in identity to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectV3 in identity to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// The region in which to create the volume. If
 	// omitted, the region argument of the provider is used. Changing this
@@ -45,11 +45,11 @@ type VolumeTypeAccessV3InitParameters struct {
 
 	// Reference to a VolumeTypeV3 in blockstorage to populate volumeTypeId.
 	// +kubebuilder:validation:Optional
-	VolumeTypeIDRef *v1.Reference `json:"volumeTypeIdRef,omitempty" tf:"-"`
+	VolumeTypeIDRef *v2.Reference `json:"volumeTypeIdRef,omitempty" tf:"-"`
 
 	// Selector for a VolumeTypeV3 in blockstorage to populate volumeTypeId.
 	// +kubebuilder:validation:Optional
-	VolumeTypeIDSelector *v1.Selector `json:"volumeTypeIdSelector,omitempty" tf:"-"`
+	VolumeTypeIDSelector *v2.Selector `json:"volumeTypeIdSelector,omitempty" tf:"-"`
 }
 
 type VolumeTypeAccessV3Observation struct {
@@ -80,11 +80,11 @@ type VolumeTypeAccessV3Parameters struct {
 
 	// Reference to a ProjectV3 in identity to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDRef *v1.Reference `json:"projectIdRef,omitempty" tf:"-"`
+	ProjectIDRef *v2.Reference `json:"projectIdRef,omitempty" tf:"-"`
 
 	// Selector for a ProjectV3 in identity to populate projectId.
 	// +kubebuilder:validation:Optional
-	ProjectIDSelector *v1.Selector `json:"projectIdSelector,omitempty" tf:"-"`
+	ProjectIDSelector *v2.Selector `json:"projectIdSelector,omitempty" tf:"-"`
 
 	// The region in which to create the volume. If
 	// omitted, the region argument of the provider is used. Changing this
@@ -101,17 +101,17 @@ type VolumeTypeAccessV3Parameters struct {
 
 	// Reference to a VolumeTypeV3 in blockstorage to populate volumeTypeId.
 	// +kubebuilder:validation:Optional
-	VolumeTypeIDRef *v1.Reference `json:"volumeTypeIdRef,omitempty" tf:"-"`
+	VolumeTypeIDRef *v2.Reference `json:"volumeTypeIdRef,omitempty" tf:"-"`
 
 	// Selector for a VolumeTypeV3 in blockstorage to populate volumeTypeId.
 	// +kubebuilder:validation:Optional
-	VolumeTypeIDSelector *v1.Selector `json:"volumeTypeIdSelector,omitempty" tf:"-"`
+	VolumeTypeIDSelector *v2.Selector `json:"volumeTypeIdSelector,omitempty" tf:"-"`
 }
 
 // VolumeTypeAccessV3Spec defines the desired state of VolumeTypeAccessV3
 type VolumeTypeAccessV3Spec struct {
-	v1.ResourceSpec `json:",inline"`
-	ForProvider     VolumeTypeAccessV3Parameters `json:"forProvider"`
+	v2.ClusterManagedResourceSpec `json:",inline"`
+	ForProvider                   VolumeTypeAccessV3Parameters `json:"forProvider"`
 	// THIS IS A BETA FIELD. It will be honored
 	// unless the Management Policies feature flag is disabled.
 	// InitProvider holds the same fields as ForProvider, with the exception
@@ -127,8 +127,8 @@ type VolumeTypeAccessV3Spec struct {
 
 // VolumeTypeAccessV3Status defines the observed state of VolumeTypeAccessV3.
 type VolumeTypeAccessV3Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        VolumeTypeAccessV3Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               VolumeTypeAccessV3Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true

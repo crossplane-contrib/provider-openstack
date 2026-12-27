@@ -13,8 +13,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
-	v1 "github.com/crossplane/crossplane-runtime/v2/apis/common/v1"
-	v2 "github.com/crossplane/crossplane-runtime/v2/apis/common/v2"
+	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
 type ACLInitParameters struct {
@@ -204,11 +203,11 @@ type SecretRefsInitParameters struct {
 
 	// Reference to a SecretV1 in keymanager to populate secretRef.
 	// +kubebuilder:validation:Optional
-	SecretRefRef *v1.NamespacedReference `json:"secretRefRef,omitempty" tf:"-"`
+	SecretRefRef *v2.NamespacedReference `json:"secretRefRef,omitempty" tf:"-"`
 
 	// Selector for a SecretV1 in keymanager to populate secretRef.
 	// +kubebuilder:validation:Optional
-	SecretRefSelector *v1.NamespacedSelector `json:"secretRefSelector,omitempty" tf:"-"`
+	SecretRefSelector *v2.NamespacedSelector `json:"secretRefSelector,omitempty" tf:"-"`
 }
 
 type SecretRefsObservation struct {
@@ -238,11 +237,11 @@ type SecretRefsParameters struct {
 
 	// Reference to a SecretV1 in keymanager to populate secretRef.
 	// +kubebuilder:validation:Optional
-	SecretRefRef *v1.NamespacedReference `json:"secretRefRef,omitempty" tf:"-"`
+	SecretRefRef *v2.NamespacedReference `json:"secretRefRef,omitempty" tf:"-"`
 
 	// Selector for a SecretV1 in keymanager to populate secretRef.
 	// +kubebuilder:validation:Optional
-	SecretRefSelector *v1.NamespacedSelector `json:"secretRefSelector,omitempty" tf:"-"`
+	SecretRefSelector *v2.NamespacedSelector `json:"secretRefSelector,omitempty" tf:"-"`
 }
 
 // ContainerV1Spec defines the desired state of ContainerV1
@@ -264,8 +263,8 @@ type ContainerV1Spec struct {
 
 // ContainerV1Status defines the observed state of ContainerV1.
 type ContainerV1Status struct {
-	v1.ResourceStatus `json:",inline"`
-	AtProvider        ContainerV1Observation `json:"atProvider,omitempty"`
+	v2.ManagedResourceStatus `json:",inline"`
+	AtProvider               ContainerV1Observation `json:"atProvider,omitempty"`
 }
 
 // +kubebuilder:object:root=true
