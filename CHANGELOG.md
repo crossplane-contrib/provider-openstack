@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-27
+
+### Changed
+- Upgrade `github.com/crossplane/upjet/v2` from `v2.4.0` to `v2.5.1`, `github.com/crossplane/crossplane-runtime/v2` from `v2.2.0` to `v2.4.0`, and `github.com/crossplane/crossplane-tools` to `v0.0.0-20260719174105-143db97a7fb5`, adding direct dependency `github.com/crossplane/crossplane/apis/v2 v2.4.1` while keeping Go `1.26.11` (#200).
+- Migrate Crossplane common API imports from `crossplane-runtime/v2/apis/common/{v1,v2}` to `github.com/crossplane/crossplane/apis/v2/core/v2` and regenerate all managed resource Go APIs and CRDs, adding `status.lastHandledReconcileAt` (#200).
+
 ## [0.14.0] - 2026-12-27
 
 ### Changed
