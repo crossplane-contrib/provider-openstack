@@ -3,7 +3,7 @@ module github.com/crossplane-contrib/provider-openstack
 go 1.26.11
 
 require (
-	dario.cat/mergo v1.0.2
+	dario.cat/mergo v1.1.0
 	github.com/alecthomas/kingpin/v2 v2.4.0
 	github.com/crossplane/crossplane-runtime/v2 v2.4.0
 	github.com/crossplane/crossplane-tools v0.0.0-20260719174105-143db97a7fb5
